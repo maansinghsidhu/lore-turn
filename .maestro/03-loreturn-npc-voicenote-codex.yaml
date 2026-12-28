@@ -79,8 +79,12 @@ appId: com.northfield.loreturn
     id: "btn_run_ai_scribe"
 - extendedWaitUntil:
     visible:
+      id: "card_scribe_result"
+    timeout: 10000
+- scrollUntilVisible:
+    element:
       id: "btn_save_scribe_npc"
-    timeout: 8000
+    direction: DOWN
 - tapOn:
     id: "btn_save_scribe_npc"
 - extendedWaitUntil:

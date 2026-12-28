@@ -573,6 +573,9 @@ private fun AiLoreScribeModalSheet(
             }
             lastScribeResult?.let { res ->
                 Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("card_scribe_result"),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
                 ) {
                     Column(
