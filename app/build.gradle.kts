@@ -141,6 +141,9 @@ spotless {
             mapOf(
                 "ktlint_function_naming_ignore_when_annotated_with" to "Composable",
                 "ktlint_standard_no-wildcard-imports" to "disabled",
+                "ktlint_standard_import-ordering" to "disabled",
+                "ktlint_standard_binary-expression-wrapping" to "disabled",
+                "ktlint_standard_multiline-expression-wrapping" to "disabled",
             ),
         )
         trimTrailingWhitespace()
