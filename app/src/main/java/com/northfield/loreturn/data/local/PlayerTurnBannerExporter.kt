@@ -26,6 +26,15 @@ import java.io.FileOutputStream
  */
 object PlayerTurnBannerExporter {
 
+    private data class BannerRowDraw(
+        val width: Int,
+        val y: Float,
+        val rank: Int,
+        val combatant: Combatant,
+        val isActive: Boolean,
+        val hideMonsterHp: Boolean,
+    )
+
     fun generateTurnBannerPngUri(
         context: Context,
         combatState: CombatState,
@@ -43,12 +52,14 @@ object PlayerTurnBannerExporter {
         sorted.forEachIndexed { idx, combatant ->
             drawBannerRow(
                 canvas = canvas,
-                width = width,
-                y = y,
-                rank = idx + 1,
-                combatant = combatant,
-                isActive = combatant.id == combatState.activeCombatantId,
-                hideMonsterHp = hideMonsterHp,
+                row = BannerRowDraw(
+                    width = width,
+                    y = y,
+                    rank = idx + 1,
+                    combatant = combatant,
+                    isActive = combatant.id == combatState.activeCombatantId,
+                    hideMonsterHp = hideMonsterHp,
+                ),
             )
             y += 108f
         }
@@ -106,36 +117,28 @@ object PlayerTurnBannerExporter {
         canvas.drawText(encounterTitle.take(36), 88f, 184f, subPaint)
     }
 
-    private fun drawBannerRow(
-        canvas: Canvas,
-        width: Int,
-        y: Float,
-        rank: Int,
-        combatant: Combatant,
-        isActive: Boolean,
-        hideMonsterHp: Boolean,
-    ) {
+    private fun drawBannerRow(canvas: Canvas, row: BannerRowDraw) {
         val rowBg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = if (isActive) Color.parseColor("#8E243B") else Color.parseColor("#EFE8D8")
+            color = if (row.isActive) Color.parseColor("#8E243B") else Color.parseColor("#EFE8D8")
         }
-        canvas.drawRoundRect(RectF(84f, y, width - 84f, y + 92f), 18f, 18f, rowBg)
+        canvas.drawRoundRect(RectF(84f, row.y, row.width - 84f, row.y + 92f), 18f, 18f, rowBg)
 
         val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = if (isActive) Color.WHITE else Color.parseColor("#1D1815")
+            color = if (row.isActive) Color.WHITE else Color.parseColor("#1D1815")
             textSize = 32f
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
         }
         val monoPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = if (isActive) Color.parseColor("#F5DFB0") else Color.parseColor("#785616")
+            color = if (row.isActive) Color.parseColor("#F5DFB0") else Color.parseColor("#785616")
             textSize = 30f
             typeface = Typeface.MONOSPACE
         }
 
-        val prefix = if (isActive) "▶ " else "$rank. "
-        canvas.drawText("$prefix${combatant.name.take(24)}", 110f, y + 56f, textPaint)
+        val prefix = if (row.isActive) "▶ " else "${row.rank}. "
+        canvas.drawText("$prefix${row.combatant.name.take(24)}", 110f, row.y + 56f, textPaint)
 
-        val statusLabel = resolvePlayerStatusLabel(combatant, hideMonsterHp)
-        canvas.drawText("INIT ${combatant.initiativeTotal} · $statusLabel", 650f, y + 56f, monoPaint)
+        val statusLabel = resolvePlayerStatusLabel(row.combatant, row.hideMonsterHp)
+        canvas.drawText("INIT ${row.combatant.initiativeTotal} · $statusLabel", 650f, row.y + 56f, monoPaint)
     }
 
     private fun resolvePlayerStatusLabel(combatant: Combatant, hideMonsterHp: Boolean): String {

@@ -359,51 +359,7 @@ private fun CombatantTurnCard(
             )
 
             // Quick 1-tap deterministic HP buttons
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                OutlinedButton(
-                    onClick = { onAdjustHp(-5) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_dmg5_$index"),
-                    contentPadding = PaddingValues(horizontal = 4.dp),
-                ) {
-                    Text("-5", style = TabularNumTextStyle)
-                }
-                OutlinedButton(
-                    onClick = { onAdjustHp(-1) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_dmg1_$index"),
-                    contentPadding = PaddingValues(horizontal = 4.dp),
-                ) {
-                    Text("-1", style = TabularNumTextStyle)
-                }
-                OutlinedButton(
-                    onClick = { onAdjustHp(1) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_heal1_$index"),
-                    contentPadding = PaddingValues(horizontal = 4.dp),
-                ) {
-                    Text("+1", style = TabularNumTextStyle)
-                }
-                OutlinedButton(
-                    onClick = { onAdjustHp(5) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_heal5_$index"),
-                    contentPadding = PaddingValues(horizontal = 4.dp),
-                ) {
-                    Text("+5", style = TabularNumTextStyle)
-                }
-            }
+            CombatantQuickHpRow(index = index, onAdjustHp = onAdjustHp)
 
             if (combatant.isDown && combatant.isPlayer) {
                 Row(
@@ -429,46 +385,85 @@ private fun CombatantTurnCard(
                 }
             }
 
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
+            CombatantConditionsRow(
+                index = index,
+                combatant = combatant,
+                onOpenCondition = onOpenCondition,
+            )
+        }
+    }
+}
+
+@Composable
+private fun CombatantQuickHpRow(
+    index: Int,
+    onAdjustHp: (Int) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        val deltas = listOf(-5 to "btn_dmg5_$index", -1 to "btn_dmg1_$index", 1 to "btn_heal1_$index", 5 to "btn_heal5_$index")
+        deltas.forEach { (delta, tag) ->
+            OutlinedButton(
+                onClick = { onAdjustHp(delta) },
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 48.dp)
+                    .testTag(tag),
+                contentPadding = PaddingValues(horizontal = 4.dp),
             ) {
-                if (combatant.isConcentrating) {
-                    AssistChip(
-                        onClick = onOpenCondition,
-                        label = {
-                            Text(
-                                text = stringResource(
-                                    R.string.chip_concentrating,
-                                    combatant.concentrationSpell.ifBlank { "Spell" },
-                                ),
-                                style = MaterialTheme.typography.labelSmall,
-                            )
-                        },
-                        modifier = Modifier.heightIn(min = 48.dp),
-                    )
-                }
-                combatant.conditions.forEach { cond ->
-                    AssistChip(
-                        onClick = onOpenCondition,
-                        label = {
-                            Text(
-                                text = "${cond.name} (${cond.remainingRounds}r)",
-                                style = MaterialTheme.typography.labelSmall,
-                            )
-                        },
-                        modifier = Modifier.heightIn(min = 48.dp),
-                    )
-                }
-                AssistChip(
-                    onClick = onOpenCondition,
-                    label = { Text(stringResource(R.string.btn_add_condition)) },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_add_condition_$index"),
-                )
+                Text(if (delta > 0) "+$delta" else "$delta", style = TabularNumTextStyle)
             }
         }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CombatantConditionsRow(
+    index: Int,
+    combatant: Combatant,
+    onOpenCondition: () -> Unit,
+) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        if (combatant.isConcentrating) {
+            AssistChip(
+                onClick = onOpenCondition,
+                label = {
+                    Text(
+                        text = stringResource(
+                            R.string.chip_concentrating,
+                            combatant.concentrationSpell.ifBlank { "Spell" },
+                        ),
+                        style = MaterialTheme.typography.labelSmall,
+                    )
+                },
+                modifier = Modifier.heightIn(min = 48.dp),
+            )
+        }
+        combatant.conditions.forEach { cond ->
+            AssistChip(
+                onClick = onOpenCondition,
+                label = {
+                    Text(
+                        text = "${cond.name} (${cond.remainingRounds}r)",
+                        style = MaterialTheme.typography.labelSmall,
+                    )
+                },
+                modifier = Modifier.heightIn(min = 48.dp),
+            )
+        }
+        AssistChip(
+            onClick = onOpenCondition,
+            label = { Text(stringResource(R.string.btn_add_condition)) },
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("btn_add_condition_$index"),
+        )
     }
 }
 

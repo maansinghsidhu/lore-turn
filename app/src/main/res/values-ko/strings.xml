@@ -7,27 +7,22 @@
     <string name="widget_now_acting" translatable="true">í˜„ìž¬: %1$s (%2$d/%3$d HP Â· AC %4$d)</string>
     <string name="widget_empty_table" translatable="true">í…ŒíŒŒì¹˜ì— ìž„ìš°í„° ì‹œìž„</string>
     <string name="widget_on_deck" translatable="true">ëŒ€ê¸°: %1$s (ì„ ì£¼ %2$d)</string>
-
     <string name="shortcut_roll_short" translatable="true">ì „íˆ¬ ëŸ´</string>
     <string name="shortcut_roll_long" translatable="true">ìž„ìŠ¤í„´íŠ¸ ì „íˆ¬ ëŸ´ëŸ¬</string>
     <string name="shortcut_encounter_short" translatable="true">ë°°ëŸ°ì„œ</string>
     <string name="shortcut_encounter_long" translatable="true">CR ìž„ìš°í„° ë°°ëŸ°ì„œ ì—´ê¸°</string>
-
     <string name="nav_combat" translatable="true">ì „íˆ¬</string>
     <string name="nav_balancer" translatable="true">ë°°ëŸ°ì„œ</string>
     <string name="nav_codex" translatable="true">ì½”ëŽ¥ìŠ¤</string>
     <string name="nav_dossier" translatable="true">ë „ì‹œ</string>
-
     <string name="badge_pro" translatable="false">PRO</string>
     <string name="badge_free" translatable="true">ë¬´ë£Œ</string>
     <string name="cd_quick_roller" translatable="true">ìž„ìŠ¤í„´íŠ¸ ì „íˆ¬ ë£Œ ì£¼ì‚¬ìœ„ ì—´ê¸°</string>
-
     <string name="rail_round_short" translatable="true">R%1$d</string>
     <string name="swipe_damage_preview" translatable="true">%1$d ë”°ë¯¸</string>
     <string name="swipe_damage_hint" translatable="true">â†  ë”°ë¯¸</string>
     <string name="swipe_heal_preview" translatable="true">+%1$d ížŒ</string>
     <string name="swipe_heal_hint" translatable="true">ížŒ â†’</string>
-
     <string name="diff_trivial" translatable="true">ì‚¬ì†Œí•¨</string>
     <string name="diff_easy" translatable="true">ì‰ì Œ</string>
     <string name="diff_medium" translatable="true">ë³´í†µ</string>
@@ -38,14 +33,12 @@
     <string name="threshold_med_val" translatable="true">ë³´í†µ %1$d</string>
     <string name="threshold_hard_val" translatable="true">ì–´ë ¤ %1$d</string>
     <string name="threshold_deadly_val" translatable="true">ì¹¨ëª… %1$d</string>
-
     <string name="roller_dialog_title" translatable="true">ìž„ìŠ¤í„´íŠ¸ ì „íˆ¬ ëŸ´ëŸ¬</string>
     <string name="roller_breakdown" translatable="true">d%1$d: %2$d + %3$d</string>
     <string name="mod_minus_one" translatable="true">ëª¨ë“œ -1</string>
     <string name="mod_plus_one" translatable="true">ëª¨ë“œ +1</string>
     <string name="roller_recent" translatable="true">ìµœê·¼: %1$s</string>
     <string name="btn_close" translatable="true">ë‹«ê¸°</string>
-
     <string name="paywall_title" translatable="true">LoreTurn Pro ê¸¸ë“œ</string>
     <string name="paywall_subtitle" translatable="true">Gemini 2.5 Flash ì Œì„± ë¡œìŠ¤ ìŠ¤í ¬ë ¼ì ´ë²„, ì „íˆ¬ ë°°ëŸ°ì„œ, í ´ë ¼ìš°ë“œ ì Œê¸°, PDF ìž ìš° ì½”ë“œ ìž„ë¦¬.</string>
     <string name="pro_perk_ai_scribe" translatable="true">â€¢ Gemini 2.5 Flash ì Œì„± ë©”ëª¨ ìŠ¤í ¬ë ¼ì ´ë²„ &amp; ë°°ëŸ°ì„œ</string>
@@ -57,7 +50,6 @@
     <string name="btn_restore_purchases" translatable="true">êµ¬ë§¤ ë³µêµ¬</string>
     <string name="debug_pro_preview_title" translatable="true">Pro ë¯¸ë¦¬ë³´ê¸° ëª¨ë“œ (í…ŒìŠ¤íŠ¸)</string>
     <string name="debug_pro_preview_desc" translatable="true">êµ¬ê¸€ í”Œë ˆì ´ ê²°ì œ ì—†ì ´ ì˜¤í”Œë ¼ì ¸ ê²€ì¦ ì „ ìœ„í•´ Pro ë „êµ¬ë¥¼ ì¼œë‹ˆë‹¤.</string>
-
     <string name="combat_round_and_count" translatable="true">ë ¼ìš´ë“œ %1$d Â· %2$d ì „íˆ¬ì› </string>
     <string name="cd_share_banner" translatable="true">í”Œë ˆì ´ì–´ í„´ ë°°ë„ˆ ê³µìœ </string>
     <string name="btn_table_banner" translatable="true">í…Œì ´ë¸” ë°°ë„ˆ</string>
@@ -73,13 +65,11 @@
     <string name="death_save_fail" translatable="true">ì‹¤íŒ¨ %1$d/3</string>
     <string name="chip_concentrating" translatable="true">ì§‘ì¤‘: %1$s</string>
     <string name="btn_add_condition" translatable="true">+ ì¡°ê±´ ì¶”ê°€</string>
-
     <string name="sheet_new_combatant_title" translatable="true">ì „íˆ¬ì›  ì¶”ê°€</string>
     <string name="field_combatant_name" translatable="true">ì ´ë¦„</string>
     <string name="field_max_hp" translatable="true">ìµœëŒ€ HP</string>
     <string name="field_ac" translatable="true">AC</string>
     <string name="btn_save_combatant" translatable="true">ì„ ì£¼ì—  ì¶”ê°€</string>
-
     <string name="section_active_roster" translatable="true">ìž„ìš°í„° ë¡œìŠ¤í„° (%1$d)</string>
     <string name="btn_send_to_combat" translatable="true">ì›Œì ´ë¸Œ ìž„ìš°</string>
     <string name="monster_slot_meta" translatable="true">CR %1$s Â· %2$d XP Â· AC %3$d Â· HP %4$d</string>
@@ -87,7 +77,6 @@
     <string name="section_srd_bestiary" translatable="true">SRD ëª¬ìŠ¤í„° ë² ìŠ¤í‹°ì•„ë¦¬</string>
     <string name="bestiary_meta" translatable="true">CR %1$s Â· %2$d XP Â· %3$s</string>
     <string name="btn_add_short" translatable="true">ì¶”ê°€</string>
-
     <string name="codex_search_label" translatable="true">NPC, íŒŒì£¼, ìž¥ì†Œ, ì¿„ìŠ¤íŠ¸ ê²€ìƒ </string>
     <string name="filter_all" translatable="true">ëª¨ë‘ </string>
     <string name="filter_npcs" translatable="true">NPC</string>
@@ -105,7 +94,6 @@
     <string name="btn_stop_playback" translatable="true">ì¤‘ì§€</string>
     <string name="btn_play_voice_sec" translatable="true">ìž¬ìƒ (%1$ds)</string>
     <string name="btn_scribe_card" translatable="true">ìŠ¤í ¬ë ¼ì ´ë²„</string>
-
     <string name="sheet_new_codex_title" translatable="true">ìƒˆ ì½”ëŽ¥ìŠ¤ í•­ëª©</string>
     <string name="field_npc_name" translatable="true">NPC ë˜ëŠ” ìž¥ì†Œ ì ´ë¦„</string>
     <string name="field_region" translatable="true">ì§€ì— / ì œëª©</string>
@@ -114,13 +102,11 @@
     <string name="field_secret_note" translatable="true">DM ë¹„ë°  ë©ëª¨</string>
     <string name="field_voice_transcript" translatable="true">ì Œì„± ë©ëª¨ / ì†ŒìŠ¤</string>
     <string name="btn_save_codex" translatable="true">ì½”ëŽ¥ìŠ¤ì—  ì €ìž¥</string>
-
     <string name="ai_scribe_sheet_title" translatable="true">Gemini 2.5 Flash ë¡œìŠ¤ ìŠ¤í ¬ë ¼ì ´ë²„</string>
     <string name="ai_scribe_sheet_desc" translatable="true">ì„¸ì…˜ í›„ ì Œì„± ë©ëª¨ë¥¼ êµ¬ì¡±í™”ë œ NPC ì¹´ë“œ, íŒŒì£¼ ì—°ê²°, ì¿„ìŠ¤íŠ¸ í›„í ¬ë¡œ ë³€í™˜í•©ë‹ˆë‹¤.</string>
     <string name="field_npc_name_hint" translatable="true">NPC ì ´ë¦„ íŒµíŠ¸</string>
     <string name="btn_transcribe_lore" translatable="true">ë¡œìŠ¤ ì¹´ë“œ ì¶”ì¶œ</string>
     <string name="btn_save_to_codex" translatable="true">ì¹´ë“œë¥¼ ì½”ëŽ¥ìŠ¤ì—  ì €ìž¥</string>
-
     <string name="dossier_pro_active" translatable="true">LoreTurn Pro í™œì„±í™”ë¨€</string>
     <string name="dossier_free_tier" translatable="true">LoreTurn ë¬´ë£Œ ì—吏€ì…˜</string>
     <string name="dossier_tier_summary" translatable="true">ì˜í™” ì „íˆ¬, CR ë°°ëŸ°ìŠ¤, NPC ì Œì„± ë©ëª¨ëŠ” í•­ìƒ  ë¬´ë£Œì ´ë©° ê´‘ê³  ì—†ìŠµë‹ˆë‹¤.</string>
@@ -141,7 +127,6 @@
     <string name="setting_dark_dm_screen" translatable="true">ë‹¤í ¬ ì˜¤ì‹œë””ì•„ DM í…Œì ´ë¸”</string>
     <string name="setting_dynamic_color" translatable="true">Material You ë‹¤ì ´ë‚˜ë¯¹ ì»¬ëŸ¬</string>
     <string name="setting_hide_monster_hp" translatable="true">ë°°ë„ˆì— ì„œ ì •í™•í•œ ëª¬ìŠ¤í„° HP ìˆ¨ê¸°</string>
-
     <string name="msg_concentration_check" translatable="true">%1$s (%2$s) ì§‘ì¤‘ íŒ ì •: DC %3$d</string>
     <string name="msg_added_combatant" translatable="true">%1$s (ì„ ì£¼ %2$d) ì¶”ê°€</string>
     <string name="msg_loaded_preset" translatable="true">í”„ë¦¬ì…‹ ë¶ˆëŸ¬ì˜¨: %1$s</string>
@@ -153,4 +138,19 @@
     <string name="msg_voice_clip_missing" translatable="true">ë…¹ì Œë œ ì˜¤ë””ì˜¤ íŒŒì ´ëŸ¬ë¥¼ ì°¾ì „ ìˆ  ì—†ìŠµë‹ˆë‹¤.</string>
     <string name="msg_campaign_created" translatable="true">ìº”íŽ˜ì ¸ %1$s ìƒ ì„±</string>
     <string name="share_turn_banner_title" translatable="true">í”Œë ˆì ´ì–´ í„´ ë°°ë„ˆ ê³µìœ </string>
-<string name="ai_rebalance_title_locked">Pro: Gemini 2.5 Flash 조우 밸런서</string><string name="ai_rebalance_title_pro">Gemini 2.5 Flash 조우 밸런서</string><string name="balancer_daily_budget">일일 XP 예산 %2 %1%%</string><string name="balancer_title">5e/SRD CR &amp; XP 밸런서</string><string name="btn_ai_rebalance">목표 난이도로 재조정</string><string name="btn_apply">적용</string><string name="btn_apply_rebalance">밸런스 적용</string><string name="btn_roll_now">d%1 굴리기</string><string name="dialog_condition_title">상태: %1</string><string name="field_dex_mod">민첩 수정치</string><string name="field_manual_init_optional">수동 주도권 (선택사항)</string><string name="label_duration_rounds">지속 시간: %1 라운드</string><string name="label_mark_concentration">집중 주문</string><string name="party_level_label">파티 레벨: %1</string><string name="party_size_label">파티 인원: %1</string></resources>
+    <string name="ai_rebalance_title_locked">Pro: Gemini 2.5 Flash 조우 밸런서</string>
+    <string name="ai_rebalance_title_pro">Gemini 2.5 Flash 조우 밸런서</string>
+    <string name="balancer_daily_budget">일일 XP 예산 %2$d의 %1$d%%</string>
+    <string name="balancer_title">5e/SRD CR &amp; XP 밸런서</string>
+    <string name="btn_ai_rebalance">목표 난이도로 재조정</string>
+    <string name="btn_apply">적용</string>
+    <string name="btn_apply_rebalance">밸런스 적용</string>
+    <string name="btn_roll_now">d%1$d 굴리기</string>
+    <string name="dialog_condition_title">상태: %1$s</string>
+    <string name="field_dex_mod">민첩 수정치</string>
+    <string name="field_manual_init_optional">수동 주도권 (선택사항)</string>
+    <string name="label_duration_rounds">지속 시간: %1$d 라운드</string>
+    <string name="label_mark_concentration">집중 주문</string>
+    <string name="party_level_label">파티 레벨: %1$d</string>
+    <string name="party_size_label">파티 인원: %1$d</string>
+</resources>

@@ -199,29 +199,15 @@ object QrMatrixEncoder {
             if (col == 6) col--
             val rows = if (upward) (SIZE - 1 downTo 0) else (0 until SIZE)
             for (row in rows) {
-                bitIdx = fillRowPair(grid, reserved, row, col, bits, bitIdx)
+                for (dx in 0..1) {
+                    val c = col - dx
+                    if (reserved[row][c]) continue
+                    grid[row][c] = if (bitIdx < bits.size) bits[bitIdx++] else false
+                }
             }
             col -= 2
             upward = !upward
         }
-    }
-
-    private fun fillRowPair(
-        grid: Array<BooleanArray>,
-        reserved: Array<BooleanArray>,
-        row: Int,
-        col: Int,
-        bits: BooleanArray,
-        startIdx: Int,
-    ): Int {
-        var idx = startIdx
-        for (dx in 0..1) {
-            val c = col - dx
-            if (!reserved[row][c]) {
-                grid[row][c] = if (idx < bits.size) bits[idx++] else false
-            }
-        }
-        return idx
     }
 
     private fun applyMask0(
