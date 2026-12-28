@@ -3,7 +3,7 @@
 **प्रभावी तिथि:** 28 दिसंबर, 2026  
 **विकासकर्ता:** Northfield Software LTD (`Maani Singh`)  
 **पंजीकृत पता:** 89 Queens Head Road, Birmingham, UK  
-**संपर्क ईमेल:** `maanindersinghsidhu@gmail.com`  
+**संपर्क ईमेल:** `support@northfieldsoftware.co.uk`  
 **समर्थन फोन:** `+447821354276`  
 **कैनोनिकल URL:** `https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#lore-turn`
 

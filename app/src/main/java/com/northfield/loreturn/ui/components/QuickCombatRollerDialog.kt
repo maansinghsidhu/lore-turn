@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
@@ -22,6 +24,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -44,9 +47,9 @@ fun QuickCombatRollerDialog(
     onDismiss: () -> Unit,
 ) {
     val haptics = LocalHapticFeedback.current
-    var dieSides by remember { mutableIntStateOf(20) }
-    var modifierBonus by remember { mutableIntStateOf(2) }
-    var lastRaw by remember { mutableIntStateOf(16) }
+    var dieSides by rememberSaveable { mutableIntStateOf(20) }
+    var modifierBonus by rememberSaveable { mutableIntStateOf(2) }
+    var lastRaw by rememberSaveable { mutableIntStateOf(16) }
     var rollHistory by remember { mutableStateOf(listOf(18)) }
 
     val diceOptions = listOf(4, 6, 8, 10, 12, 20, 100)
@@ -54,6 +57,7 @@ fun QuickCombatRollerDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = {
             Text(
                 text = stringResource(R.string.roller_dialog_title),
@@ -64,6 +68,7 @@ fun QuickCombatRollerDialog(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
                     .semantics { testTagsAsResourceId = true },
             ) {
                 Text(
@@ -135,6 +140,7 @@ fun QuickCombatRollerDialog(
                     rollHistory = (listOf(rolled + modifierBonus) + rollHistory).take(5)
                 },
                 modifier = Modifier
+                    .semantics { testTagsAsResourceId = true }
                     .heightIn(min = 48.dp)
                     .testTag("btn_roll_die_now"),
             ) {

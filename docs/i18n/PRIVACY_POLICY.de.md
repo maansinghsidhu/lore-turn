@@ -3,7 +3,7 @@
 **Gültigkeitsdatum:** 28. Dezember 2026  
 **Entwickler:** Northfield Software LTD (`Maani Singh`)  
 **Eingetragene Adresse:** 89 Queens Head Road, Birmingham, Vereinigtes Königreich  
-**Support-E-Mail:** `maanindersinghsidhu@gmail.com`  
+**Support-E-Mail:** `support@northfieldsoftware.co.uk`  
 **Support-Telefon:** `+447821354276`  
 **Kanonische URL:** `https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#lore-turn`
 
@@ -19,4 +19,4 @@ LoreTurn arbeitet zu 100% offline ohne obligatorische Anmeldung und ohne Werbe-S
 - **Gemini 2.5 Flash (Firebase AI Logic):** Wenn Sie den Pro AI Lore Scribe oder den Begegnungs-Balancierer ausführen, wird nur das von Ihnen eingereichte Transkript/der Prompt oder der ausgewählte Clip an Firebase AI Logic übertragen, um Ihre Lore-Karte oder den Monster-Balance-Vorschlag zu generieren.
 
 ## 4. Datenexporte &amp; Löschung
-Sie können Kampagnen-Daten jederzeit über Markdown, CSV oder PDF exportieren und einzelne Kämpfer, Kodex-Einträge löschen oder die App deinstallieren, um alle lokalen Daten zu löschen. Um die Löschung optionaler Cloud-Sync-Einträge anzufordern, senden Sie eine E-Mail an `maanindersinghsidhu@gmail.com`.
+Sie können Kampagnen-Daten jederzeit über Markdown, CSV oder PDF exportieren und einzelne Kämpfer, Kodex-Einträge löschen oder die App deinstallieren, um alle lokalen Daten zu löschen. Um die Löschung optionaler Cloud-Sync-Einträge anzufordern, senden Sie eine E-Mail an `support@northfieldsoftware.co.uk`.

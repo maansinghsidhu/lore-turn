@@ -18,6 +18,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Casino
@@ -490,6 +492,7 @@ private fun AddCombatantModalSheet(
             modifier = Modifier
                 .fillMaxWidth()
                 .semantics { testTagsAsResourceId = true }
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
@@ -585,17 +588,19 @@ private fun AddConditionDialog(
     onDismiss: () -> Unit,
     onAddCondition: (String, Int, Boolean) -> Unit,
 ) {
-    var selectedCond by remember { mutableStateOf("Poisoned") }
-    var rounds by remember { mutableIntStateOf(3) }
-    var isConc by remember { mutableStateOf(false) }
+    var selectedCond by rememberSaveable { mutableStateOf("Poisoned") }
+    var rounds by rememberSaveable { mutableIntStateOf(3) }
+    var isConc by rememberSaveable { mutableStateOf(false) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.dialog_condition_title, combatant.name)) },
         text = {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
                     .semantics { testTagsAsResourceId = true },
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
@@ -650,6 +655,7 @@ private fun AddConditionDialog(
             Button(
                 onClick = { onAddCondition(selectedCond, rounds, isConc) },
                 modifier = Modifier
+                    .semantics { testTagsAsResourceId = true }
                     .heightIn(min = 48.dp)
                     .testTag("btn_save_condition"),
             ) {

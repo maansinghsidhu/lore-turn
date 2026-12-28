@@ -1,0 +1,90 @@
+appId: com.northfield.loreturn
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "btn_pro_badge"
+    timeout: 15000
+- tapOn:
+    id: "btn_pro_badge"
+- scrollUntilVisible:
+    element:
+      id: "switch_pro_preview"
+    direction: DOWN
+- tapOn:
+    id: "switch_pro_preview"
+- back
+- extendedWaitUntil:
+    visible:
+      id: "tab_codex"
+    timeout: 5000
+- tapOn:
+    id: "tab_codex"
+- extendedWaitUntil:
+    visible:
+      id: "card_codex_0"
+    timeout: 8000
+- tapOn:
+    id: "chip_filter_npc"
+- tapOn:
+    id: "chip_filter_all"
+- tapOn:
+    id: "btn_new_codex_entry"
+- extendedWaitUntil:
+    visible:
+      id: "input_npc_name"
+    timeout: 5000
+- tapOn:
+    id: "input_npc_name"
+- inputText: "Captain Rowan"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "input_npc_transcript"
+    direction: DOWN
+- tapOn:
+    id: "input_npc_transcript"
+- inputText: "Patrol notes from Sunken Watchtower"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "btn_save_codex_entry"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_codex_entry"
+- extendedWaitUntil:
+    visible:
+      id: "btn_open_ai_scribe"
+    timeout: 5000
+- tapOn:
+    id: "btn_open_ai_scribe"
+- extendedWaitUntil:
+    visible:
+      id: "input_scribe_hint"
+    timeout: 5000
+- tapOn:
+    id: "input_scribe_hint"
+- inputText: "Archivist Oren"
+- hideKeyboard
+- tapOn:
+    id: "input_scribe_memo"
+- inputText: "Archivist Oren guards the obsidian vault under Redwater Keep."
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "btn_run_ai_scribe"
+    direction: DOWN
+- tapOn:
+    id: "btn_run_ai_scribe"
+- extendedWaitUntil:
+    visible:
+      id: "btn_save_scribe_npc"
+    timeout: 8000
+- tapOn:
+    id: "btn_save_scribe_npc"
+- extendedWaitUntil:
+    visible:
+      id: "card_codex_0"
+    timeout: 5000
+- takeScreenshot: "03_codex_ai_scribe"

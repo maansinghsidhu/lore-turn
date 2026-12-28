@@ -5,6 +5,10 @@
 -keepclassmembers class com.northfield.loreturn.domain.model.** {
     *** Companion;
 }
+-keep,includedescriptorclasses class com.northfield.loreturn.data.remote.**$$serializer { *; }
+-keepclassmembers class com.northfield.loreturn.data.remote.** {
+    *** Companion;
+}
 
 # Keep Room database, entities, DAOs and constructors
 -keep class * extends androidx.room.RoomDatabase { <init>(); }

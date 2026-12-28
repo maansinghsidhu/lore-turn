@@ -3,7 +3,7 @@
 **発効日:** 2026年12月28日  
 **開発者:** Northfield Software LTD (`Maani Singh`)  
 **住所:** 89 Queens Head Road, Birmingham, UK  
-**サポートメール:** `maanindersinghsidhu@gmail.com`  
+**サポートメール:** `support@northfieldsoftware.co.uk`  
 
 ## 1. オフラインファーストアーキテクチャと強制アカウントなし
 LoreTurnは広告SDKなし、必須ログインなしで100%オフラインで動作します。キャンペーン、戦闘、遭遇、NPCメモおよび音声メモデータはすべてRoomとデバイス内のプライベートストレージに保存されます。

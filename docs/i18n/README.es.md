@@ -20,4 +20,4 @@ LoreTurn funciona de forma 100% offline sin inicio de sesión obligatorio y sin 
 
 ---
 **Desarrollador:** Northfield Software LTD (Birmingham, Reino Unido)  
-**Contacto:** `maanindersinghsidhu@gmail.com`
+**Contacto:** `support@northfieldsoftware.co.uk`
