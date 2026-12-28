@@ -192,21 +192,27 @@ object QrMatrixEncoder {
         reserved: Array<BooleanArray>,
         bits: BooleanArray,
     ) {
-        var bitIdx = 0
+        val order = buildDataCoordinates(reserved)
+        order.forEachIndexed { idx, (r, c) ->
+            grid[r][c] = if (idx < bits.size) bits[idx] else false
+        }
+    }
+
+    private fun buildDataCoordinates(reserved: Array<BooleanArray>): List<Pair<Int, Int>> {
+        val coords = ArrayList<Pair<Int, Int>>(SIZE * SIZE)
         var col = SIZE - 1
         var upward = true
         while (col > 0) {
             if (col == 6) col--
             val rows = if (upward) (SIZE - 1 downTo 0) else (0 until SIZE)
-            val coords = rows.flatMap { r -> listOf(r to col, r to (col - 1)) }
-            for ((r, c) in coords) {
-                if (!reserved[r][c]) {
-                    grid[r][c] = if (bitIdx < bits.size) bits[bitIdx++] else false
-                }
+            rows.forEach { r ->
+                if (!reserved[r][col]) coords.add(r to col)
+                if (!reserved[r][col - 1]) coords.add(r to (col - 1))
             }
             col -= 2
             upward = !upward
         }
+        return coords
     }
 
     private fun applyMask0(
