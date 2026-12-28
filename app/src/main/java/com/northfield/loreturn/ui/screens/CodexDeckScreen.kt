@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -41,6 +42,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -190,7 +192,16 @@ fun CodexDeckScreen(
                 }
             }
         } else {
+            val codexListState = rememberLazyListState()
+            val topEntryId = entries.firstOrNull()?.id
+            LaunchedEffect(topEntryId) {
+                if (topEntryId != null) {
+                    codexListState.scrollToItem(0)
+                }
+            }
+
             LazyColumn(
+                state = codexListState,
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
