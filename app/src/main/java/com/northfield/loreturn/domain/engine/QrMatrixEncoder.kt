@@ -138,10 +138,9 @@ object QrMatrixEncoder {
                 val c = left + dx
                 if (r !in 0 until SIZE || c !in 0 until SIZE) continue
                 reserved[r][c] = true
-                val dark = dy in 0..6 && dx in 0..6 && (
-                    dy == 0 || dy == 6 || dx == 0 || dx == 6 || (dy in 2..4 && dx in 2..4)
-                    )
-                grid[r][c] = dark
+                val isBorder = dy == 0 || dy == 6 || dx == 0 || dx == 6
+                val isCenter = dy in 2..4 && dx in 2..4
+                grid[r][c] = dy in 0..6 && dx in 0..6 && (isBorder || isCenter)
             }
         }
     }

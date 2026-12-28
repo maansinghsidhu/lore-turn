@@ -31,10 +31,9 @@ object LoreExportEngine {
     fun escapeCsvCell(raw: String): String {
         val normalized = raw.replace("\r\n", "\n")
         val firstNonSpace = normalized.firstOrNull { it != ' ' }
-        val startsDangerous = normalized.isNotEmpty() && (
-            normalized[0] in charArrayOf('=', '+', '-', '@', '\t', '\r') ||
-                firstNonSpace in charArrayOf('=', '+', '-', '@', '\t', '\r')
-            )
+        val dangerousChars = charArrayOf('=', '+', '-', '@', '\t', '\r')
+        val startsDangerous = normalized.isNotEmpty() &&
+            (normalized[0] in dangerousChars || (firstNonSpace != null && firstNonSpace in dangerousChars))
         val safeValue = if (startsDangerous) "'$normalized" else normalized
         val needsQuotes = safeValue.contains(',') ||
             safeValue.contains('"') ||
