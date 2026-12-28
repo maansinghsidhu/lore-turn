@@ -198,11 +198,10 @@ object QrMatrixEncoder {
         while (col > 0) {
             if (col == 6) col--
             val rows = if (upward) (SIZE - 1 downTo 0) else (0 until SIZE)
-            for (row in rows) {
-                for (dx in 0..1) {
-                    val c = col - dx
-                    if (reserved[row][c]) continue
-                    grid[row][c] = if (bitIdx < bits.size) bits[bitIdx++] else false
+            val coords = rows.flatMap { r -> listOf(r to col, r to (col - 1)) }
+            for ((r, c) in coords) {
+                if (!reserved[r][c]) {
+                    grid[r][c] = if (bitIdx < bits.size) bits[bitIdx++] else false
                 }
             }
             col -= 2

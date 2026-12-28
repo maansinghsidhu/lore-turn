@@ -403,7 +403,12 @@ private fun CombatantQuickHpRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        val deltas = listOf(-5 to "btn_dmg5_$index", -1 to "btn_dmg1_$index", 1 to "btn_heal1_$index", 5 to "btn_heal5_$index")
+        val deltas = listOf(
+            -5 to "btn_dmg5_$index",
+            -1 to "btn_dmg1_$index",
+            1 to "btn_heal1_$index",
+            5 to "btn_heal5_$index",
+        )
         deltas.forEach { (delta, tag) ->
             OutlinedButton(
                 onClick = { onAdjustHp(delta) },
