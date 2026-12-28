@@ -37,11 +37,12 @@ class VoiceNoteRecorder(private val context: Context) {
                 prepare()
                 start()
             }
-        } catch (t: Throwable) {
-            runCatching { rec.release() }
-            throw t
+            recorder = rec
+        } finally {
+            if (recorder !== rec) {
+                runCatching { rec.release() }
+            }
         }
-        recorder = rec
         currentPath = outFile.absolutePath
         startMs = System.currentTimeMillis()
         outFile.absolutePath
