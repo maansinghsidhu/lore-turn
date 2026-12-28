@@ -1,0 +1,5 @@
+LoreTurn is a fast, ad-free, offline-first Dungeon Master screen and campaign codex built for Dungeons & Dragons 5e.
+- Edge-pinned initiative rail with swipe-to-damage/heal gesture pills, concentration DC prompts, and death saves.
+- SRD challenge rating & experience encounter rebalancer with live animated difficulty gauges and 1-tap wave deployment.
+- Searchable NPC and location binder with voice-memo attachments.
+- Optional Pro cloud sync and Gemini 2.5 Flash AI lore scribe.

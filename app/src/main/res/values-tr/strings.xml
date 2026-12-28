@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tile_combat_roller_label">Savaş Zarları</string>
+    <string name="widget_name">LoreTurn Masa Turu</string>
+    <string name="widget_description">Canlı RPG turu, aktif dövüşçü ve sonraki tur önizlemesi.</string>
+    <string name="widget_round_header">Tur %1$d · LoreTurn</string>
+    <string name="widget_now_acting">Aktif: %1$s (%2$d/%3$d HP · AC %4$d)</string>
+    <string name="widget_empty_table">Karşılaşma başlatmak için dokunun</string>
+    <string name="widget_on_deck">Sıradaki: %1$s (İnisiyatif %2$d)</string>
+
+    <string name="shortcut_roll_short">Savaş Zar</string>
+    <string name="shortcut_roll_long">Anında Savaş Zar Atıcısı</string>
+    <string name="shortcut_encounter_short">Dengeleyici</string>
+    <string name="shortcut_encounter_long">CR Karşılaşma Dengeleyicisini Aç</string>
+
+    <string name="nav_combat">Savaş</string>
+    <string name="nav_balancer">Dengeleyici</string>
+    <string name="nav_codex">Kodeks</string>
+    <string name="nav_dossier">Dosya</string>
+
+    <string name="badge_pro" translatable="false">PRO</string>
+    <string name="badge_free" translatable="false">FREE</string>
+    <string name="cd_quick_roller">Anında savaş zar atıcısını aç</string>
+
+    <string name="rail_round_short">T%1$d</string>
+    <string name="swipe_damage_preview">%1$d HASAR</string>
+    <string name="swipe_damage_hint">← HASAR</string>
+    <string name="swipe_heal_preview">+%1$d İYİLEŞME</string>
+    <string name="swipe_heal_hint">İYİLEŞME →</string>
+
+    <string name="diff_trivial">Önemsiz</string>
+    <string name="diff_easy">Kolay</string>
+    <string name="diff_medium">Orta</string>
+    <string name="diff_hard">Zor</string>
+    <string name="diff_deadly">Ölümcül</string>
+    <string name="balancer_xp_summary">%1$d ayarlanmış XP · %2$.1fx</string>
+    <string name="threshold_easy_val">Kolay %1$d</string>
+    <string name="threshold_med_val">Orta %1$d</string>
+    <string name="threshold_hard_val">Zor %1$d</string>
+    <string name="threshold_deadly_val">Ölümcül %1$d</string>
+
+    <string name="roller_dialog_title">Anında Savaş Zar Atıcısı</string>
+    <string name="roller_breakdown">d%1$d: %2$d + %3$d</string>
+    <string name="mod_minus_one">Mod -1</string>
+    <string name="mod_plus_one">Mod +1</string>
+    <string name="roller_recent">Son: %1$s</string>
+    <string name="btn_roll_now">d%1$d At</string>
+    <string name="btn_close">Kapat</string>
+
+    <string name="paywall_title">LoreTurn Pro Loncası</string>
+    <string name="paywall_subtitle">Gemini 2.5 Flash Sesli Not Kod Yazıcısı, Karşılaşma Dengeleyicisi, Çoklu Cihaz Bulut Eşitlemesi ve Yazdırılabilir PDF Dosyalarını Açın.</string>
+    <string name="pro_perk_ai_scribe">• Gemini 2.5 Flash Sesli Not Kod Yazıcısı &amp; Karşılaşma Dengeleyicisi</string>
+    <string name="pro_perk_cloud_sync">• Google ile Oturum Açarak Çoklu Kampanya Bulut Eşitlemesi</string>
+    <string name="pro_perk_pdf_dossier">• Biçimlendirilmiş PDF Oturum Dosyası &amp; Durum Kartı Dışa Aktarımı</string>
+    <string name="pro_perk_multi_campaign">• Sınırsız Kampanya &amp; Öldcülük Analitiği</string>
+    <string name="paywall_best_value">EN İYİ DEĞER</string>
+    <string name="btn_unlock">Kilidi Aç</string>
+    <string name="btn_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="debug_pro_preview_title">Pro Önizleme Modu (Test Anahtarı)</string>
+    <string name="debug_pro_preview_desc">Play Store faturalandırması olmadan çevrimdışı doğrulama için Pro araçlarını yerel olarak açıp kapatın.</string>
+
+    <string name="combat_round_and_count">Tur %1$d · %2$d Dövüşçü</string>
+    <string name="cd_share_banner">Oyuncu turu bannerını paylaş</string>
+    <string name="btn_table_banner">Masa Bannerı</string>
+    <string name="btn_next_turn">Sonraki Tur</string>
+    <string name="btn_roll_all">Hepsini At</string>
+    <string name="btn_add_combatant">Dövüşçü Ekle</string>
+    <string name="combat_empty_title">İnisiyatif Rayı Hazır</string>
+    <string name="combat_empty_body">Grup kahramanları ekleyin veya Dengeleyici destesinden dengeli bir canavar dalgası gönderin.</string>
+    <string name="badge_active_turn">EYLEMDE</string>
+    <string name="combatant_stat_line">İnisiyatif %1$d (DEX %2$+d) · AC %3$d</string>
+    <string name="cd_remove_combatant">Dövüşçüyü kaldır</string>
+    <string name="death_save_pass">Başarılı %1$d/3</string>
+    <string name="death_save_fail">Başarısız %1$d/3</string>
+    <string name="chip_concentrating">Konsantrasyon: %1$s</string>
+    <string name="btn_add_condition">+ Durum</string>
+
+    <string name="sheet_new_combatant_title">Dövüşçü Ekle</string>
+    <string name="field_combatant_name">Adı</string>
+    <string name="field_max_hp">Maks HP</string>
+    <string name="field_ac">AC</string>
+    <string name="field_dex_mod">DEX Modu</string>
+    <string name="field_manual_init_optional">Manuel İnisiyatif (isteğe bağlı)</string>
+    <string name="btn_save_combatant">Tur Rayına Ekle</string>
+
+    <string name="dialog_condition_title">Durum: %1$s</string>
+    <string name="label_duration_rounds">Süre: %1$d tur</string>
+    <string name="label_mark_concentration">Konsantrasyon Büyüsü</string>
+    <string name="btn_apply">Uygula</string>
+
+    <string name="balancer_title">5e/SRD CR &amp; XP Dengeleyicisi</string>
+    <string name="party_size_label">Grup Boyutu: %1$d</string>
+    <string name="party_level_label">Grup Seviyesi: %1$d</string>
+    <string name="balancer_daily_budget">Günlük XP Bütçesinin %1$d%% / %2$d</string>
+    <string name="ai_rebalance_title_pro">Gemini 2.5 Flash Karşılaşma Dengeleyicisi</string>
+    <string name="ai_rebalance_title_locked">Pro: Gemini 2.5 Flash Karşılaşma Dengeleyicisi</string>
+    <string name="btn_ai_rebalance">Hedef Zorluk İçin Yeniden Dengele</string>
+    <string name="btn_apply_rebalance">Yeniden Dengelemeyi Uygula</string>
+    <string name="section_active_roster">Karşılaşma Kadrosu (%1$d)</string>
+    <string name="btn_send_to_combat">Dalga Gönder</string>
+    <string name="monster_slot_meta">CR %1$s · %2$d XP · AC %3$d · HP %4$d</string>
+    <string name="section_wave_presets">Hızlı Dalga Hazır Ayarları</string>
+    <string name="section_srd_bestiary">SRD Canavar Ansiklopedisi</string>
+    <string name="bestiary_meta">CR %1$s · %2$d XP · %3$s</string>
+    <string name="btn_add_short">Ekle</string>
+
+    <string name="codex_search_label">NPC\'leri, grupları, yerleri, ipuçlarını arayın</string>
+    <string name="filter_all">Tümü</string>
+    <string name="filter_npcs">NPC\'ler</string>
+    <string name="filter_locations">Yerler</string>
+    <string name="btn_add_codex">Yeni Kayıt</string>
+    <string name="btn_ai_scribe_pro">AI Yazıcı</string>
+    <string name="btn_ai_scribe_locked">Pro AI Yazıcı</string>
+    <string name="codex_empty_title">Eşleşen Lore Kaydı Yok</string>
+    <string name="codex_empty_body">Filtrenizi temizleyin veya yeni bir NPC, meyhane veya sesli not kartı ekleyin.</string>
+    <string name="cd_delete_codex">Lore kaydını sil</string>
+    <string name="codex_secret_prefix">DM Sırrı: %1$s</string>
+    <string name="codex_voice_memo_prefix">Sesli Not: %1$s</string>
+    <string name="btn_stop_voice">Kaydı Durdur</string>
+    <string name="btn_record_voice">Sesli Not</string>
+    <string name="btn_stop_playback">Durdur</string>
+    <string name="btn_play_voice_sec">Oynat (%1$ds)</string>
+    <string name="btn_scribe_card">Yaz</string>
+
+    <string name="sheet_new_codex_title">Yeni Kodeks Kaydı</string>
+    <string name="field_npc_name">NPC veya Yer Adı</string>
+    <string name="field_region">Bölge / Unvan</string>
+    <string name="field_faction">Grup (Faction)</string>
+    <string name="field_quest_hook">Görev İpucu</string>
+    <string name="field_secret_note">Gizli DM Notu</string>
+    <string name="field_voice_transcript">Sesli Not / Transkript</string>
+    <string name="btn_save_codex">Kodekse Kaydet</string>
+
+    <string name="ai_scribe_sheet_title">Gemini 2.5 Flash Lore Yazıcısı</string>
+    <string name="ai_scribe_sheet_desc">Ham oturum sonrası sesli notlarını yapılandırılmış NPC kartlarına, grup bağlarına ve görev ipuçlarına dönüştürün.</string>
+    <string name="field_npc_name_hint">NPC Adı İpucu</string>
+    <string name="btn_transcribe_lore">Lore Kartı Çıkar</string>
+    <string name="btn_save_to_codex">Kartı Kodekse Kaydet</string>
+
+    <string name="dossier_pro_active">LoreTurn Pro Aktif</string>
+    <string name="dossier_free_tier">LoreTurn Ücretsiz Sürüm</string>
+    <string name="dossier_tier_summary">Çevrimdışı savaş, CR dengeleme ve NPC sesli notları her zaman ücretsizdir ve reklamsızdır.</string>
+    <string name="btn_manage_pro_plans">Pro Planlarını Yönet</string>
+    <string name="section_campaigns">Kampanyalar &amp; Öldcülük İstatistikleri</string>
+    <string name="lethality_stats_line">Hasar %1$d · İyileşme %2$d · Düşen Karakter %3$d</string>
+    <string name="field_new_campaign_name">Yeni Kampanya Adı (Pro)</string>
+    <string name="section_exports">Oturum Dışa Aktarımları</string>
+    <string name="export_markdown_label">Markdown Özeti</string>
+    <string name="export_csv_label">CSV Savaş Günlüğü</string>
+    <string name="export_pdf_label">Pro PDF Dosyası</string>
+    <string name="section_cloud_sync">İsteğe Bağlı Bulut Eşitlemesi</string>
+    <string name="cloud_sync_offline_default">Çevrimdışı öncelikli yerel kasa. Pro kampanyaları cihazlar arasında eşitlemek için Google ile oturum açın.</string>
+    <string name="btn_google_signin">Google ile Giriş</string>
+    <string name="btn_sign_out">Çıkış Yap</string>
+    <string name="btn_sync_now">Şimdi Eşitle</string>
+    <string name="section_table_settings">DM Ekranı Tercihleri</string>
+    <string name="setting_dark_dm_screen">Koyu Obsidiyen DM Ekranı</string>
+    <string name="setting_dynamic_color">Material You Dinamik Renkleri</string>
+    <string name="setting_hide_monster_hp">Masa Bannerında Tam Canavar HP\'sini Gizle</string>
+
+    <string name="msg_concentration_check">%1$s (%2$s) için Konsantrasyon Kontrolü: DC %3$d</string>
+    <string name="msg_added_combatant">%1$s eklendi (İnisiyatif %2$d)</string>
+    <string name="msg_loaded_preset">Hazır ayar yüklendi: %1$s</string>
+    <string name="msg_deployed_monsters">Savaş Rayına %1$d canavar yerleştirildi</string>
+    <string name="msg_applied_rebalance">Karşılaşma yeniden dengelemesi kadroya uygulandı</string>
+    <string name="msg_codex_saved">%1$s kodekse kaydedildi</string>
+    <string name="msg_mic_unavailable">Bu cihazda mikrofon kullanılamıyor; bunun yerine bir sesli not yazın.</string>
+    <string name="msg_voice_clip_attached">%1$ds sesli not eklendi</string>
+    <string name="msg_voice_clip_missing">Kaydedilen ses dosyası bulunamadı.</string>
+    <string name="msg_campaign_created">%1$s kampanyası oluşturuldu</string>
+    <string name="share_turn_banner_title">Oyuncu Turu Bannerını Paylaş</string>
+</resources>

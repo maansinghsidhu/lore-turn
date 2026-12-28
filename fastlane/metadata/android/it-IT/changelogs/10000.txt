@@ -1,0 +1,1 @@
+Rilascio iniziale di LoreTurn con tracciamento iniziativa offline e codex vocale.

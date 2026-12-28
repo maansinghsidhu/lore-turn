@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tile_combat_roller_label">نرد القتال</string>
+    <string name="widget_name">LoreTurn دور الطاولة</string>
+    <string name="widget_description">جولة RPG مباشرة، والمقاتل النشط، ومعاينة الدور القادم.</string>
+    <string name="widget_round_header">الجولة %1$d · LoreTurn</string>
+    <string name="widget_now_acting">النشط: %1$s (%2$d/%3$d HP · AC %4$d)</string>
+    <string name="widget_empty_table">انقر لبدء المواجهة</string>
+    <string name="widget_on_deck">القادم: %1$s (المبادرة %2$d)</string>
+
+    <string name="shortcut_roll_short">نرد قتالي</string>
+    <string name="shortcut_roll_long">نرد القتال السريع</string>
+    <string name="shortcut_encounter_short">الموازن</string>
+    <string name="shortcut_encounter_long">فتح موازن مواجهات CR</string>
+
+    <string name="nav_combat">القتال</string>
+    <string name="nav_balancer">الموازن</string>
+    <string name="nav_codex">المدونة</string>
+    <string name="nav_dossier">الملف</string>
+
+    <string name="badge_pro" translatable="false">PRO</string>
+    <string name="badge_free" translatable="false">FREE</string>
+    <string name="cd_quick_roller">فتح نرد القتال السريع</string>
+
+    <string name="rail_round_short">ج%1$d</string>
+    <string name="swipe_damage_preview">%1$d ضرر</string>
+    <string name="swipe_damage_hint">← ضرر</string>
+    <string name="swipe_heal_preview">+%1$d شفاء</string>
+    <string name="swipe_heal_hint">شفاء →</string>
+
+    <string name="diff_trivial">تافه</string>
+    <string name="diff_easy">سهل</string>
+    <string name="diff_medium">متوسط</string>
+    <string name="diff_hard">صعب</string>
+    <string name="diff_deadly">مميت</string>
+    <string name="balancer_xp_summary">%1$d خبرة معدلة · %2$.1fx</string>
+    <string name="threshold_easy_val">سهل %1$d</string>
+    <string name="threshold_med_val">متوسط %1$d</string>
+    <string name="threshold_hard_val">صعب %1$d</string>
+    <string name="threshold_deadly_val">مميت %1$d</string>
+
+    <string name="roller_dialog_title">نرد القتال السريع</string>
+    <string name="roller_breakdown">d%1$d: %2$d + %3$d</string>
+    <string name="mod_minus_one">تعديل -1</string>
+    <string name="mod_plus_one">تعديل +1</string>
+    <string name="roller_recent">الأخير: %1$s</string>
+    <string name="btn_roll_now">رمي d%1$d</string>
+    <string name="btn_close">إغلاق</string>
+
+    <string name="paywall_title">نقابة LoreTurn Pro</string>
+    <string name="paywall_subtitle">افتح ناسخ القصص الصوتي Gemini 2.5 Flash، وموازن المواجهات، والمزامنة السحابية عبر الأجهزة، وملفات PDF القابلة للطباعة.</string>
+    <string name="pro_perk_ai_scribe">• ناسخ الملاحظات الصوتية والموازن بواسطة Gemini 2.5 Flash</string>
+    <string name="pro_perk_cloud_sync">• مزامنة سحابية لحملات متعددة عبر تسجيل دخول Google</string>
+    <string name="pro_perk_pdf_dossier">• تصدير ملفات الجلسات وبطاقات الحالة بصيغة PDF</string>
+    <string name="pro_perk_multi_campaign">• حملات غير محدودة وتحليلات الفتك</string>
+    <string name="paywall_best_value">أفضل قيمة</string>
+    <string name="btn_unlock">فتح</string>
+    <string name="btn_restore_purchases">استعادة المشتريات</string>
+    <string name="debug_pro_preview_title">وضع معاينة Pro (مفتاح الاختبار)</string>
+    <string name="debug_pro_preview_desc">تبديل أدوات Pro محلياً للتحقق دون فوترة متجر Play.</string>
+
+    <string name="combat_round_and_count">الجولة %1$d · %2$d مقاتلين</string>
+    <string name="cd_share_banner">مشاركة لافتة دور اللاعب</string>
+    <string name="btn_table_banner">لافتة الطاولة</string>
+    <string name="btn_next_turn">الدور التالي</string>
+    <string name="btn_roll_all">رمي الكل</string>
+    <string name="btn_add_combatant">إضافة مقاتل</string>
+    <string name="combat_empty_title">سكة المبادرة جاهزة</string>
+    <string name="combat_empty_body">أضف أبطال الحفلة أو أرسل موجة وحوش متوازنة من قسم الموازن.</string>
+    <string name="badge_active_turn">نشط</string>
+    <string name="combatant_stat_line">المبادرة %1$d (DEX %2$+d) · AC %3$d</string>
+    <string name="cd_remove_combatant">إزالة المقاتل</string>
+    <string name="death_save_pass">نجاح %1$d/3</string>
+    <string name="death_save_fail">فشل %1$d/3</string>
+    <string name="chip_concentrating">تركيز: %1$s</string>
+    <string name="btn_add_condition">+ حالة</string>
+
+    <string name="sheet_new_combatant_title">إضافة مقاتل</string>
+    <string name="field_combatant_name">الاسم</string>
+    <string name="field_max_hp">الحد الأقصى HP</string>
+    <string name="field_ac">AC</string>
+    <string name="field_dex_mod">تعديل DEX</string>
+    <string name="field_manual_init_optional">مبادرة يدوية (اختياري)</string>
+    <string name="btn_save_combatant">إضافة إلى سكة الأدوار</string>
+
+    <string name="dialog_condition_title">الحالة: %1$s</string>
+    <string name="label_duration_rounds">المدة: %1$d جولات</string>
+    <string name="label_mark_concentration">تعويذة التركيز</string>
+    <string name="btn_apply">تطبيق</string>
+
+    <string name="balancer_title">موازن CR والخبرة 5e/SRD</string>
+    <string name="party_size_label">حجم الحفلة: %1$d</string>
+    <string name="party_level_label">مستوى الحفلة: %1$d</string>
+    <string name="balancer_daily_budget">%1$d%% من ميزانية الخبرة اليومية %2$d</string>
+    <string name="ai_rebalance_title_pro">موازن المواجهات Gemini 2.5 Flash</string>
+    <string name="ai_rebalance_title_locked">Pro: موازن المواجهات Gemini 2.5 Flash</string>
+    <string name="btn_ai_rebalance">إعادة التوازن للصعوبة المستهدفة</string>
+    <string name="btn_apply_rebalance">تطبيق إعادة التوازن</string>
+    <string name="section_active_roster">قائمة المواجهة (%1$d)</string>
+    <string name="btn_send_to_combat">نشر الموجة</string>
+    <string name="monster_slot_meta">CR %1$s · %2$d خبرة · AC %3$d · HP %4$d</string>
+    <string name="section_wave_presets">إعدادات الموجات السريعة</string>
+    <string name="section_srd_bestiary">موسوعة وحوش SRD</string>
+    <string name="bestiary_meta">CR %1$s · %2$d خبرة · %3$s</string>
+    <string name="btn_add_short">إضافة</string>
+
+    <string name="codex_search_label">البحث عن الشخصيات، الفصائل، الأماكن، الخيوط</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_npcs">الشخصيات</string>
+    <string name="filter_locations">الأماكن</string>
+    <string name="btn_add_codex">إدخال جديد</string>
+    <string name="btn_ai_scribe_pro">ناسخ AI</string>
+    <string name="btn_ai_scribe_locked">ناسخ Pro AI</string>
+    <string name="codex_empty_title">لا توجد مدخلات مطابقة</string>
+    <string name="codex_empty_body">امسح عوامل التصفية أو أضف شخصية أو حانة أو بطاقة ملاحظة صوتية جديدة.</string>
+    <string name="cd_delete_codex">حذف مدخل المدونة</string>
+    <string name="codex_secret_prefix">سر DM: %1$s</string>
+    <string name="codex_voice_memo_prefix">ملاحظة صوتية: %1$s</string>
+    <string name="btn_stop_voice">إيقاف التسجيل</string>
+    <string name="btn_record_voice">ملاحظة صوتية</string>
+    <string name="btn_stop_playback">إيقاف</string>
+    <string name="btn_play_voice_sec">تشغيل (%1$ds)</string>
+    <string name="btn_scribe_card">نسخ</string>
+
+    <string name="sheet_new_codex_title">إدخال مدونة جديد</string>
+    <string name="field_npc_name">اسم الشخصية أو المكان</string>
+    <string name="field_region">المنطقة / اللقب</string>
+    <string name="field_faction">الفصيلة</string>
+    <string name="field_quest_hook">خيط المهمة</string>
+    <string name="field_secret_note">ملاحظة DM السرية</string>
+    <string name="field_voice_transcript">مذكرة صوتية / النص</string>
+    <string name="btn_save_codex">حفظ في المدونة</string>
+
+    <string name="ai_scribe_sheet_title">ناسخ القصة Gemini 2.5 Flash</string>
+    <string name="ai_scribe_sheet_desc">تحويل الملاحظات الصوتية الخام بعد الجلسة إلى بطاقات شخصيات منظمة، وروابط فصائل، وخيوط مهام.</string>
+    <string name="field_npc_name_hint">تلميح اسم الشخصية</string>
+    <string name="btn_transcribe_lore">استخراج بطاقة القصة</string>
+    <string name="btn_save_to_codex">حفظ البطاقة في المدونة</string>
+
+    <string name="dossier_pro_active">LoreTurn Pro نشط</string>
+    <string name="dossier_free_tier">إصدار LoreTurn المجاني</string>
+    <string name="dossier_tier_summary">القتال بلا إنترنت وموازنة CR ومذكرات الشخصيات الصوتية مجانية تماماً وبدون إعلانات.</string>
+    <string name="btn_manage_pro_plans">إدارة خطط Pro</string>
+    <string name="section_campaigns">الحملات وإحصاءات الفتك</string>
+    <string name="lethality_stats_line">الضرر %1$d · الشفاء %2$d · سقوط اللاعبين %3$d</string>
+    <string name="field_new_campaign_name">اسم حملة جديد (Pro)</string>
+    <string name="section_exports">صادرات الجلسة</string>
+    <string name="export_markdown_label">ملخص Markdown</string>
+    <string name="export_csv_label">سجل القتال CSV</string>
+    <string name="export_pdf_label">ملف PDF Pro</string>
+    <string name="section_cloud_sync">المزامنة السحابية الاختيارية</string>
+    <string name="cloud_sync_offline_default">خزنة محلية تعمل دون إنترنت أولاً. سجل الدخول بـ Google لمزامنة حملات Pro عبر الأجهزة.</string>
+    <string name="btn_google_signin">تسجيل الدخول بـ Google</string>
+    <string name="btn_sign_out">تسجيل الخروج</string>
+    <string name="btn_sync_now">مزامنة الآن</string>
+    <string name="section_table_settings">تفضيلات شاشة DM</string>
+    <string name="setting_dark_dm_screen">شاشة DM الأوبسيديان الداكنة</string>
+    <string name="setting_dynamic_color">ألوان Material You الديناميكية</string>
+    <string name="setting_hide_monster_hp">إخفاء نقاط حصانة الوحش الدقيقة في لافتة الطاولة</string>
+
+    <string name="msg_concentration_check">فحص التركيز لـ %1$s (%2$s): DC %3$d</string>
+    <string name="msg_added_combatant">تم إضافة %1$s (المبادرة %2$d)</string>
+    <string name="msg_loaded_preset">تم تحميل الإعداد المسبق: %1$s</string>
+    <string name="msg_deployed_monsters">تم نشر %1$d من الوحوش إلى سكة القتال</string>
+    <string name="msg_applied_rebalance">تم تطبيق إعادة توازن المواجهة على القائمة</string>
+    <string name="msg_codex_saved">تم حفظ %1$s في المدونة</string>
+    <string name="msg_mic_unavailable">الميكروفون غير متوفر على هذا الجهاز؛ اكتب ملاحظة مذكرة صوتية بدلاً من ذلك.</string>
+    <string name="msg_voice_clip_attached">تم إرفاق مذكرة صوتية لمدة %1$ds</string>
+    <string name="msg_voice_clip_missing">لم يتم العثور على ملف الصوت المسجل.</string>
+    <string name="msg_campaign_created">تم إنشاء الحملة %1$s</string>
+    <string name="share_turn_banner_title">مشاركة لافتة دور اللاعب</string>
+</resources>

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tile_combat_roller_label">Tirada de Combate</string>
+    <string name="widget_name">LoreTurn Turno de Mesa</string>
+    <string name="widget_description">Ronda de rol en vivo, combatiente activo y vista previa del siguiente turno.</string>
+    <string name="widget_round_header">Ronda %1$d · LoreTurn</string>
+    <string name="widget_now_acting">Actúa: %1$s (%2$d/%3$d PV · CA %4$d)</string>
+    <string name="widget_empty_table">Toca para iniciar un encuentro</string>
+    <string name="widget_on_deck">Siguiente: %1$s (Iniciativa %2$d)</string>
+
+    <string name="shortcut_roll_short">Tirada Combate</string>
+    <string name="shortcut_roll_long">Lanzador de Combate Instantáneo</string>
+    <string name="shortcut_encounter_short">Balanceador</string>
+    <string name="shortcut_encounter_long">Abrir Balanceador de Encuentros CR</string>
+
+    <string name="nav_combat">Combate</string>
+    <string name="nav_balancer">Balanceador</string>
+    <string name="nav_codex">Códice</string>
+    <string name="nav_dossier">Dosier</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">GRATIS</string>
+    <string name="cd_quick_roller">Abrir lanzador de dados de combate instantáneo</string>
+
+    <string name="rail_round_short">R%1$d</string>
+    <string name="swipe_damage_preview">%1$d DAÑO</string>
+    <string name="swipe_damage_hint">← DAÑO</string>
+    <string name="swipe_heal_preview">+%1$d CURA</string>
+    <string name="swipe_heal_hint">CURA →</string>
+
+    <string name="diff_trivial">Trivial</string>
+    <string name="diff_easy">Fácil</string>
+    <string name="diff_medium">Medio</string>
+    <string name="diff_hard">Difícil</string>
+    <string name="diff_deadly">Mortal</string>
+    <string name="balancer_xp_summary">%1$d EXP ajusd. · %2$.1fx</string>
+    <string name="threshold_easy_val">Fácil %1$d</string>
+    <string name="threshold_med_val">Med %1$d</string>
+    <string name="threshold_hard_val">Difícil %1$d</string>
+    <string name="threshold_deadly_val">Mortal %1$d</string>
+
+    <string name="roller_dialog_title">Lanzador de Combate Instantáneo</string>
+    <string name="roller_breakdown">d%1$d: %2$d + %3$d</string>
+    <string name="mod_minus_one">Mod -1</string>
+    <string name="mod_plus_one">Mod +1</string>
+    <string name="roller_recent">Reciente: %1$s</string>
+    <string name="btn_roll_now">Tirar d%1$d</string>
+    <string name="btn_close">Cerrar</string>
+
+    <string name="paywall_title">Gremio LoreTurn Pro</string>
+    <string name="paywall_subtitle">Desbloquea el Escriba de Voz a Lore con Gemini 2.5 Flash, Balanceador de Encuentros, Sincronización Cloud Multidispositivo y Dosieres PDF Imprimibles.</string>
+    <string name="pro_perk_ai_scribe">• Escriba de notas de voz con Gemini 2.5 Flash y Balanceador de Encuentros</string>
+    <string name="pro_perk_cloud_sync">• Sincronización Cloud multivariante mediante Google Sign-In</string>
+    <string name="pro_perk_pdf_dossier">• Exportación de Dosier de Sesión en PDF y Tarjetas de Estadísticas</string>
+    <string name="pro_perk_multi_campaign">• Campañas ilimitadas y analíticas de letalidad</string>
+    <string name="paywall_best_value">MEJOR VALOR</string>
+    <string name="btn_unlock">Desbloquear</string>
+    <string name="btn_restore_purchases">Restaurar Compras</string>
+    <string name="debug_pro_preview_title">Modo Vista Previa Pro (Prueba)</string>
+    <string name="debug_pro_preview_desc">Alterna herramientas Pro localmente para verificación sin facturación de Play Store.</string>
+
+    <string name="combat_round_and_count">Ronda %1$d · %2$d Combatientes</string>
+    <string name="cd_share_banner">Compartir estandarte de turno de jugador</string>
+    <string name="btn_table_banner">Estandarte de Mesa</string>
+    <string name="btn_next_turn">Siguiente Turno</string>
+    <string name="btn_roll_all">Tirar Todo</string>
+    <string name="btn_add_combatant">Añadir Luchador</string>
+    <string name="combat_empty_title">Riel de Iniciativa Listo</string>
+    <string name="combat_empty_body">Añade héroes del grupo o despliega una oleada de monstruos equilibrada desde el Balanceador.</string>
+    <string name="badge_active_turn">ACTIVO</string>
+    <string name="combatant_stat_line">Iniciativa %1$d (DES %2$+d) · CA %3$d</string>
+    <string name="cd_remove_combatant">Eliminar combatiente</string>
+    <string name="death_save_pass">Éxitos %1$d/3</string>
+    <string name="death_save_fail">Fallos %1$d/3</string>
+    <string name="chip_concentrating">Conc: %1$s</string>
+    <string name="btn_add_condition">+ Condición</string>
+
+    <string name="sheet_new_combatant_title">Añadir Combatiente</string>
+    <string name="field_combatant_name">Nombre</string>
+    <string name="field_max_hp">PV Máx</string>
+    <string name="field_ac">CA</string>
+    <string name="field_dex_mod">Mod DES</string>
+    <string name="field_manual_init_optional">Iniciativa Manual (opcional)</string>
+    <string name="btn_save_combatant">Añadir al Riel de Turnos</string>
+    <string name="dialog_condition_title">Condición: %1$s</string>
+    <string name="label_duration_rounds">Duración: %1$d rondas</string>
+    <string name="label_mark_concentration">Conjuración en Concentración</string>
+    <string name="btn_apply">Aplicar</string>
+
+    <string name="balancer_title">Balanceador CR y XP 5e/SRD</string>
+    <string name="party_size_label">Tamaño del Grupo: %1$d</string>
+    <string name="party_level_label">Nivel del Grupo: %1$d</string>
+    <string name="balancer_daily_budget">%1$d%% del Presupuesto de XP Diario de %2$d</string>
+    <string name="ai_rebalance_title_pro">Balanceador de Encuentros con Gemini 2.5 Flash</string>
+    <string name="ai_rebalance_title_locked">Pro: Balanceador de Encuentros con Gemini 2.5 Flash</string>
+    <string name="btn_ai_rebalance">Reequilibrar para Dificultad Objetivo</string>
+    <string name="btn_apply_rebalance">Aplicar Reequilibrio</string>
+    <string name="section_active_roster">Roster de Encuentro (%1$d)</string>
+    <string name="btn_send_to_combat">Desplegar Oleada</string>
+    <string name="monster_slot_meta">CR %1$s · %2$d EXP · CA %3$d · PV %4$d</string>
+    <string name="section_wave_presets">Ajustes Preestablecidos de Oleadas</string>
+    <string name="section_srd_bestiary">Bestiario de Monstruos SRD</string>
+    <string name="bestiary_meta">CR %1$s · %2$d EXP · %3$s</string>
+    <string name="btn_add_short">Añadir</string>
+
+    <string name="codex_search_label">Buscar NPCs, facciones, ubicaciones, ganchos</string>
+    <string name="filter_all">Todos</string>
+    <string name="filter_npcs">NPCs</string>
+    <string name="filter_locations">Ubicaciones</string>
+    <string name="btn_add_codex">Nueva Entrada</string>
+    <string name="btn_ai_scribe_pro">Escriba IA</string>
+    <string name="btn_ai_scribe_locked">Escriba IA Pro</string>
+    <string name="codex_empty_title">Ninguna Entrada Coincide</string>
+    <string name="codex_empty_body">Limpia tu filtro o añade un nuevo NPC, taberna o nota de voz.</string>
+    <string name="cd_delete_codex">Eliminar entrada de lore</string>
+    <string name="codex_secret_prefix">Secreto del DM: %1$s</string>
+    <string name="codex_voice_memo_prefix">Nota de Voz: %1$s</string>
+    <string name="btn_stop_voice">Detener Rec</string>
+    <string name="btn_record_voice">Nota de Voz</string>
+    <string name="btn_stop_playback">Detener</string>
+    <string name="btn_play_voice_sec">Reproducir (%1$ds)</string>
+    <string name="btn_scribe_card">Escribir</string>
+
+    <string name="sheet_new_codex_title">Nueva Entrada en el Códice</string>
+    <string name="field_npc_name">Nombre de NPC o Ubicación</string>
+    <string name="field_region">Región / Título</string>
+    <string name="field_faction">Facción</string>
+    <string name="field_quest_hook">Gancho de Aventura</string>
+    <string name="field_secret_note">Nota Secreta del DM</string>
+    <string name="field_voice_transcript">Nota de Voz / Transcripción</string>
+    <string name="btn_save_codex">Guardar en Códice</string>
+
+    <string name="ai_scribe_sheet_title">Escriba de Lore Gemini 2.5 Flash</string>
+    <string name="ai_scribe_sheet_desc">Convierte notas de voz crudas posteriores a la sesión en fichas de NPC estructuradas, lazos de facción y ganchos de aventura.</string>
+    <string name="field_npc_name_hint">Pista de Nombre de NPC</string>
+    <string name="btn_transcribe_lore">Extraer Ficha de Lore</string>
+    <string name="btn_save_to_codex">Guardar Ficha en Códice</string>
+
+    <string name="dossier_pro_active">LoreTurn Pro Activo</string>
+    <string name="dossier_free_tier">Edición Gratuita LoreTurn</string>
+    <string name="dossier_tier_summary">El combate offline, balanceo de CR y notas de voz de NPC son siempre gratuitos y sin anuncios.</string>
+    <string name="btn_manage_pro_plans">Gestionar Planes Pro</string>
+    <string name="section_campaigns">Campañas y Estadísticas de Letalidad</string>
+    <string name="lethality_stats_line">Daño %1$d · Curación %2$d · Caídas de PJ %3$d</string>
+    <string name="field_new_campaign_name">Nombre de Nueva Campaña (Pro)</string>
+    <string name="section_exports">Exportaciones de Sesión</string>
+    <string name="export_markdown_label">Resumen en Markdown</string>
+    <string name="export_csv_label">Registro de Combate CSV</string>
+    <string name="export_pdf_label">Dosier PDF Pro</string>
+    <string name="section_cloud_sync">Sincronización Cloud Opcional</string>
+    <string name="cloud_sync_offline_default">Bóveda local offline-first. Inicia sesión con Google para sincronizar campañas Pro entre dispositivos.</string>
+    <string name="btn_google_signin">Iniciar Sesión con Google</string>
+    <string name="btn_sign_out">Cerrar Sesión</string>
+    <string name="btn_sync_now">Sincronizar Ahora</string>
+    <string name="section_table_settings">Preferencias de Pantalla DM</string>
+    <string name="setting_dark_dm_screen">Pantalla DM Obsidiana Oscura</string>
+    <string name="setting_dynamic_color">Colores Dinámicos Material You</string>
+    <string name="setting_hide_monster_hp">Ocultar PV exactos de monstruos en Estandarte</string>
+
+    <string name="msg_concentration_check">Tirada de Concentración para %1$s (%2$s): CD %3$d</string>
+    <string name="msg_added_combatant">Se añadió a %1$s (Iniciativa %2$d)</string>
+    <string name="msg_loaded_preset">Preset cargado: %1$s</string>
+    <string name="msg_deployed_monsters">Se desplegaron %1$d monstruos al Riel de Combate</string>
+    <string name="msg_applied_rebalance">Se aplicó el reequilibrio de encuentro al roster</string>
+    <string name="msg_codex_saved">Se guardó a %1$s en el Códice</string>
+    <string name="msg_mic_unavailable">Micrófono no disponible en este dispositivo; escribe una nota de voz en su lugar.</string>
+    <string name="msg_voice_clip_attached">Nota de voz de %1$ds adjunta</string>
+    <string name="msg_voice_clip_missing">No se encontró el archivo de audio grabado.</string>
+    <string name="msg_campaign_created">Campaña %1$s creada</string>
+    <string name="share_turn_banner_title">Compartir Estandarte de Turno de Jugador</string>
+</resources>

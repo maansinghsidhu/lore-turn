@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_d20"
+        android:shortcutId="quick_combat_roll"
+        android:shortcutLongLabel="@string/shortcut_roll_long"
+        android:shortcutShortLabel="@string/shortcut_roll_short">
+        <intent
+            android:action="com.northfield.loreturn.ACTION_QUICK_ROLL"
+            android:targetClass="com.northfield.loreturn.MainActivity"
+            android:targetPackage="com.northfield.loreturn" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_encounter"
+        android:shortcutId="new_encounter"
+        android:shortcutLongLabel="@string/shortcut_encounter_long"
+        android:shortcutShortLabel="@string/shortcut_encounter_short">
+        <intent
+            android:action="com.northfield.loreturn.ACTION_NEW_ENCOUNTER"
+            android:targetClass="com.northfield.loreturn.MainActivity"
+            android:targetPackage="com.northfield.loreturn" />
+    </shortcut>
+</shortcuts>

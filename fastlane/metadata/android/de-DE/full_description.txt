@@ -1,0 +1,5 @@
+LoreTurn ist ein schneller, werbefreier, offline-fokussierter Spielleiter-Bildschirm für Dungeons & Dragons 5e.
+- Initiative-Schiene mit Wisch-Gesten für Schaden/Heilung, Konzentrations-Warnungen und Todeswürfen.
+- CR- & EP-Begegnungs-Balancierer mit animierten Schwierigkeitsanzeigen und 1-Tipp-Wellen-Bereitstellung.
+- Durchsuchbarer NSC- und Ortsordner mit angehängten Sprachnotizen.
+- Optionaler Pro Cloud-Sync und Gemini 2.5 Flash KI-Lore-Schreiber.

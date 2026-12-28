@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="tile_combat_roller_label" translatable="true">æˆ 전투 롤</string>
+    <string name="widget_name" translatable="true">LoreTurn 桌面回合</string>
+    <string name="widget_description" translatable="true">实时 RPG 回合、当前参战者及下一回合预览。</string>
+    <string name="widget_round_header" translatable="true">第 %1$d 回合 Â· LoreTurn</string>
+    <string name="widget_now_acting" translatable="true">当前: %1$s (%2$d/%3$d 生命值 Â· AC %4$d)</string>
+    <string name="widget_empty_table" translatable="true">轻触以开始遭遇战</string>
+    <string name="widget_on_deck" translatable="true">即将上场: %1$s (先攻 %2$d)</string>
+    <string name="shortcut_roll_short" translatable="true">战斗投掷</string>
+    <string name="shortcut_roll_long" translatable="true">即时战斗骰子器</string>
+    <string name="shortcut_encounter_short" translatable="true">平衡器</string>
+    <string name="shortcut_encounter_long" translatable="true">打开 CR 遭遇战平衡器</string>
+    <string name="nav_combat" translatable="true">战斗</string>
+    <string name="nav_balancer" translatable="true">平衡器</string>
+    <string name="nav_codex" translatable="true">典籍</string>
+    <string name="nav_dossier" translatable="true">档案</string>
+    <string name="badge_pro" translatable="false">PRO</string>
+    <string name="badge_free" translatable="true">免费</string>
+    <string name="cd_quick_roller" translatable="true">打开即时战斗骰子器</string>
+    <string name="rail_round_short" translatable="true">R%1$d</string>
+    <string name="swipe_damage_preview" translatable="true">%1$d 伤害</string>
+    <string name="swipe_damage_hint" translatable="true">â†  伤害</string>
+    <string name="swipe_heal_preview" translatable="true">+%1$d 治疗</string>
+    <string name="swipe_heal_hint" translatable="true">治疗 â†’</string>
+    <string name="diff_trivial" translatable="true">微不足道</string>
+    <string name="diff_easy" translatable="true">简单</string>
+    <string name="diff_medium" translatable="true">中等</string>
+    <string name="diff_hard" translatable="true">困难</string>
+    <string name="diff_deadly" translatable="true">致命</string>
+    <string name="balancer_xp_summary" translatable="true">%1$d 调整 XP Â· %2$.1fx</string>
+    <string name="threshold_easy_val" translatable="true">简单 %1$d</string>
+    <string name="threshold_med_val" translatable="true">中等 %1$d</string>
+    <string name="threshold_hard_val" translatable="true">困难 %1$d</string>
+    <string name="threshold_deadly_val" translatable="true">致命 %1$d</string>
+    <string name="roller_dialog_title" translatable="true">即时战斗骰子器</string>
+    <string name="roller_breakdown" translatable="true">d%1$d: %2$d + %3$d</string>
+    <string name="mod_minus_one" translatable="true">调整 -1</string>
+    <string name="mod_plus_one" translatable="true">调整 +1</string>
+    <string name="roller_recent" translatable="true">最近: %1$s</string>
+    <string name="btn_close" translatable="true">关闭</string>
+    <string name="paywall_title" translatable="true">LoreTurn Pro 骑士团</string>
+    <string name="paywall_subtitle" translatable="true">解锁 Gemini 2.5 Flash 语音秘籍书记官、遭遇战平衡器、多设备云同步与可打印 PDF 档案。</string>
+    <string name="pro_perk_ai_scribe" translatable="true">â€¢ Gemini 2.5 Flash 语音备忘录书记官与平衡器</string>
+    <string name="pro_perk_cloud_sync" translatable="true">â€¢ 通过谷歌账号实现多战役云同步</string>
+    <string name="pro_perk_pdf_dossier" translatable="true">â€¢ 格式化 PDF 会话档案与怪物卡片导出</string>
+    <string name="pro_perk_multi_campaign" translatable="true">â€¢ 无限战役与致命性分析</string>
+    <string name="paywall_best_value" translatable="true">超值推荐</string>
+    <string name="btn_unlock" translatable="true">解锁</string>
+    <string name="btn_restore_purchases" translatable="true">恢复购买</string>
+    <string name="debug_pro_preview_title" translatable="true">Pro 预览模式 (测试)</string>
+    <string name="debug_pro_preview_desc" translatable="true">在本地切换 Pro 工具以在无需 Google Play 结算的情况下离线验证。</string>
+    <string name="combat_round_and_count" translatable="true">第 %1$d 回合 Â· %2$d 名参战者</string>
+    <string name="cd_share_banner" translatable="true">分享玩家回合横幅</string>
+    <string name="btn_table_banner" translatable="true">桌面上台横幅</string>
+    <string name="btn_next_turn" translatable="true">下一回合</string>
+    <string name="btn_roll_all" translatable="true">全部投掷</string>
+    <string name="btn_add_combatant" translatable="true">添加参战者</string>
+    <string name="combat_empty_title" translatable="true">先攻轨道已就绪</string>
+    <string name="combat_empty_body" translatable="true">添加队伍英雄或从平衡器中部署平衡的怪物波次。</string>
+    <string name="badge_active_turn" translatable="true">行动中</string>
+    <string name="combatant_stat_line" translatable="true">先攻 %1$d (敏捷 %2$+d) Â· AC %3$d</string>
+    <string name="cd_remove_combatant" translatable="true">移除参战者</string>
+    <string name="death_save_pass" translatable="true">成功 %1$d/3</string>
+    <string name="death_save_fail" translatable="true">失败 %1$d/3</string>
+    <string name="chip_concentrating" translatable="true">专注: %1$s</string>
+    <string name="btn_add_condition" translatable="true">+ 添加状态</string>
+    <string name="sheet_new_combatant_title" translatable="true">添加参战者</string>
+    <string name="field_combatant_name" translatable="true">名字</string>
+    <string name="field_max_hp" translatable="true">最大生命值</string>
+    <string name="field_ac" translatable="true">护甲等级 (AC)</string>
+    <string name="btn_save_combatant" translatable="true">加入先攻轨道</string>
+    <string name="section_active_roster" translatable="true">遭遇战花名册 (%1$d)</string>
+    <string name="btn_send_to_combat" translatable="true">部署波次</string>
+    <string name="monster_slot_meta" translatable="true">CR %1$s Â· %2$d XP Â· AC %3$d Â· 生命值 %4$d</string>
+    <string name="section_wave_presets" translatable="true">快捷波次预设</string>
+    <string name="section_srd_bestiary" translatable="true">SRD 怪物图鉴</string>
+    <string name="bestiary_meta" translatable="true">CR %1$s Â· %2$d XP Â· %3$s</string>
+    <string name="btn_add_short" translatable="true">添加</string>
+    <string name="codex_search_label" translatable="true">搜索 NPC、阵营、地点、线索</string>
+    <string name="filter_all" translatable="true">全部</string>
+    <string name="filter_npcs" translatable="true">NPC</string>
+    <string name="filter_locations" translatable="true">地点</string>
+    <string name="btn_add_codex" translatable="true">新建条目</string>
+    <string name="btn_ai_scribe_pro" translatable="true">AI 书记官</string>
+    <string name="btn_ai_scribe_locked" translatable="true">Pro AI 书记官</string>
+    <string name="codex_empty_title" translatable="true">没有匹配的秘籍条目</string>
+    <string name="codex_empty_body" translatable="true">清除筛选条件或添加新的 NPC、酒馆或语音备忘录卡片。</string>
+    <string name="cd_delete_codex" translatable="true">删除秘籍条目</string>
+    <string name="codex_secret_prefix" translatable="true">地下城主秘密: %1$s</string>
+    <string name="codex_voice_memo_prefix" translatable="true">语音备忘录: %1$s</string>
+    <string name="btn_stop_voice" translatable="true">停止录音</string>
+    <string name="btn_record_voice" translatable="true">语音备忘录</string>
+    <string name="btn_stop_playback" translatable="true">停止</string>
+    <string name="btn_play_voice_sec" translatable="true">播放 (%1$ds)</string>
+    <string name="btn_scribe_card" translatable="true">转录</string>
+    <string name="sheet_new_codex_title" translatable="true">新建典籍条目</string>
+    <string name="field_npc_name" translatable="true">NPC 或地点名称</string>
+    <string name="field_region" translatable="true">地区 / 称号</string>
+    <string name="field_faction" translatable="true">阵营</string>
+    <string name="field_quest_hook" translatable="true">任务线索</string>
+    <string name="field_secret_note" translatable="true">地下城主秘密笔记</string>
+    <string name="field_voice_transcript" translatable="true">语音备忘录 / 转录</string>
+    <string name="btn_save_codex" translatable="true">保存到典籍</string>
+    <string name="ai_scribe_sheet_title" translatable="true">Gemini 2.5 Flash 秘籍书记官</string>
+    <string name="ai_scribe_sheet_desc" translatable="true">将混乱的会后语音备忘录转换为结构化的 NPC 卡片、阵营关系和任务线索。</string>
+    <string name="field_npc_name_hint" translatable="true">NPC 名称提示</string>
+    <string name="btn_transcribe_lore" translatable="true">提取秘籍卡片</string>
+    <string name="btn_save_to_codex" translatable="true">将卡片保存到典籍</string>
+    <string name="dossier_pro_active" translatable="true">LoreTurn Pro 已激活</string>
+    <string name="dossier_free_tier" translatable="true">LoreTurn 免费版</string>
+    <string name="dossier_tier_summary" translatable="true">离线战斗、CR 平衡与 NPC 语音备忘录永久免费且无广告。</string>
+    <string name="btn_manage_pro_plans" translatable="true">管理 Pro 方案</string>
+    <string name="section_campaigns" translatable="true">战役与致命性统计</string>
+    <string name="lethality_stats_line" translatable="true">伤害 %1$d Â· 治疗 %2$d Â· 角色倒地 %3$d</string>
+    <string name="field_new_campaign_name" translatable="true">新战役名称 (Pro)</string>
+    <string name="section_exports" translatable="true">会话导出</string>
+    <string name="export_markdown_label" translatable="true">Markdown 回顾</string>
+    <string name="export_csv_label" translatable="true">CSV 战斗日志</string>
+    <string name="export_pdf_label" translatable="true">Pro PDF 档案</string>
+    <string name="section_cloud_sync" translatable="true">可选云同步</string>
+    <string name="cloud_sync_offline_default" translatable="true">离线本地保险库。通过谷歌登录在多台设备间同步 Pro 战役。</string>
+    <string name="btn_google_signin" translatable="true">谷歌登录</string>
+    <string name="btn_sign_out" translatable="true">登出</string>
+    <string name="btn_sync_now" translatable="true">立即同步</string>
+    <string name="section_table_settings" translatable="true">地下城主屏幕偏好设置</string>
+    <string name="setting_dark_dm_screen" translatable="true">暗黑曜石地下城主屏幕</string>
+    <string name="setting_dynamic_color" translatable="true">Material You 动态色彩</string>
+    <string name="setting_hide_monster_hp" translatable="true">在横幅中隐藏怪物准确生命值</string>
+    <string name="msg_concentration_check" translatable="true">针对 %1$s (%2$s) 的专注检定: DC %3$d</string>
+    <string name="msg_added_combatant" translatable="true">已添加 %1$s (先攻 %2$d)</string>
+    <string name="msg_loaded_preset" translatable="true">已加载预设: %1$s</string>
+    <string name="msg_deployed_monsters" translatable="true">已向先攻轨道部署 %1$d 只怪物</string>
+    <string name="msg_applied_rebalance" translatable="true">已将遭遇战平衡调整应用到花名册</string>
+    <string name="msg_codex_saved" translatable="true">已保存 %1$s 到典籍</string>
+    <string name="msg_mic_unavailable" translatable="true">此设备麦克风不可用；请键入语音备忘录笔记代替。</string>
+    <string name="msg_voice_clip_attached" translatable="true">已附加 %1$ds 语音备忘录</string>
+    <string name="msg_voice_clip_missing" translatable="true">未找到录制的音频文件。</string>
+    <string name="msg_campaign_created" translatable="true">已创建战役 %1$s</string>
+    <string name="share_turn_banner_title" translatable="true">分享玩家回合横幅</string>
+    <string name="ai_rebalance_title_locked">Pro：Gemini 2.5 Flash 遭遇平衡器</string>
+    <string name="ai_rebalance_title_pro">Gemini 2.5 Flash 遭遇平衡器</string>
+    <string name="balancer_daily_budget">%2$d 每日 XP 预算的 %1$d%%</string>
+    <string name="balancer_title">5e/SRD CR &amp; XP 平衡器</string>
+    <string name="btn_ai_rebalance">按目标难度重新平衡</string>
+    <string name="btn_apply">应用</string>
+    <string name="btn_apply_rebalance">应用平衡</string>
+    <string name="btn_roll_now">投掷 d%1$d</string>
+    <string name="dialog_condition_title">状态：%1$s</string>
+    <string name="field_dex_mod">敏捷调整值</string>
+    <string name="field_manual_init_optional">手动先攻（可选）</string>
+    <string name="label_duration_rounds">持续时间：%1$d 回合</string>
+    <string name="label_mark_concentration">专注法术</string>
+    <string name="party_level_label">队伍等级：%1$d</string>
+    <string name="party_size_label">队伍人数：%1$d</string>
+</resources>

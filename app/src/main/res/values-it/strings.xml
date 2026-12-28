@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="tile_combat_roller_label" translatable="true">Tiro di Combattimento</string>
+    <string name="widget_name" translatable="true">Turno Tavolo LoreTurn</string>
+    <string name="widget_description" translatable="true">Round RPG attivo, combattente in turno e anteprima prossimo turno.</string>
+    <string name="widget_round_header" translatable="true">Round %1$d Â· LoreTurn</string>
+    <string name="widget_now_acting" translatable="true">Ora: %1$s (%2$d/%3$d PV Â· CA %4$d)</string>
+    <string name="widget_empty_table" translatable="true">Tocca per avviare un incontro</string>
+    <string name="widget_on_deck" translatable="true">In arrivo: %1$s (Iniz %2$d)</string>
+    <string name="shortcut_roll_short" translatable="true">Tiro Rapido</string>
+    <string name="shortcut_roll_long" translatable="true">Rullante di Combattimento</string>
+    <string name="shortcut_encounter_short" translatable="true">Bilanciatore</string>
+    <string name="shortcut_encounter_long" translatable="true">Apri Bilanciatore CR</string>
+    <string name="nav_combat" translatable="true">Combattimento</string>
+    <string name="nav_balancer" translatable="true">Bilanciatore</string>
+    <string name="nav_codex" translatable="true">Codex</string>
+    <string name="nav_dossier" translatable="true">Dossier</string>
+    <string name="badge_pro" translatable="false">PRO</string>
+    <string name="badge_free" translatable="true">GRATIS</string>
+    <string name="cd_quick_roller" translatable="true">Apri tiratore di dadi rapido</string>
+    <string name="rail_round_short" translatable="true">R%1$d</string>
+    <string name="swipe_damage_preview" translatable="true">%1$d DAN</string>
+    <string name="swipe_damage_hint" translatable="true">â†  DAN</string>
+    <string name="swipe_heal_preview" translatable="true">+%1$d CURA</string>
+    <string name="swipe_heal_hint" translatable="true">CURA â†’</string>
+    <string name="diff_trivial" translatable="true">Banale</string>
+    <string name="diff_easy" translatable="true">Facile</string>
+    <string name="diff_medium" translatable="true">Medio</string>
+    <string name="diff_hard" translatable="true">Difficile</string>
+    <string name="diff_deadly" translatable="true">Letale</string>
+    <string name="balancer_xp_summary" translatable="true">%1$d PE agg Â· %2$.1fx</string>
+    <string name="threshold_easy_val" translatable="true">Facile %1$d</string>
+    <string name="threshold_med_val" translatable="true">Med %1$d</string>
+    <string name="threshold_hard_val" translatable="true">Diff %1$d</string>
+    <string name="threshold_deadly_val" translatable="true">Letale %1$d</string>
+    <string name="roller_dialog_title" translatable="true">Tiratore Rapido di Combattimento</string>
+    <string name="roller_breakdown" translatable="true">d%1$d: %2$d + %3$d</string>
+    <string name="mod_minus_one" translatable="true">Mod -1</string>
+    <string name="mod_plus_one" translatable="true">Mod +1</string>
+    <string name="roller_recent" translatable="true">Recente: %1$s</string>
+    <string name="btn_close" translatable="true">Chiudi</string>
+    <string name="paywall_title" translatable="true">Gilda Pro LoreTurn</string>
+    <string name="paywall_subtitle" translatable="true">Sblocca Scribe Vocale Gemini 2.5 Flash, Bilanciatore Incontri, Sincronizzazione Cloud e Dossier PDF Stampabili.</string>
+    <string name="pro_perk_ai_scribe" translatable="true">â€¢ Trascrizione Vocale e Bilanciatore IA Gemini 2.5 Flash</string>
+    <string name="pro_perk_cloud_sync" translatable="true">â€¢ Sincronizzazione Cloud Multi-Campagna via Google</string>
+    <string name="pro_perk_pdf_dossier" translatable="true">â€¢ Esportazione Dossier PDF e Schede Mostro</string>
+    <string name="pro_perk_multi_campaign" translatable="true">â€¢ Campagne Illimitate e Analisi LetalitÃ </string>
+    <string name="paywall_best_value" translatable="true">MIGLIOR VALORE</string>
+    <string name="btn_unlock" translatable="true">Sblocca</string>
+    <string name="btn_restore_purchases" translatable="true">Ripristina Acquisti</string>
+    <string name="debug_pro_preview_title" translatable="true">ModalitÃ  Anteprima Pro (Test)</string>
+    <string name="debug_pro_preview_desc" translatable="true">Attiva gli strumenti Pro localmente per la verifica offline senza Google Play.</string>
+    <string name="combat_round_and_count" translatable="true">Round %1$d Â· %2$d Combattenti</string>
+    <string name="cd_share_banner" translatable="true">Condividi banner turno giocatore</string>
+    <string name="btn_table_banner" translatable="true">Banner Tavolo</string>
+    <string name="btn_next_turn" translatable="true">Prossimo Turno</string>
+    <string name="btn_roll_all" translatable="true">Tira Tutti</string>
+    <string name="btn_add_combatant" translatable="true">Aggiungi Eroe</string>
+    <string name="combat_empty_title" translatable="true">Binario Iniziativa Pronto</string>
+    <string name="combat_empty_body" translatable="true">Aggiungi gli eroi del party o schiera un\'onda bilanciata dal Bilanciatore.</string>
+    <string name="badge_active_turn" translatable="true">ATTIVO</string>
+    <string name="combatant_stat_line" translatable="true">Iniz %1$d (DES %2$+d) Â· CA %3$d</string>
+    <string name="cd_remove_combatant" translatable="true">Rimuovi combattente</string>
+    <string name="death_save_pass" translatable="true">Salvi %1$d/3</string>
+    <string name="death_save_fail" translatable="true">Falliti %1$d/3</string>
+    <string name="chip_concentrating" translatable="true">Conc: %1$s</string>
+    <string name="btn_add_condition" translatable="true">+ Condizione</string>
+    <string name="sheet_new_combatant_title" translatable="true">Aggiungi Combattente</string>
+    <string name="field_combatant_name" translatable="true">Nome</string>
+    <string name="field_max_hp" translatable="true">PV Massimi</string>
+    <string name="field_ac" translatable="true">Classe Armatura (CA)</string>
+    <string name="btn_save_combatant" translatable="true">Aggiungi all\'Iniziativa</string>
+    <string name="section_active_roster" translatable="true">Roster Incontro (%1$d)</string>
+    <string name="btn_send_to_combat" translatable="true">Schiera Onda</string>
+    <string name="monster_slot_meta" translatable="true">GS %1$s Â· %2$d PE Â· CA %3$d Â· PV %4$d</string>
+    <string name="section_wave_presets" translatable="true">Preset Onde Rapide</string>
+    <string name="section_srd_bestiary" translatable="true">Bestiario Mostri SRD</string>
+    <string name="bestiary_meta" translatable="true">GS %1$s Â· %2$d PE Â· %3$s</string>
+    <string name="btn_add_short" translatable="true">Aggiungi</string>
+    <string name="codex_search_label" translatable="true">Cerca PNG, fazioni, luoghi, ganci</string>
+    <string name="filter_all" translatable="true">Tutti</string>
+    <string name="filter_npcs" translatable="true">PNG</string>
+    <string name="filter_locations" translatable="true">Luoghi</string>
+    <string name="btn_add_codex" translatable="true">Nuova Voce</string>
+    <string name="btn_ai_scribe_pro" translatable="true">Scribe IA</string>
+    <string name="btn_ai_scribe_locked" translatable="true">Scribe IA Pro</string>
+    <string name="codex_empty_title" translatable="true">Nessuna Voce Corrispondente</string>
+    <string name="codex_empty_body" translatable="true">Pulisci il filtro o aggiungi un nuovo PNG, taverna o nota vocale.</string>
+    <string name="cd_delete_codex" translatable="true">Elimina voce del codex</string>
+    <string name="codex_secret_prefix" translatable="true">Segreto DM: %1$s</string>
+    <string name="codex_voice_memo_prefix" translatable="true">Nota Vocale: %1$s</string>
+    <string name="btn_stop_voice" translatable="true">Ferma Rec</string>
+    <string name="btn_record_voice" translatable="true">Nota Vocale</string>
+    <string name="btn_stop_playback" translatable="true">Ferma</string>
+    <string name="btn_play_voice_sec" translatable="true">Riproduci (%1$ds)</string>
+    <string name="btn_scribe_card" translatable="true">Trascrivi</string>
+    <string name="sheet_new_codex_title" translatable="true">Nuova Voce Codex</string>
+    <string name="field_npc_name" translatable="true">Nome PNG o Luogo</string>
+    <string name="field_region" translatable="true">Regione / Titolo</string>
+    <string name="field_faction" translatable="true">Fazione</string>
+    <string name="field_quest_hook" translatable="true">Gancio di Quest</string>
+    <string name="field_secret_note" translatable="true">Nota Segreta DM</string>
+    <string name="field_voice_transcript" translatable="true">Nota Vocale / Trascrizione</string>
+    <string name="btn_save_codex" translatable="true">Salva nel Codex</string>
+    <string name="ai_scribe_sheet_title" translatable="true">Scribe Lore Gemini 2.5 Flash</string>
+    <string name="ai_scribe_sheet_desc" translatable="true">Trasforma note vocali post-sessione in schede PNG strutturate, legami di fazione e ganci di quest.</string>
+    <string name="field_npc_name_hint" translatable="true">Indizio Nome PNG</string>
+    <string name="btn_transcribe_lore" translatable="true">Estrai Scheda Lore</string>
+    <string name="btn_save_to_codex" translatable="true">Salva Scheda nel Codex</string>
+    <string name="dossier_pro_active" translatable="true">LoreTurn Pro Attivo</string>
+    <string name="dossier_free_tier" translatable="true">Edizione Gratuita LoreTurn</string>
+    <string name="dossier_tier_summary" translatable="true">Combattimento offline, bilanciamento CR e note vocali PNG sono sempre gratuiti e senza annunci.</string>
+    <string name="btn_manage_pro_plans" translatable="true">Gestisci Piani Pro</string>
+    <string name="section_campaigns" translatable="true">Campagne e Statistiche LetalitÃ </string>
+    <string name="lethality_stats_line" translatable="true">Danni %1$d Â· Cure %2$d Â· K.O. PG %3$d</string>
+    <string name="field_new_campaign_name" translatable="true">Nome Nuova Campagna (Pro)</string>
+    <string name="section_exports" translatable="true">Esportazioni Sessione</string>
+    <string name="export_markdown_label" translatable="true">Resoconto Markdown</string>
+    <string name="export_csv_label" translatable="true">Log Combattimento CSV</string>
+    <string name="export_pdf_label" translatable="true">Dossier PDF Pro</string>
+    <string name="section_cloud_sync" translatable="true">Sincronizzazione Cloud Facoltativa</string>
+    <string name="cloud_sync_offline_default" translatable="true">Vault locale offline. Accedi con Google per sincronizzare le campagne Pro su piÃ¹ dispositivi.</string>
+    <string name="btn_google_signin" translatable="true">Accesso Google</string>
+    <string name="btn_sign_out" translatable="true">Esci</string>
+    <string name="btn_sync_now" translatable="true">Sincronizza Ora</string>
+    <string name="section_table_settings" translatable="true">Preferenze Schermo DM</string>
+    <string name="setting_dark_dm_screen" translatable="true">Schermo DM Ossidiana Scura</string>
+    <string name="setting_dynamic_color" translatable="true">Colori Dinamici Material You</string>
+    <string name="setting_hide_monster_hp" translatable="true">Nascondi PV Esatti Mostro nel Banner</string>
+    <string name="msg_concentration_check" translatable="true">Tiro salvezza Concentrazione per %1$s (%2$s): CD %3$d</string>
+    <string name="msg_added_combatant" translatable="true">Aggiunto %1$s (Iniz %2$d)</string>
+    <string name="msg_loaded_preset" translatable="true">Caricato preset: %1$s</string>
+    <string name="msg_deployed_monsters" translatable="true">Schierati %1$d mostri sul Binario Iniziativa</string>
+    <string name="msg_applied_rebalance" translatable="true">Ribilanciamento incontro applicato al roster</string>
+    <string name="msg_codex_saved" translatable="true">Salvato %1$s nel Codex</string>
+    <string name="msg_mic_unavailable" translatable="true">Microfono non disponibile su questo dispositivo; digita una nota vocale.</string>
+    <string name="msg_voice_clip_attached" translatable="true">Allegata nota vocale di %1$ds</string>
+    <string name="msg_voice_clip_missing" translatable="true">File audio registrato non trovato.</string>
+    <string name="msg_campaign_created" translatable="true">Creata campagna %1$s</string>
+    <string name="share_turn_banner_title" translatable="true">Condividi Banner Turno Giocatore</string>
+    <string name="ai_rebalance_title_locked">Pro: Bilanciatore Incontri Gemini 2.5 Flash</string>
+    <string name="ai_rebalance_title_pro">Bilanciatore Incontri Gemini 2.5 Flash</string>
+    <string name="balancer_daily_budget">%1$d%% di %2$d budget XP giornaliero</string>
+    <string name="balancer_title">Bilanciatore 5e/SRD CR &amp; XP</string>
+    <string name="btn_ai_rebalance">Bilancia per Difficoltà Obiettivo</string>
+    <string name="btn_apply">Applica</string>
+    <string name="btn_apply_rebalance">Applica Bilanciamento</string>
+    <string name="btn_roll_now">Tira d%1$d</string>
+    <string name="dialog_condition_title">Condizione: %1$s</string>
+    <string name="field_dex_mod">Mod DES</string>
+    <string name="field_manual_init_optional">Iniziativa Manuale (opzionale)</string>
+    <string name="label_duration_rounds">Durata: %1$d round</string>
+    <string name="label_mark_concentration">Incantesimo di Concentrazione</string>
+    <string name="party_level_label">Livello Gruppo: %1$d</string>
+    <string name="party_size_label">Dimensione Gruppo: %1$d</string>
+</resources>

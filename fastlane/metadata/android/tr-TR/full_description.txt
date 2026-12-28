@@ -1,0 +1,8 @@
+LoreTurn (com.northfield.loreturn), Northfield Software LTD tarafından Kotlin ve Jetpack Compose ile oluşturulmuş hızlı, reklamsız ve çevrimdışı öncelikli bir Dungeon Master ekranı ve kampanya kodeksidir.
+
+Temel Özellikler:
+• Kenara Sabitlenmiş İnisiyatif Tur Rayı (CombatDeck): 5e kural setleriyle inisiyatif sıralaması, kaydırmalı hasar/iyileştirme hapları, ölüm atışları ve konsantrasyon DC uyarıları.
+• 5e/SRD CR & XP Karşılaşma Dengeleyicisi (BalancerDeck): Canlı zorluk göstergesi, grup boyutu ve seviye ölçeklendirmesi, dalga hazır ayarları ve SRD canavar ansiklopedisi.
+• NPC & Yer Sesli Not Kodeksi (CodexDeck): Faks mühürleri, gizli DM notları ve yerel .m4a sesli not ekleriyle aranabilir bağlayıcı.
+• Masaüstü Süper Güçleri: Glance Ana Ekran Widget'ı, Hızlı Ayarlar Kutucuğu ve QR kodlu Oyuncu Tur Banner'ı.
+• LoreTurn Pro (İsteğe Bağlı): Gemini 2.5 Flash Sesli Not Lore Yazıcısı ve Google Oturum Açma Bulut Eşitlemesi.

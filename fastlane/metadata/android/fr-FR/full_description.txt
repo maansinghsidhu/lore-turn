@@ -1,0 +1,5 @@
+LoreTurn est un écran de Maître du Donjon rapide, sans pub et offline pour Dungeons & Dragons 5e.
+- Piste d'initiative avec gestes de glissement pour dégâts/soins, rappels de concentration et jets de mort.
+- Équilibreur de rencontres CR et XP avec indicateurs de difficulté animés et déploiement de vagues en 1 touche.
+- Classeur de PNJ et de lieux avec notes vocales attachées.
+- Synchro cloud optionnelle Pro et scribe de lore IA Gemini 2.5 Flash.

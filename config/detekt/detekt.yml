@@ -1,0 +1,35 @@
+build:
+  maxIssues: 0
+
+style:
+  MagicNumber:
+    active: false
+  MaxLineLength:
+    maxLineLength: 120
+  UnusedPrivateMember:
+    ignoreAnnotated: ["Preview"]
+  ReturnCount:
+    active: false
+  LoopWithTooManyJumpStatements:
+    active: false
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ["Composable"]
+  TopLevelPropertyNaming:
+    constantPattern: "[A-Z][A-Za-z0-9_]*"
+
+complexity:
+  LargeClass:
+    active: false
+  LongParameterList:
+    ignoreAnnotated: ["Composable"]
+  LongMethod:
+    threshold: 180
+  TooManyFunctions:
+    thresholdInFiles: 35
+    thresholdInClasses: 65
+    thresholdInInterfaces: 30
+    thresholdInObjects: 20
+  CyclomaticComplexMethod:
+    threshold: 25
