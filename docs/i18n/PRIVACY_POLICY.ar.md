@@ -3,7 +3,7 @@
 **تاريخ السريان:** 28 ديسمبر 2026  
 **المطور:** Northfield Software LTD (`Maani Singh`)  
 **العنوان المسجل:** 89 Queens Head Road, Birmingham, UK  
-**بريد الاتصال:** `maanindersinghsidhu@gmail.com`  
+**بريد الاتصال:** `support@northfieldsoftware.co.uk`  
 **هاتف الدعم:** `+447821354276`  
 **الرابط الأساسي:** `https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#lore-turn`
 
@@ -18,4 +18,4 @@
 إذا اخترت تسجيل الدخول عبر Google Credential Manager، تتم مزامنة حسابك في Cloud Firestore (`lore-turn`). عند تشغيل Pro AI Scribe، يتم إرسال النص/الأمر المحدد فقط إلى Firebase AI Logic.
 
 ## 4. تصدير البيانات وحذفها
-يمكنك تصدير بيانات الحملة في أي وقت عبر Markdown أو CSV أو PDF، وحذف المقاتلين الفرديين أو إزالة تثبيت التطبيق لمحو جميع البيانات المحلية. لطلب حذف سجلات المزامنة السحابية، أرسل بريداً إلكترونياً إلى `maanindersinghsidhu@gmail.com`.
+يمكنك تصدير بيانات الحملة في أي وقت عبر Markdown أو CSV أو PDF، وحذف المقاتلين الفرديين أو إزالة تثبيت التطبيق لمحو جميع البيانات المحلية. لطلب حذف سجلات المزامنة السحابية، أرسل بريداً إلكترونياً إلى `support@northfieldsoftware.co.uk`.

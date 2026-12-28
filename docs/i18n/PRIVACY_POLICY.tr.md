@@ -3,7 +3,7 @@
 **Yürürlük Tarihi:** 28 Aralık 2026  
 **Geliştirici:** Northfield Software LTD (`Maani Singh`)  
 **Kayıtlı Adres:** 89 Queens Head Road, Birmingham, UK  
-**İletişim E-postası:** `maanindersinghsidhu@gmail.com`  
+**İletişim E-postası:** `support@northfieldsoftware.co.uk`  
 **Destek Telefonu:** `+447821354276`  
 **Kanonik URL:** `https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#lore-turn`
 
@@ -18,4 +18,4 @@ LoreTurn, zorunlu oturum açma olmaksızın ve üçüncü taraf reklam SDK'ları
 Google Credential Manager ile oturum açmayı seçerseniz, hesabınız Cloud Firestore (`lore-turn`) içinde senkronize edilir. Pro AI Yazıcıyı çalıştırdığınızda yalnızca seçilen metin/istem Firebase AI Logic'e gönderilir.
 
 ## 4. Veri Dışa Aktarımları &amp; Silme
-Kampanya verilerini Markdown, CSV veya PDF aracılığıyla istediğiniz zaman dışa aktarabilir ve tüm yerel verileri temizlemek için uygulamayı kaldırabilirsiniz. Bulut eşitleme kayıtlarının silinmesini istemek için `maanindersinghsidhu@gmail.com` adresine e-posta gönderin.
+Kampanya verilerini Markdown, CSV veya PDF aracılığıyla istediğiniz zaman dışa aktarabilir ve tüm yerel verileri temizlemek için uygulamayı kaldırabilirsiniz. Bulut eşitleme kayıtlarının silinmesini istemek için `support@northfieldsoftware.co.uk` adresine e-posta gönderin.

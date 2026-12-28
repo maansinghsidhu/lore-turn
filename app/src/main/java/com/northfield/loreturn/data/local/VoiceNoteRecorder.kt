@@ -26,17 +26,23 @@ class VoiceNoteRecorder(private val context: Context) {
             @Suppress("DEPRECATION")
             MediaRecorder()
         }
-        rec.apply {
-            setAudioSource(MediaRecorder.AudioSource.MIC)
-            setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
-            setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
-            setAudioEncodingBitRate(96_000)
-            setAudioSamplingRate(44_100)
-            setOutputFile(outFile.absolutePath)
-            prepare()
-            start()
+        try {
+            rec.apply {
+                setAudioSource(MediaRecorder.AudioSource.MIC)
+                setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
+                setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
+                setAudioEncodingBitRate(96_000)
+                setAudioSamplingRate(44_100)
+                setOutputFile(outFile.absolutePath)
+                prepare()
+                start()
+            }
+            recorder = rec
+        } finally {
+            if (recorder !== rec) {
+                runCatching { rec.release() }
+            }
         }
-        recorder = rec
         currentPath = outFile.absolutePath
         startMs = System.currentTimeMillis()
         outFile.absolutePath

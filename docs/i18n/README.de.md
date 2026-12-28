@@ -20,4 +20,4 @@ LoreTurn funktioniert 100% offline ohne Zwangsanmeldung und ohne Werbe-SDKs von 
 
 ---
 **Entwickler:** Northfield Software LTD (Birmingham, Vereinigtes Königreich)  
-**Kontakt:** `maanindersinghsidhu@gmail.com`
+**Kontakt:** `support@northfieldsoftware.co.uk`

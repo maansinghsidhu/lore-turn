@@ -19,6 +19,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -44,11 +45,16 @@ fun EncounterDifficultyGaugeCanvas(
         label = "encounterGaugeNeedle",
     )
 
+    val hardBadgeColor = if (MaterialTheme.colorScheme.surface.luminance() > 0.5f) {
+        Color(0xFF7D5700)
+    } else {
+        BurnishedBrassAccent
+    }
     val badgeColor = when (result.difficulty) {
         DifficultyTier.TRIVIAL -> MaterialTheme.colorScheme.onSurfaceVariant
         DifficultyTier.EASY -> MaterialTheme.colorScheme.tertiary
         DifficultyTier.MEDIUM -> MaterialTheme.colorScheme.secondary
-        DifficultyTier.HARD -> BurnishedBrassAccent
+        DifficultyTier.HARD -> hardBadgeColor
         DifficultyTier.DEADLY -> MaterialTheme.colorScheme.error
     }
 

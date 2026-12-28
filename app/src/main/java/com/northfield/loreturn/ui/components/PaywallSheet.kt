@@ -32,6 +32,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.northfield.loreturn.BuildConfig
 import com.northfield.loreturn.R
 import com.northfield.loreturn.data.billing.EntitlementState
 import com.northfield.loreturn.ui.theme.BurnishedBrassAccent
@@ -111,7 +112,11 @@ fun PaywallSheet(
                             Text(
                                 text = "${offer.formattedPrice} ${offer.billingPeriodLabel}",
                                 style = TabularNumTextStyle.copy(
-                                    color = MaterialTheme.colorScheme.primary,
+                                    color = if (offer.isBestValue) {
+                                        MaterialTheme.colorScheme.onPrimaryContainer
+                                    } else {
+                                        MaterialTheme.colorScheme.primary
+                                    },
                                     fontWeight = FontWeight.Bold,
                                 ),
                             )
@@ -142,34 +147,36 @@ fun PaywallSheet(
                 Text(stringResource(R.string.btn_restore_purchases))
             }
 
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
+            if (BuildConfig.DEBUG) {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.debug_pro_preview_title),
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                        Text(
-                            text = stringResource(R.string.debug_pro_preview_desc),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            ),
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 14.dp, vertical = 10.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.debug_pro_preview_title),
+                                style = MaterialTheme.typography.titleMedium,
+                            )
+                            Text(
+                                text = stringResource(R.string.debug_pro_preview_desc),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                ),
+                            )
+                        }
+                        Switch(
+                            checked = entitlement.proPreviewEnabled,
+                            onCheckedChange = onToggleProPreview,
+                            modifier = Modifier.testTag("switch_pro_preview"),
                         )
                     }
-                    Switch(
-                        checked = entitlement.proPreviewEnabled,
-                        onCheckedChange = onToggleProPreview,
-                        modifier = Modifier.testTag("switch_pro_preview"),
-                    )
                 }
             }
 

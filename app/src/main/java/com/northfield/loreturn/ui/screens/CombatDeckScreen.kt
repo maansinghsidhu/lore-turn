@@ -18,6 +18,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Casino
@@ -40,6 +43,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -181,30 +185,7 @@ fun CombatDeckScreen(
         Spacer(modifier = Modifier.height(10.dp))
 
         if (combatState.combatants.isEmpty()) {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-            ) {
-                Column(
-                    modifier = Modifier.padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.combat_empty_title),
-                        style = MaterialTheme.typography.titleLarge,
-                    )
-                    Text(
-                        text = stringResource(R.string.combat_empty_body),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    Button(
-                        onClick = { onSetShowNewCombatantSheet(true) },
-                        modifier = Modifier.heightIn(min = 48.dp),
-                    ) {
-                        Text(stringResource(R.string.btn_add_combatant))
-                    }
-                }
-            }
+            CombatEmptyCard(onAddCombatant = { onSetShowNewCombatantSheet(true) })
         } else {
             // Edge-Pinned Animated Initiative Turn Rail + Turn Cards
             Row(
@@ -221,7 +202,16 @@ fun CombatDeckScreen(
                     modifier = Modifier.fillMaxHeight(),
                 )
 
+                val combatListState = rememberLazyListState()
+                val topCombatantId = combatState.combatants.firstOrNull()?.id
+                LaunchedEffect(topCombatantId) {
+                    if (topCombatantId != null) {
+                        combatListState.scrollToItem(0)
+                    }
+                }
+
                 LazyColumn(
+                    state = combatListState,
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
@@ -263,6 +253,36 @@ fun CombatDeckScreen(
                 conditionTarget = null
             },
         )
+    }
+}
+
+@Composable
+private fun CombatEmptyCard(
+    onAddCombatant: () -> Unit,
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+    ) {
+        Column(
+            modifier = Modifier.padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.combat_empty_title),
+                style = MaterialTheme.typography.titleLarge,
+            )
+            Text(
+                text = stringResource(R.string.combat_empty_body),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Button(
+                onClick = onAddCombatant,
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
+                Text(stringResource(R.string.btn_add_combatant))
+            }
+        }
     }
 }
 
@@ -490,6 +510,7 @@ private fun AddCombatantModalSheet(
             modifier = Modifier
                 .fillMaxWidth()
                 .semantics { testTagsAsResourceId = true }
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
@@ -585,17 +606,19 @@ private fun AddConditionDialog(
     onDismiss: () -> Unit,
     onAddCondition: (String, Int, Boolean) -> Unit,
 ) {
-    var selectedCond by remember { mutableStateOf("Poisoned") }
-    var rounds by remember { mutableIntStateOf(3) }
-    var isConc by remember { mutableStateOf(false) }
+    var selectedCond by rememberSaveable { mutableStateOf("Poisoned") }
+    var rounds by rememberSaveable { mutableIntStateOf(3) }
+    var isConc by rememberSaveable { mutableStateOf(false) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.dialog_condition_title, combatant.name)) },
         text = {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
                     .semantics { testTagsAsResourceId = true },
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
@@ -650,6 +673,7 @@ private fun AddConditionDialog(
             Button(
                 onClick = { onAddCondition(selectedCond, rounds, isConc) },
                 modifier = Modifier
+                    .semantics { testTagsAsResourceId = true }
                     .heightIn(min = 48.dp)
                     .testTag("btn_save_condition"),
             ) {

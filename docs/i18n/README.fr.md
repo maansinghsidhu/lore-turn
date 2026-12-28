@@ -20,4 +20,4 @@ LoreTurn fonctionne 100% hors-ligne sans connexion obligatoire et sans SDK publi
 
 ---
 **Développeur :** Northfield Software LTD (Birmingham, Royaume-Uni)  
-**Contact :** `maanindersinghsidhu@gmail.com`
+**Contact :** `support@northfieldsoftware.co.uk`

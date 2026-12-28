@@ -3,7 +3,7 @@
 **Effective Date:** December 28, 2026  
 **Developer:** Northfield Software LTD (`Maani Singh`)  
 **Registered Address:** 89 Queens Head Road, Birmingham, UK  
-**Contact Email:** `maanindersinghsidhu@gmail.com`  
+**Contact Email:** `support@northfieldsoftware.co.uk`  
 **Support Phone:** `+447821354276`  
 **Canonical URL:** `https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#lore-turn`
 
@@ -19,4 +19,4 @@ LoreTurn works 100% offline with no mandatory login and zero third-party adverti
 - **Gemini 2.5 Flash (Firebase AI Logic):** When you run Pro AI Lore Scribe or Encounter Rebalancer, only the transcript/prompt or selected clip you submit is sent to Firebase AI Logic to generate your lore card or monster balance suggestion.
 
 ## 4. Data Exports & Deletion
-You may export campaign data at any time via Markdown, CSV, or PDF, and delete individual combatants, codex entries, or uninstall the app to purge all local data. To request deletion of optional cloud sync records, email `maanindersinghsidhu@gmail.com`.
+You may export campaign data at any time via Markdown, CSV, or PDF, and delete individual combatants, codex entries, or uninstall the app to purge all local data. To request deletion of optional cloud sync records, email `support@northfieldsoftware.co.uk`.

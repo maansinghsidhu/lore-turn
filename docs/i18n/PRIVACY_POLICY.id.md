@@ -3,7 +3,7 @@
 **Tanggal Efektif:** 28 Desember 2026  
 **Pengembang:** Northfield Software LTD (`Maani Singh`)  
 **Alamat Terdaftar:** 89 Queens Head Road, Birmingham, UK  
-**Email Kontak:** `maanindersinghsidhu@gmail.com`  
+**Email Kontak:** `support@northfieldsoftware.co.uk`  
 **Telepon Dukungan:** `+447821354276`  
 **URL Kanonik:** `https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#lore-turn`
 
@@ -18,4 +18,4 @@ LoreTurn bekerja 100% offline tanpa login wajib dan tanpa SDK iklan pihak ketiga
 Jika Anda memilih masuk via Google Credential Manager, akun Anda disinkronkan di jalur khusus pengguna Anda di Cloud Firestore (`lore-turn`). Saat Anda menjalankan AI Scribe atau Rebalancer, hanya transkrip/prompt terpilih yang dikirim ke Firebase AI Logic.
 
 ## 4. Ekspor &amp; Penghapusan Data
-Anda dapat mengekspor data kampanye kapan saja melalui Markdown, CSV, atau PDF, dan menghapus petarung, entri kodeks, atau mencopot pemasangan aplikasi untuk menghapus semua data lokal. Untuk meminta penghapusan catatan sinkronisasi cloud, email `maanindersinghsidhu@gmail.com`.
+Anda dapat mengekspor data kampanye kapan saja melalui Markdown, CSV, atau PDF, dan menghapus petarung, entri kodeks, atau mencopot pemasangan aplikasi untuk menghapus semua data lokal. Untuk meminta penghapusan catatan sinkronisasi cloud, email `support@northfieldsoftware.co.uk`.

@@ -3,7 +3,7 @@
 **Fecha de Vigencia:** 28 de diciembre de 2026  
 **Desarrollador:** Northfield Software LTD (`Maani Singh`)  
 **Dirección Registrada:** 89 Queens Head Road, Birmingham, Reino Unido  
-**Correo de Soporte:** `maanindersinghsidhu@gmail.com`  
+**Correo de Soporte:** `support@northfieldsoftware.co.uk`  
 **Teléfono de Soporte:** `+447821354276`  
 **URL Canónica:** `https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#lore-turn`
 
@@ -19,4 +19,4 @@ LoreTurn funciona 100% offline sin inicio de sesión obligatorio y sin SDKs de p
 - **Gemini 2.5 Flash (Firebase AI Logic):** Cuando ejecuta el Scribe de Lore Pro o el Reequilibrador de Encuentros, solo la transcripción/prompt o el clip seleccionado que envíe se transmite a Firebase AI Logic para generar su ficha de lore o sugerencia de balance de monstruos.
 
 ## 4. Exportaciones de Datos y Eliminación
-Puede exportar los datos de su campaña en cualquier momento mediante Markdown, CSV o PDF, y eliminar combatientes individuales, entradas del códice o desinstalar la aplicación para purgar todos los datos locales. Para solicitar la eliminación de registros de sincronización en la nube opcionales, envíe un correo a `maanindersinghsidhu@gmail.com`.
+Puede exportar los datos de su campaña en cualquier momento mediante Markdown, CSV o PDF, y eliminar combatientes individuales, entradas del códice o desinstalar la aplicación para purgar todos los datos locales. Para solicitar la eliminación de registros de sincronización en la nube opcionales, envíe un correo a `support@northfieldsoftware.co.uk`.

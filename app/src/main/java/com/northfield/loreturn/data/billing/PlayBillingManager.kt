@@ -13,6 +13,7 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
+import com.northfield.loreturn.BuildConfig
 import com.northfield.loreturn.data.local.PreferencesRepository
 import com.northfield.loreturn.domain.model.AppTier
 import kotlinx.coroutines.CoroutineScope
@@ -127,6 +128,7 @@ class PlayBillingManager(
     }
 
     fun setProPreviewEnabled(enabled: Boolean) {
+        if (!BuildConfig.DEBUG && enabled) return
         scope.launch {
             preferencesRepository.setProPreviewEnabled(enabled)
             _state.update {
@@ -235,16 +237,22 @@ class PlayBillingManager(
         client.queryPurchasesAsync(
             QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.SUBS).build(),
         ) { subResult, subPurchases ->
-            if (subResult.responseCode == BillingClient.BillingResponseCode.OK) {
+            val subOk = subResult.responseCode == BillingClient.BillingResponseCode.OK
+            if (subOk) {
                 collected.addAll(subPurchases)
             }
             client.queryPurchasesAsync(
                 QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.INAPP).build(),
             ) { inAppResult, inAppPurchases ->
-                if (inAppResult.responseCode == BillingClient.BillingResponseCode.OK) {
+                val inAppOk = inAppResult.responseCode == BillingClient.BillingResponseCode.OK
+                if (inAppOk) {
                     collected.addAll(inAppPurchases)
                 }
-                handlePurchases(collected, clearMissing = true, userInitiated = userInitiated)
+                handlePurchases(
+                    purchases = collected,
+                    clearMissing = subOk && inAppOk,
+                    userInitiated = userInitiated,
+                )
             }
         }
     }

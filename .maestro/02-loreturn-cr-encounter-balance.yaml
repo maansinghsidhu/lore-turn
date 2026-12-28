@@ -1,0 +1,42 @@
+appId: com.northfield.loreturn
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "tab_balancer"
+    timeout: 15000
+- tapOn:
+    id: "tab_balancer"
+- extendedWaitUntil:
+    visible:
+      id: "canvas_difficulty_gauge"
+    timeout: 8000
+- assertVisible:
+    id: "txt_difficulty_tier"
+- assertVisible:
+    id: "txt_adjusted_xp"
+- tapOn:
+    id: "btn_party_size_plus"
+- tapOn:
+    id: "btn_party_level_plus"
+- takeScreenshot: "02_balancer_gauge"
+- scrollUntilVisible:
+    element:
+      id: "btn_preset_preset_goblin_ambush"
+    direction: DOWN
+- tapOn:
+    id: "btn_preset_preset_goblin_ambush"
+- scrollUntilVisible:
+    element:
+      id: "btn_deploy_to_combat"
+    direction: UP
+- tapOn:
+    id: "btn_deploy_to_combat"
+- extendedWaitUntil:
+    visible:
+      id: "card_combatant_0"
+    timeout: 8000
+- assertVisible:
+    id: "canvas_initiative_rail"
+- takeScreenshot: "02_balancer_deployed_combat"

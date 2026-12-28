@@ -18,6 +18,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AutoAwesome
@@ -39,6 +42,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -188,7 +192,16 @@ fun CodexDeckScreen(
                 }
             }
         } else {
+            val codexListState = rememberLazyListState()
+            val topEntryId = entries.firstOrNull()?.id
+            LaunchedEffect(topEntryId) {
+                if (topEntryId != null) {
+                    codexListState.scrollToItem(0)
+                }
+            }
+
             LazyColumn(
+                state = codexListState,
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
@@ -409,6 +422,7 @@ private fun NewCodexModalSheet(
             modifier = Modifier
                 .fillMaxWidth()
                 .semantics { testTagsAsResourceId = true }
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
@@ -527,6 +541,7 @@ private fun AiLoreScribeModalSheet(
             modifier = Modifier
                 .fillMaxWidth()
                 .semantics { testTagsAsResourceId = true }
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
@@ -569,6 +584,9 @@ private fun AiLoreScribeModalSheet(
             }
             lastScribeResult?.let { res ->
                 Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("card_scribe_result"),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
                 ) {
                     Column(

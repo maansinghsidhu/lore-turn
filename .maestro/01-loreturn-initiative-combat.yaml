@@ -1,0 +1,57 @@
+appId: com.northfield.loreturn
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "btn_next_turn"
+    timeout: 15000
+- extendedWaitUntil:
+    visible:
+      id: "card_combatant_0"
+    timeout: 10000
+- assertVisible:
+    id: "canvas_initiative_rail"
+- takeScreenshot: "01_combat_initial"
+- tapOn:
+    id: "btn_roll_initiative"
+- tapOn:
+    id: "btn_next_turn"
+- tapOn:
+    id: "btn_dmg5_0"
+- tapOn:
+    id: "btn_add_combatant"
+- extendedWaitUntil:
+    visible:
+      id: "input_combatant_name"
+    timeout: 5000
+- tapOn:
+    id: "input_combatant_name"
+- inputText: "Ser Gareth"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "btn_save_combatant"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_combatant"
+- extendedWaitUntil:
+    visible:
+      id: "btn_quick_roller"
+    timeout: 5000
+- tapOn:
+    id: "btn_quick_roller"
+- extendedWaitUntil:
+    visible:
+      id: "btn_roll_die_now"
+    timeout: 5000
+- tapOn:
+    id: "btn_roll_die_now"
+- assertVisible:
+    id: "txt_quick_roll_total"
+- takeScreenshot: "01_combat_quick_roller"
+- back
+- extendedWaitUntil:
+    visible:
+      id: "btn_next_turn"
+    timeout: 5000
