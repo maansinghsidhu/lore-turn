@@ -1,6 +1,7 @@
 package com.northfield.loreturn.ui.screens
 
 import android.app.Activity
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -29,7 +30,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -63,7 +63,7 @@ fun DossierDeckScreen(
     onTogglePlayerSafeShare: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val activity = LocalContext.current as? Activity
+    val activity = LocalActivity.current
 
     LazyColumn(
         modifier = modifier
