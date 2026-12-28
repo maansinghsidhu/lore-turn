@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">LoreTurn</string>
+    <string name="app_brand_header" translatable="false">LoreTurn</string>
+
+    <string name="tile_combat_roller_label">Combat Roll</string>
+    <string name="widget_name">LoreTurn Table Turn</string>
+    <string name="widget_description">Live RPG round, active combatant, and next turn preview.</string>
+    <string name="widget_round_header">Round %1$d · LoreTurn</string>
+    <string name="widget_now_acting">Now: %1$s (%2$d/%3$d HP · AC %4$d)</string>
+    <string name="widget_empty_table">Tap to start an encounter</string>
+    <string name="widget_on_deck">On Deck: %1$s (Init %2$d)</string>
+
+    <string name="shortcut_roll_short">Combat Roll</string>
+    <string name="shortcut_roll_long">Instant Combat Roller</string>
+    <string name="shortcut_encounter_short">Balancer</string>
+    <string name="shortcut_encounter_long">Open CR Encounter Balancer</string>
+
+    <string name="nav_combat">Combat</string>
+    <string name="nav_balancer">Balancer</string>
+    <string name="nav_codex">Codex</string>
+    <string name="nav_dossier">Dossier</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">FREE</string>
+    <string name="cd_quick_roller">Open instant combat dice roller</string>
+
+    <string name="rail_round_short">R%1$d</string>
+    <string name="swipe_damage_preview">%1$d DMG</string>
+    <string name="swipe_damage_hint">← DMG</string>
+    <string name="swipe_heal_preview">+%1$d HEAL</string>
+    <string name="swipe_heal_hint">HEAL →</string>
+
+    <string name="diff_trivial">Trivial</string>
+    <string name="diff_easy">Easy</string>
+    <string name="diff_medium">Medium</string>
+    <string name="diff_hard">Hard</string>
+    <string name="diff_deadly">Deadly</string>
+    <string name="balancer_xp_summary">%1$d adj XP · %2$.1fx</string>
+    <string name="threshold_easy_val">Easy %1$d</string>
+    <string name="threshold_med_val">Med %1$d</string>
+    <string name="threshold_hard_val">Hard %1$d</string>
+    <string name="threshold_deadly_val">Deadly %1$d</string>
+
+    <string name="roller_dialog_title">Instant Combat Roller</string>
+    <string name="roller_breakdown">d%1$d: %2$d + %3$d</string>
+    <string name="mod_minus_one">Mod -1</string>
+    <string name="mod_plus_one">Mod +1</string>
+    <string name="roller_recent">Recent: %1$s</string>
+    <string name="btn_roll_now">Roll d%1$d</string>
+    <string name="btn_close">Close</string>
+
+    <string name="paywall_title">LoreTurn Pro Guild</string>
+    <string name="paywall_subtitle">Unlock Gemini 2.5 Flash Voice-to-Lore Scribe, Encounter Rebalancer, Multi-Device Cloud Sync, and Printable PDF Dossiers.</string>
+    <string name="pro_perk_ai_scribe">• Gemini 2.5 Flash Voice-Note Scribe &amp; Encounter Rebalancer</string>
+    <string name="pro_perk_cloud_sync">• Multi-Campaign Cloud Sync via Google Sign-In</string>
+    <string name="pro_perk_pdf_dossier">• Formatted PDF Session Dossier &amp; Stat-Card Export</string>
+    <string name="pro_perk_multi_campaign">• Unlimited Campaigns &amp; Lethality Analytics</string>
+    <string name="paywall_best_value">BEST VALUE</string>
+    <string name="btn_unlock">Unlock</string>
+    <string name="btn_restore_purchases">Restore Purchases</string>
+    <string name="debug_pro_preview_title">Pro Preview Mode (Test Switch)</string>
+    <string name="debug_pro_preview_desc">Toggle Pro tools locally for offline verification without Play Store billing.</string>
+
+    <string name="combat_round_and_count">Round %1$d · %2$d Combatants</string>
+    <string name="cd_share_banner">Share player turn banner</string>
+    <string name="btn_table_banner">Table Banner</string>
+    <string name="btn_next_turn">Next Turn</string>
+    <string name="btn_roll_all">Roll All</string>
+    <string name="btn_add_combatant">Add Fighter</string>
+    <string name="combat_empty_title">Initiative Rail Ready</string>
+    <string name="combat_empty_body">Add party heroes or send a balanced monster wave from the Balancer deck.</string>
+    <string name="badge_active_turn">ACTING</string>
+    <string name="combatant_stat_line">Init %1$d (DEX %2$+d) · AC %3$d</string>
+    <string name="cd_remove_combatant">Remove combatant</string>
+    <string name="death_save_pass">Saves %1$d/3</string>
+    <string name="death_save_fail">Fails %1$d/3</string>
+    <string name="chip_concentrating">Conc: %1$s</string>
+    <string name="btn_add_condition">+ Condition</string>
+
+    <string name="sheet_new_combatant_title">Add Combatant</string>
+    <string name="field_combatant_name">Name</string>
+    <string name="field_max_hp">Max HP</string>
+    <string name="field_ac">AC</string>
+    <string name="field_dex_mod">DEX Mod</string>
+    <string name="field_manual_init_optional">Manual Initiative (optional)</string>
+    <string name="btn_save_combatant">Add to Turn Rail</string>
+
+    <string name="dialog_condition_title">Condition: %1$s</string>
+    <string name="label_duration_rounds">Duration: %1$d rounds</string>
+    <string name="label_mark_concentration">Concentration Spell</string>
+    <string name="btn_apply">Apply</string>
+
+    <string name="balancer_title">5e/SRD CR &amp; XP Balancer</string>
+    <string name="party_size_label">Party Size: %1$d</string>
+    <string name="party_level_label">Party Level: %1$d</string>
+    <string name="balancer_daily_budget">%1$d%% of %2$d Daily XP Budget</string>
+    <string name="ai_rebalance_title_pro">Gemini 2.5 Flash Encounter Rebalancer</string>
+    <string name="ai_rebalance_title_locked">Pro: Gemini 2.5 Flash Encounter Rebalancer</string>
+    <string name="btn_ai_rebalance">Rebalance for Target Difficulty</string>
+    <string name="btn_apply_rebalance">Apply Rebalance</string>
+    <string name="section_active_roster">Encounter Roster (%1$d)</string>
+    <string name="btn_send_to_combat">Deploy Wave</string>
+    <string name="monster_slot_meta">CR %1$s · %2$d XP · AC %3$d · HP %4$d</string>
+    <string name="section_wave_presets">Quick Wave Presets</string>
+    <string name="section_srd_bestiary">SRD Monster Bestiary</string>
+    <string name="bestiary_meta">CR %1$s · %2$d XP · %3$s</string>
+    <string name="btn_add_short">Add</string>
+
+    <string name="codex_search_label">Search NPCs, factions, locations, hooks</string>
+    <string name="filter_all">All</string>
+    <string name="filter_npcs">NPCs</string>
+    <string name="filter_locations">Locations</string>
+    <string name="btn_add_codex">New Entry</string>
+    <string name="btn_ai_scribe_pro">AI Scribe</string>
+    <string name="btn_ai_scribe_locked">Pro AI Scribe</string>
+    <string name="codex_empty_title">No Lore Entries Match</string>
+    <string name="codex_empty_body">Clear your filter or add a new NPC, tavern, or voice memo card.</string>
+    <string name="cd_delete_codex">Delete lore entry</string>
+    <string name="codex_secret_prefix">DM Secret: %1$s</string>
+    <string name="codex_voice_memo_prefix">Voice Note: %1$s</string>
+    <string name="btn_stop_voice">Stop Rec</string>
+    <string name="btn_record_voice">Voice Note</string>
+    <string name="btn_stop_playback">Stop</string>
+    <string name="btn_play_voice_sec">Play (%1$ds)</string>
+    <string name="btn_scribe_card">Scribe</string>
+
+    <string name="sheet_new_codex_title">New Codex Entry</string>
+    <string name="field_npc_name">NPC or Location Name</string>
+    <string name="field_region">Region / Title</string>
+    <string name="field_faction">Faction</string>
+    <string name="field_quest_hook">Quest Hook</string>
+    <string name="field_secret_note">Secret DM Note</string>
+    <string name="field_voice_transcript">Voice Memo / Transcript</string>
+    <string name="btn_save_codex">Save to Codex</string>
+
+    <string name="ai_scribe_sheet_title">Gemini 2.5 Flash Lore Scribe</string>
+    <string name="ai_scribe_sheet_desc">Turn raw post-session voice notes into structured NPC cards, faction ties, and quest hooks.</string>
+    <string name="field_npc_name_hint">NPC Name Hint</string>
+    <string name="btn_transcribe_lore">Extract Lore Card</string>
+    <string name="btn_save_to_codex">Save Card to Codex</string>
+
+    <string name="dossier_pro_active">LoreTurn Pro Active</string>
+    <string name="dossier_free_tier">LoreTurn Free Edition</string>
+    <string name="dossier_tier_summary">Offline combat, CR balancing, and NPC voice memos are always free and ad-free.</string>
+    <string name="btn_manage_pro_plans">Manage Pro Plans</string>
+    <string name="section_campaigns">Campaigns &amp; Lethality Stats</string>
+    <string name="lethality_stats_line">Damage %1$d · Healing %2$d · PC Downs %3$d</string>
+    <string name="field_new_campaign_name">New Campaign Name (Pro)</string>
+    <string name="section_exports">Session Exports</string>
+    <string name="export_markdown_label">Markdown Recap</string>
+    <string name="export_csv_label">CSV Combat Log</string>
+    <string name="export_pdf_label">Pro PDF Dossier</string>
+    <string name="section_cloud_sync">Optional Cloud Sync</string>
+    <string name="cloud_sync_offline_default">Offline-first local vault. Sign in with Google to sync Pro campaigns across devices.</string>
+    <string name="btn_google_signin">Google Sign-In</string>
+    <string name="btn_sign_out">Sign Out</string>
+    <string name="btn_sync_now">Sync Now</string>
+    <string name="section_table_settings">DM Screen Preferences</string>
+    <string name="setting_dark_dm_screen">Dark Obsidian DM Screen</string>
+    <string name="setting_dynamic_color">Material You Dynamic Colors</string>
+    <string name="setting_hide_monster_hp">Hide Exact Monster HP in Table Banner</string>
+
+    <string name="msg_concentration_check">Concentration Check for %1$s (%2$s): DC %3$d</string>
+    <string name="msg_added_combatant">Added %1$s (Init %2$d)</string>
+    <string name="msg_loaded_preset">Loaded preset: %1$s</string>
+    <string name="msg_deployed_monsters">Deployed %1$d monsters to Combat Rail</string>
+    <string name="msg_applied_rebalance">Applied encounter rebalance to roster</string>
+    <string name="msg_codex_saved">Saved %1$s to Codex</string>
+    <string name="msg_mic_unavailable">Microphone unavailable on this device; type a voice memo note instead.</string>
+    <string name="msg_voice_clip_attached">Attached %1$ds voice memo</string>
+    <string name="msg_voice_clip_missing">Recorded audio file was not found.</string>
+    <string name="msg_campaign_created">Created campaign %1$s</string>
+    <string name="share_turn_banner_title">Share Player Turn Banner</string>
+</resources>

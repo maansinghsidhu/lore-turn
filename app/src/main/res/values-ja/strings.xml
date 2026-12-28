@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="tile_combat_roller_label" translatable="true">ã‚ã‚ã „ã ®ã ¨ã —ã „ã „ã‚‰ã ™ã „</string> <!-- Combat Roll -->
+    <string name="widget_name" translatable="true">LoreTurn ãƒ†ãƒ¼ãƒ–ãƒ«ãƒ ãƒ¼ãƒ³</string>
+    <string name="widget_description" translatable="true">ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ã ªRPGãƒ©ã‚¦ãƒ³ãƒ‰ã€ å¯¾è±¡ã‚³ãƒ ãƒƒãƒˆã€ æ¬¡ãƒ ãƒ¼ãƒ³ã ®ãƒ—ãƒ¬ãƒ“ãƒ¥ãƒ¼ã€‚</string>
+    <string name="widget_round_header" translatable="true">ãƒ©ã‚¦ãƒ³ãƒ‰ %1$d Â· LoreTurn</string>
+    <string name="widget_now_acting" translatable="true">è¡Œå‹•ä¸: %1$s (%2$d/%3$d HP Â· AC %4$d)</string>
+    <string name="widget_empty_table" translatable="true">ã‚¿ãƒƒãƒ—ã —ã ¦ã‚¨ãƒ³ã‚«ã‚¦ãƒ³ã‚¿ãƒ¼ã‚’é–‹å§‹</string>
+    <string name="widget_on_deck" translatable="true">å¾…æ©Ÿ: %1$s (å…ˆ %2$d)</string>
+
+    <string name="shortcut_roll_short" translatable="true">ã‚³ãƒ ãƒƒãƒˆãƒ­ãƒ¼ãƒ«</string>
+    <string name="shortcut_roll_long" translatable="true">ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆã‚³ãƒ ãƒƒãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼</string>
+    <string name="shortcut_encounter_short" translatable="true">ãƒ ãƒ©ãƒ³ã‚µãƒ¼</string>
+    <string name="shortcut_encounter_long" translatable="true">CRã‚¨ãƒ³ã‚«ã‚¦ãƒ³ã‚¿ãƒ¼ãƒ ãƒ©ãƒ³ã‚µãƒ¼ã‚’é–‹ã  </string>
+
+    <string name="nav_combat" translatable="true">ã‚³ãƒ ãƒƒãƒˆ</string>
+    <string name="nav_balancer" translatable="true">ãƒ ãƒ©ãƒ³ã‚µãƒ¼</string>
+    <string name="nav_codex" translatable="true">ã‚³ãƒ‡ãƒƒã‚¯ã‚¹</string>
+    <string name="nav_dossier" translatable="true">ãƒ‰ã‚·ã‚</string>
+
+    <string name="badge_pro" translatable="false">PRO</string>
+    <string name="badge_free" translatable="true">FREE</string>
+    <string name="cd_quick_roller" translatable="true">ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆã‚³ãƒ ãƒƒãƒˆãƒ€ã‚¤ã‚¹ãƒ©ãƒ¼ã‚’é–‹ã  </string>
+
+    <string name="rail_round_short" translatable="true">R%1$d</string>
+    <string name="swipe_damage_preview" translatable="true">%1$d DMG</string>
+    <string name="swipe_damage_hint" translatable="true">â†  DMG</string>
+    <string name="swipe_heal_preview" translatable="true">+%1$d HEAL</string>
+    <string name="swipe_heal_hint" translatable="true">HEAL â†’</string>
+
+    <string name="diff_trivial" translatable="true">è»½å¾®</string>
+    <string name="diff_easy" translatable="true">ç°¡å ˜</string>
+    <string name="diff_medium" translatable="true">ä¸ç‰</string>
+    <string name="diff_hard" translatable="true">é›£ã —ã „</string>
+    <string name="diff_deadly" translatable="true">è‡´å‘½çš„</string>
+    <string name="balancer_xp_summary" translatable="true">%1$d èª¿æ•´XP Â· %2$.1fx</string>
+    <string name="threshold_easy_val" translatable="true">ç°¡å ˜ %1$d</string>
+    <string name="threshold_med_val" translatable="true">ä¸ç‰ %1$d</string>
+    <string name="threshold_hard_val" translatable="true">é›£ %1$d</string>
+    <string name="threshold_deadly_val" translatable="true">è‡´å‘½ %1$d</string>
+
+    <string name="roller_dialog_title" translatable="true">ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ãƒˆã‚³ãƒ ãƒƒãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼</string>
+    <string name="roller_breakdown" translatable="true">d%1$d: %2$d + %3$d</string>
+    <string name="mod_minus_one" translatable="true">å —æ•Ž -1</string>
+    <string name="mod_plus_one" translatable="true">è£œæ­£ +1</string>
+    <string name="roller_recent" translatable="true">æœ€è¿‘: %1$s</string>
+    <string name="btn_close" translatable="true">é–‰ã˜</string>
+
+    <string name="paywall_title" translatable="true">LoreTurn Pro ã‚®ãƒ«ãƒ‰</string>
+    <string name="paywall_subtitle" translatable="true">Gemini 2.5 Flash èªžå£°ãƒ­ãƒ¼ã‚¹ã‚¯ãƒ©ã‚¤ãƒ–ã€ ã‚¨ãƒ³ã‚«ã‚¦ãƒ³ã‚¿ãƒ¼ãƒ ãƒ©ãƒ³ã‚µãƒ¼ã€ ã‚¯ãƒ©ã‚¦ãƒ‰å ŒæœŸã€ ãƒ•ã‚©ãƒžãƒƒãƒˆPDFã‚’ã‚¢ãƒ³ãƒ­ãƒƒã‚¯ã€‚</string>
+    <string name="pro_perk_ai_scribe" translatable="true">â€¢ Gemini 2.5 Flash èªžå£°ãƒ¡ãƒ¢ã‚¹ã‚¯ãƒ©ã‚¤ãƒ– &amp; ãƒ ãƒ©ãƒ³ã‚µãƒ¼</string>
+    <string name="pro_perk_cloud_sync" translatable="true">â€¢ Googleã‚µã‚¤ãƒ³ã‚¤ãƒ³ã‚’ä½¿ã £ã Ÿãƒžãƒ«ãƒã‚ãƒ£ãƒ³ãƒšãƒ¼ãƒ³ã‚¯ãƒ©ã‚¦ãƒ‰å ŒæœŸ</string>
+    <string name="pro_perk_pdf_dossier" translatable="true">â€¢ ãƒ•ã‚©ãƒžãƒƒãƒˆPDFã‚ã‚·ãƒ§ãƒ³ãƒ‰ã‚·ã‚ &amp; ã‚¹ãƒ„ãƒ¼ã‚«ãƒ¼ãƒ‰å‡ºåŠ›</string>
+    <string name="pro_perk_multi_campaign" translatable="true">â€¢ å¯¾å¿œãƒžãƒ«ãƒã‚ãƒ£ãƒ³ãƒšãƒ¼ãƒ³ &amp; è‡´å‘½åº¦åˆ†æž </string>
+    <string name="paywall_best_value" translatable="true">æœ€é«˜ã ®ä¾¡å€¼</string>
+    <string name="btn_unlock" translatable="true">ã‚¢ãƒ³ãƒ­ãƒƒã‚¯</string>
+    <string name="btn_restore_purchases" translatable="true">è³¼å…¥ã ®å¾©å…ƒ</string>
+    <string name="debug_pro_preview_title" translatable="true">Proãƒ—ãƒ¬ãƒ“ãƒ¥ãƒ¼ãƒ¢ãƒ¼ãƒ‰ (ãƒ†ã‚¹ãƒˆ)</string>
+    <string name="debug_pro_preview_desc" translatable="true">Google Playèªæ¸¯ã ªã —ã §ã‚ªãƒ•ãƒ©ã‚¤ãƒ³æ¤œè¨¼ç”¨ã «Proãƒ„ãƒ¼ãƒ«ã‚’ãƒˆã‚ã‚°ãƒ«ã‚ªãƒ•</string>
+
+    <string name="combat_round_and_count" translatable="true">ãƒ©ã‚¦ãƒ³ãƒ‰ %1$d Â· %2$d ã‚³ãƒ ãƒƒãƒˆ</string>
+    <string name="cd_share_banner" translatable="true">ãƒ—ãƒ¬ãƒ¤ãƒ¼ã‚¿ãƒ¼ãƒ³ãƒ ãƒ£ãƒ³ãƒŠãƒ¼ã‚’å…±æœ‰</string>
+    <string name="btn_table_banner" translatable="true">ãƒ†ãƒ¼ãƒ–ãƒ«ãƒ ãƒ£ãƒ³ãƒŠãƒ¼</string>
+    <string name="btn_next_turn" translatable="true">æ¬¡ãƒ ãƒ¼ãƒ³</string>
+    <string name="btn_roll_all" translatable="true">å…¨ã‚ãƒ­ãƒ¼ãƒ«</string>
+    <string name="btn_add_combatant" translatable="true">ãƒ•ã‚¡ã‚¤ã‚¿ãƒ¼è¿½åŠ </string>
+    <string name="combat_empty_title" translatable="true">ã‚¤ãƒ‹ã‚·ãƒ£ãƒ„ã‚£ãƒœãƒ¼ãƒ‰æº–å‚™å®Œäº†</string>
+    <string name="combat_empty_body" translatable="true">ãƒ‘ãƒ¼ãƒ†ã‚£ãƒ¼ã ®è‹±é›„ã‚’è¿½åŠ ã ™ã‚‹ã ‹ã€ ãƒ ãƒ©ãƒ³ã‚µãƒ¼ã ‹ã‚‰ãƒ¢ãƒ³ã‚¹ã‚¿ãƒ¼ã‚’é… ç½®ã —ã ¾ã ™ã€‚</string>
+    <string name="badge_active_turn" translatable="true">è¡Œå‹•ä¸</string>
+    <string name="combatant_stat_line" translatable="true">å…ˆ %1$d (DEX %2$+d) Â· AC %3$d</string>
+    <string name="cd_remove_combatant" translatable="true">ã‚³ãƒ ãƒƒãƒˆã‚’å‰Šé™¤</string>
+    <string name="death_save_pass" translatable="true">æˆ réussi %1$d/3</string>
+    <string name="death_save_fail" translatable="true">å¤±æ•— %1$d/3</string>
+    <string name="chip_concentrating" translatable="true">é›†ä¸: %1$s</string>
+    <string name="btn_add_condition" translatable="true">+ çŠ¶æ…‹è¿½åŠ </string>
+
+    <string name="sheet_new_combatant_title" translatable="true">ã‚³ãƒ ãƒƒãƒˆè¿½åŠ </string>
+    <string name="field_combatant_name" translatable="true">å  å‰ </string>
+    <string name="field_max_hp" translatable="true">æœ€å¤§HP</string>
+    <string name="field_ac" translatable="true">AC (é˜²å¾¡åŠ</string>
+    <string name="btn_save_combatant" translatable="true">ã‚¤ãƒ‹ã‚·ãƒ£ãƒ„ã‚£ãƒœãƒ¼ãƒ‰ã‚è¿½åŠ </string>
+
+    <string name="section_active_roster" translatable="true">ã‚¨ãƒ³ã‚«ã‚¦ãƒ³ã‚¿ãƒ¼ãƒ­ã‚¹ã‚¿ãƒ¼ (%1$d)</string>
+    <string name="btn_send_to_combat" translatable="true">ã‚¦ã‚§ãƒ¼ãƒ–é… ç½®</string>
+    <string name="monster_slot_meta" translatable="true">CR %1$s Â· %2$d XP Â· AC %3$d Â· HP %4$d</string>
+    <string name="section_wave_presets" translatable="true">ã‚¯ã‚¤ãƒƒã‚¯ã‚¦ã‚§ãƒ¼ãƒ–ãƒ—ãƒ¬ã‚ãƒˆ</string>
+    <string name="section_srd_bestiary" translatable="true">SRDãƒ¢ãƒ³ã‚¹ã‚¿ãƒ¼ãƒ™ã‚¹ãƒˆã‚¢ãƒª</string>
+    <string name="bestiary_meta" translatable="true">CR %1$s Â· %2$d XP Â· %3$s</string>
+    <string name="btn_add_short" translatable="true">è¿½åŠ </string>
+
+    <string name="codex_search_label" translatable="true">NPCã€ é™£è¥ã€ å ´æ‰€ã€ ã‚¯ã‚¨ã‚¹ãƒˆã‚’æ¤œç´¢</string>
+    <string name="filter_all" translatable="true">ã ™ã ¹ã </string>
+    <string name="filter_npcs" translatable="true">NPC</string>
+    <string name="filter_locations" translatable="true">å ´æ‰€</string>
+    <string name="btn_add_codex" translatable="true">æ–°è¦ è¨˜äº‹</string>
+    <string name="btn_ai_scribe_pro" translatable="true">AIã‚¹ã‚¯ãƒ©ã‚¤ãƒ–</string>
+    <string name="btn_ai_scribe_locked" translatable="true">Pro AIã‚¹ã‚¯ãƒ©ã‚¤ãƒ–</string>
+    <string name="codex_empty_title" translatable="true">ä¸€è‡´ã ™ã‚‹ãƒ­ãƒ¼ã‚¹è¨˜äº‹ã Œã ‚ã‚Šã ¾ã ›ã‚“</string>
+    <string name="codex_empty_body" translatable="true">ãƒ•ã‚£ãƒ«ã‚¿ãƒ¼ã‚ã‚¯ãƒªã‚¢ã ™ã‚‹ã ‹ã€ æ–°ã —ã „NPCã‚„é… å¸ã‚è¿½åŠ ã —ã ¾ã ™ã€‚</string>
+    <string name="cd_delete_codex" translatable="true">ãƒ­ãƒ¼ã‚¹è¨˜äº‹ã‚å‰Šé™¤</string>
+    <string name="codex_secret_prefix" translatable="true">DMç§˜å¯†: %1$s</string>
+    <string name="codex_voice_memo_prefix" translatable="true">èªžå£°ãƒ¡ãƒ¢: %1$s</string>
+    <string name="btn_stop_voice" translatable="true">èªžå£°å œæ­¢</string>
+    <string name="btn_record_voice" translatable="true">èªžå£°ãƒ¡ãƒ¢</string>
+    <string name="btn_stop_playback" translatable="true">å œæ­¢</string>
+    <string name="btn_play_voice_sec" translatable="true">å† ç”Ÿ (%1$ds)</string>
+    <string name="btn_scribe_card" translatable="true">ã‚¹ã‚¯ãƒ©ã‚¤ãƒ–</string>
+
+    <string name="sheet_new_codex_title" translatable="true">æ–°ã —ã „ã‚³ãƒ‡ãƒƒã‚¯ã‚¹è¨˜äº‹</string>
+    <string name="field_npc_name" translatable="true">NPCã ¾ã Ÿã ¯å ´æ‰€å  </string>
+    <string name="field_region" translatable="true">åœ°åŸŸ / ã‚¿ã‚¤ãƒˆãƒ«</string>
+    <string name="field_faction" translatable="true">é™£è¥</string>
+    <string name="field_quest_hook" translatable="true">ã‚¯ã‚¨ã‚¹ãƒˆãƒ•ãƒƒã‚¯</string>
+    <string name="field_secret_note" translatable="true">DMç§˜å¯†ãƒ¡ãƒ¢</string>
+    <string name="field_voice_transcript" translatable="true">èªžå£°ãƒ¡ãƒ¢ / æ›¸ã  å –ã‚Š</string>
+    <string name="btn_save_codex" translatable="true">ã‚³ãƒ‡ãƒƒã‚¯ã‚¹ã‚ä¿ å­</string>
+
+    <string name="ai_scribe_sheet_title" translatable="true">Gemini 2.5 Flash ãƒ­ãƒ¼ã‚¹ã‚¹ã‚¯ãƒ©ã‚¤ãƒ–</string>
+    <string name="ai_scribe_sheet_desc" translatable="true">ã‚ãƒƒã‚·ãƒ§ãƒ³å¾Œã ®èªžå£°ãƒ¡ãƒ¢ã‚æ§‹é€ çŒ´ã •ã‚Œã ŸNPCã‚«ãƒ¼ãƒ‰ã€ é™£è¥ã€ ã‚¯ã‚¨ã‚¹ãƒˆãƒ•ãƒƒã‚¯ã «å¤§æ„›</string>
+    <string name="field_npc_name_hint" translatable="true">NPCå  ã‚2</string>
+    <string name="btn_transcribe_lore" translatable="true">ãƒ­ãƒ¼ã‚¹ã‚«ãƒ¼ãƒ‰ã‚æŠ½å‡º</string>
+    <string name="btn_save_to_codex" translatable="true">ã‚«ãƒ¼ãƒ‰ã‚ã‚³ãƒ‡ãƒƒã‚¯ã‚¹ã‚ä¿ å­</string>
+
+    <string name="dossier_pro_active" translatable="true">LoreTurn Pro æœ‰åŠ</string>
+    <string name="dossier_free_tier" translatable="true">LoreTurn ãƒ•ãƒªãƒ¼ç‰ˆ</string>
+    <string name="dossier_tier_summary" translatable="true">ã‚ªãƒ•ãƒ©ã‚¤ãƒ³ã‚³ãƒ ãƒƒãƒˆã€ CRãƒ ãƒ©ãƒ³ã‚¹ã€ èªžå£°ãƒ¡ãƒ¢ã ¯å¸¸ã «å…Žè²ã §åºƒå‘Šã ªã —ã §ã ™ã€‚</string>
+    <string name="btn_manage_pro_plans" translatable="true">Proãƒ—ãƒ©ãƒ³ç®¡ç †</string>
+    <string name="section_campaigns" translatable="true">ã‚ãƒ£ãƒ³ãƒšãƒ¼ãƒ³ &amp; è‡´å‘½åº¦çµ±è¨</string>
+    <string name="lethality_stats_line" translatable="true">ãƒ€ãƒ¡ãƒ¼ã‚¸ %1$d Â· å›žå¾© %2$d Â· PC_KO %3$d</string>
+    <string name="field_new_campaign_name" translatable="true">æ–°ã —ã „ã‚ãƒ£ãƒ³ãƒšãƒ¼ãƒ³å   (Pro)</string>
+    <string name="section_exports" translatable="true">ã‚ãƒƒã‚·ãƒ§ãƒ³å‡ºåŠ</string>
+    <string name="export_markdown_label" translatable="true">Markdownå† è¦‹</string>
+    <string name="export_csv_label" translatable="true">CSVã‚³ãƒ ãƒƒãƒˆãƒã‚°</string>
+    <string name="export_pdf_label" translatable="true">Pro PDFãƒ‰ã‚·ã‚</string>
+    <string name="section_cloud_sync" translatable="true">ã‚ªãƒ—ã‚·ãƒ§ãƒ³ã‚¯ãƒ©ã‚¦ãƒ‰å ŒæœŸ</string>
+    <string name="cloud_sync_offline_default" translatable="true">ã‚ªãƒ•ãƒ©ã‚¤ãƒ³ãƒœãƒ¼ãƒ«ãƒˆã€ Googleã‚µã‚¤ãƒ³ã‚¤ãƒ³ã §è¤‡æ•°å °ã ®ãƒ‡ãƒ ã‚¤ã‚¹ã §Proã‚ãƒ£ãƒ³ãƒšãƒ¼ãƒ³ã‚å ŒæœŸã —ã ¾ã ™ã€‚</string>
+    <string name="btn_google_signin" translatable="true">Googleã‚µã‚¤ãƒ³ã‚¤ãƒ³</string>
+    <string name="btn_sign_out" translatable="true">ã‚µã‚¤ãƒ³ã‚¢ã‚¦ãƒ</string>
+    <string name="btn_sync_now" translatable="true">ä»Šã ™ã  å ŒæœŸ</string>
+    <string name="section_table_settings" translatable="true">DMç”»é¢è¨å®</string>
+    <string name="setting_dark_dm_screen" translatable="true">ãƒ€ãƒ¼ã‚¯ã‚ªã‚ã‚¸ãƒ‡ã‚£ã‚¢ãƒ³DMç”»é¢</string>
+    <string name="setting_dynamic_color" translatable="true">Material You ãƒ€ã‚¤ãƒŠãƒŸãƒƒã‚¯ã‚«ãƒ©ãƒ¼</string>
+    <string name="setting_hide_monster_hp" translatable="true">ãƒ ãƒ£ãƒ³ãƒŠãƒ¼ã §æ­£è¦ ã ®ãƒ¢ãƒ³ã‚¹ã‚¿ãƒ¼HPã‚éš ã ™</string>
+
+    <string name="msg_concentration_check" translatable="true">%1$s (%2$s) ã ®é›†ä¸åˆ¤å®š: DC %3$d</string>
+    <string name="msg_added_combatant" translatable="true">%1$s (å…ˆ %2$d) ã‚è¿½åŠ </string>
+    <string name="msg_loaded_preset" translatable="true">ãƒ—ãƒ¬ã‚ãƒˆã‚èªã ¿è¾¼ã ¿: %1$s</string>
+    <string name="msg_deployed_monsters" translatable="true">%1$d é«”ã ®ãƒ¢ãƒ³ã‚¹ã‚¿ãƒ¼ã‚ã‚¤ãƒ‹ã‚·ãƒ£ãƒ„ã‚£ãƒœãƒ¼ãƒ‰ã «é… ç½®</string>
+    <string name="msg_applied_rebalance" translatable="true">ã‚¨ãƒ³ã‚«ã‚¦ãƒ³ã‚¿ãƒ¼ãƒ ãƒ©ãƒ³ã‚¹ã‚ãƒ­ãƒ¼ã‚¹ã‚¿ãƒ¼ã «é ©ç”¨</string>
+    <string name="msg_codex_saved" translatable="true">%1$s ã‚ã‚³ãƒ‡ãƒƒã‚¯ã‚¹ã «ä¿ å­</string>
+    <string name="msg_mic_unavailable" translatable="true">ãƒžã‚¤ã‚¯ã Œåˆ©ç”¨ã §ã  ã ¾ã ›ã‚in; èªžå£°ãƒ¡ãƒ¢ã‚å…¥åŠ </string>
+    <string name="msg_voice_clip_attached" translatable="true">%1$ds ã ®èªžå£°ãƒ¡ãƒ¢ã‚ä»˜ä¸</string>
+    <string name="msg_voice_clip_missing" translatable="true">éŒ²éŸ³ã •ã‚Œã Ÿãƒ•ã‚¡ã‚¤ãƒ«ã Œè¦‹ã ¤ã ‹ã‚Šã ¾ã ›ã‚“ã€‚</string>
+    <string name="msg_campaign_created" translatable="true">ã‚ãƒ£ãƒ³ãƒšãƒ¼ãƒ³ %1$s ã‚ä½œæˆ </string>
+    <string name="share_turn_banner_title" translatable="true">ãƒ—ãƒ¬ãƒ¤ãƒ¼ã‚¿ãƒ¼ãƒ³ãƒ ãƒ£ãƒ³ãƒŠãƒ¼å…±æœ‰</string>
+<string name="ai_rebalance_title_locked">Pro: Gemini 2.5 Flash エンカウンター調整</string><string name="ai_rebalance_title_pro">Gemini 2.5 Flash エンカウンター調整</string><string name="balancer_daily_budget">%2 日間 XP 予算の %1%%</string><string name="balancer_title">5e/SRD CR &amp; XP バランサー</string><string name="btn_ai_rebalance">目標難易度で調整</string><string name="btn_apply">適用</string><string name="btn_apply_rebalance">調整を適用</string><string name="btn_roll_now">d%1 を振る</string><string name="dialog_condition_title">状態: %1</string><string name="field_dex_mod">DEX修正</string><string name="field_manual_init_optional">手動イニシアチブ (オプション)</string><string name="label_duration_rounds">持続時間: %1 ラウンド</string><string name="label_mark_concentration">精神集中呪文</string><string name="party_level_label">パーティレベル: %1</string><string name="party_size_label">パーティ人数: %1</string></resources>

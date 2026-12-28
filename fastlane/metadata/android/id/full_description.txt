@@ -1,0 +1,8 @@
+LoreTurn (com.northfield.loreturn) adalah layar Dungeon Master dan kodeks kampanye offline-pertama yang cepat, bebas iklan, dibangun dengan Kotlin dan Jetpack Compose oleh Northfield Software LTD.
+
+Fitur Utama:
+• Rel Inisiatif Turn Tersemat (CombatDeck): Pengurutan inisiatif dengan aturan tie-breaker 5e, pil gestur geser-untuk-damage/heal, simpanan kematian, dan prompt DC konsentrasi.
+• Penyeimbang CR & XP (BalancerDeck): Pengukur kesulitan langsung, penskalaan ukuran & level partai, preset gelombang, dan bestiary monster SRD.
+• Kodeks Catatan Suara NPC & Lokasi (CodexDeck): Binder dengan segel faksi, catatan DM rahasia, dan lampiran memo suara .m4a lokal.
+• Kekuatan Super Tabletop: Widget Glance Home Screen, Quick Settings Tile, dan PNG Banner Turn Pemain dengan QR code.
+• LoreTurn Pro (Opsional): Scribe Lore Catatan Suara Gemini 2.5 Flash & Sinkronisasi Cloud Google Sign-In.

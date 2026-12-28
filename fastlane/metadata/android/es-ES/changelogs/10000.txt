@@ -1,0 +1,1 @@
+Versión inicial con seguimiento de iniciativa offline, equilibrado de encuentros y Códice de voz.

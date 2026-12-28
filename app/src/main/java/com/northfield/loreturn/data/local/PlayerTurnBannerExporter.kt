@@ -1,0 +1,237 @@
+package com.northfield.loreturn.data.local
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.RectF
+import android.graphics.Typeface
+import android.graphics.pdf.PdfDocument
+import android.net.Uri
+import androidx.core.content.FileProvider
+import com.northfield.loreturn.domain.engine.InitiativeEngine
+import com.northfield.loreturn.domain.engine.QrMatrixEncoder
+import com.northfield.loreturn.domain.model.Campaign
+import com.northfield.loreturn.domain.model.Combatant
+import com.northfield.loreturn.domain.model.EncounterDifficultyResult
+import com.northfield.loreturn.domain.model.NpcEntry
+import java.io.File
+import java.io.FileOutputStream
+
+/**
+ * Generates shareable Live Player-View Turn Banner PNG (with embedded QR code)
+ * and formatted Pro PDF Campaign Session Dossiers via FileProvider.
+ */
+object PlayerTurnBannerExporter {
+
+    fun generateTurnBannerPngUri(
+        context: Context,
+        encounterTitle: String,
+        round: Int,
+        activeCombatantId: String?,
+        combatants: List<Combatant>,
+        hideMonsterHp: Boolean,
+    ): Uri {
+        val width = 1080
+        val height = 1350
+        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+
+        // Obsidian & parchment banner frame
+        canvas.drawColor(Color.parseColor("#18151A"))
+        val cardPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.parseColor("#F7F3EA")
+        }
+        canvas.drawRoundRect(RectF(40f, 40f, width - 40f, height - 40f), 36f, 36f, cardPaint)
+
+        val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 6f
+            color = Color.parseColor("#C29545")
+        }
+        canvas.drawRoundRect(RectF(52f, 52f, width - 52f, height - 52f), 28f, 28f, borderPaint)
+
+        val headerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.parseColor("#8E243B")
+            textSize = 52f
+            typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
+        }
+        canvas.drawText("LORETURN · ROUND $round", 88f, 132f, headerPaint)
+
+        val subPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.parseColor("#554B43")
+            textSize = 34f
+            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
+        }
+        canvas.drawText(encounterTitle.take(36), 88f, 184f, subPaint)
+
+        val sorted = InitiativeEngine.sortTurnOrder(combatants).take(8)
+        var y = 260f
+        sorted.forEachIndexed { idx, c ->
+            val isActive = c.id == activeCombatantId
+            val rowRect = RectF(84f, y, width - 84f, y + 92f)
+            val rowBg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = if (isActive) Color.parseColor("#8E243B") else Color.parseColor("#EFE8D8")
+            }
+            canvas.drawRoundRect(rowRect, 18f, 18f, rowBg)
+
+            val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = if (isActive) Color.WHITE else Color.parseColor("#1D1815")
+                textSize = 32f
+                typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
+            }
+            val monoPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = if (isActive) Color.parseColor("#F5DFB0") else Color.parseColor("#785616")
+                textSize = 30f
+                typeface = Typeface.MONOSPACE
+            }
+
+            val prefix = if (isActive) "▶ " else "${idx + 1}. "
+            canvas.drawText("$prefix${c.name.take(24)}", 110f, y + 56f, textPaint)
+
+            val statusLabel = if (!c.isPlayer && hideMonsterHp) {
+                val pct = if (c.maxHp > 0) (c.currentHp * 100) / c.maxHp else 0
+                when {
+                    c.currentHp <= 0 -> "DEFEATED"
+                    pct <= 50 -> "BLOODIED"
+                    else -> "HEALTHY"
+                }
+            } else {
+                "HP ${c.currentHp}/${c.maxHp}"
+            }
+            canvas.drawText("INIT ${c.initiativeTotal} · $statusLabel", 650f, y + 56f, monoPaint)
+            y += 108f
+        }
+
+        // Embed deterministic QR code for table state
+        val qrPayload = "LT|R$round|${sorted.firstOrNull { it.id == activeCombatantId }?.name?.take(12) ?: "TABLE"}"
+        val qrGrid = QrMatrixEncoder.encode(qrPayload)
+        val qrSizePx = 175f
+        val qrLeft = width - 84f - qrSizePx
+        val qrTop = height - 84f - qrSizePx
+        val cell = qrSizePx / qrGrid.size.toFloat()
+        val darkPaint = Paint().apply { color = Color.parseColor("#1D1815") }
+        val lightPaint = Paint().apply { color = Color.WHITE }
+        canvas.drawRect(qrLeft - 8f, qrTop - 8f, qrLeft + qrSizePx + 8f, qrTop + qrSizePx + 8f, lightPaint)
+        for (r in qrGrid.indices) {
+            for (c in qrGrid[r].indices) {
+                if (qrGrid[r][c]) {
+                    canvas.drawRect(
+                        qrLeft + c * cell,
+                        qrTop + r * cell,
+                        qrLeft + (c + 1) * cell,
+                        qrTop + (r + 1) * cell,
+                        darkPaint,
+                    )
+                }
+            }
+        }
+
+        val footPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.parseColor("#554B43")
+            textSize = 26f
+        }
+        canvas.drawText("LoreTurn DM Screen · Player Table Snapshot", 88f, height - 132f, footPaint)
+        canvas.drawText("Scan QR for Live Round $round Order", 88f, height - 92f, footPaint)
+
+        val outDir = File(context.cacheDir, "exports").apply { mkdirs() }
+        val outFile = File(outDir, "loreturn_turn_banner_r$round.png")
+        FileOutputStream(outFile).use { stream ->
+            bitmap.compress(Bitmap.CompressFormat.PNG, 95, stream)
+        }
+        bitmap.recycle()
+        return FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", outFile)
+    }
+
+    fun generateSessionDossierPdfUri(
+        context: Context,
+        campaign: Campaign,
+        encounterTitle: String,
+        round: Int,
+        difficulty: EncounterDifficultyResult,
+        combatants: List<Combatant>,
+        codexEntries: List<NpcEntry>,
+    ): Uri {
+        val doc = PdfDocument()
+        val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
+        val page = doc.startPage(pageInfo)
+        val canvas = page.canvas
+
+        val titlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.parseColor("#8E243B")
+            textSize = 22f
+            typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
+        }
+        val sectionPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.parseColor("#1D1815")
+            textSize = 14f
+            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
+        }
+        val bodyPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.parseColor("#332D29")
+            textSize = 11f
+        }
+
+        var y = 52f
+        canvas.drawText("${campaign.name} — Session Dossier", 40f, y, titlePaint)
+        y += 26f
+        canvas.drawText(
+            "Party: ${campaign.partySize} Lv${campaign.partyLevel} · Encounter: $encounterTitle (Round $round)",
+            40f,
+            y,
+            bodyPaint,
+        )
+        y += 18f
+        canvas.drawText(
+            "Difficulty: ${difficulty.difficulty.name} · ${difficulty.adjustedXp} adj XP (${difficulty.multiplier}x)",
+            40f,
+            y,
+            bodyPaint,
+        )
+        y += 28f
+
+        canvas.drawText("Combat Roster & Stat Cards", 40f, y, sectionPaint)
+        y += 18f
+        InitiativeEngine.sortTurnOrder(combatants).take(12).forEach { c ->
+            canvas.drawText(
+                "• [Init ${c.initiativeTotal}] ${c.name} — HP ${c.currentHp}/${c.maxHp}, AC ${c.armorClass}",
+                48f,
+                y,
+                bodyPaint,
+            )
+            y += 16f
+        }
+
+        y += 14f
+        canvas.drawText("NPC & Location Codex (${codexEntries.size})", 40f, y, sectionPaint)
+        y += 18f
+        codexEntries.take(10).forEach { npc ->
+            if (y < 790f) {
+                canvas.drawText(
+                    "• ${npc.name} (${npc.disposition.name} · ${npc.faction}): ${npc.questHook.take(64)}",
+                    48f,
+                    y,
+                    bodyPaint,
+                )
+                y += 16f
+            }
+        }
+
+        doc.finishPage(page)
+        val outDir = File(context.cacheDir, "exports").apply { mkdirs() }
+        val outFile = File(outDir, "loreturn_session_dossier.pdf")
+        FileOutputStream(outFile).use { stream ->
+            doc.writeTo(stream)
+        }
+        doc.close()
+        return FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", outFile)
+    }
+
+    fun writeTextExportUri(context: Context, filename: String, content: String): Uri {
+        val outDir = File(context.cacheDir, "exports").apply { mkdirs() }
+        val outFile = File(outDir, filename)
+        outFile.writeText(content)
+        return FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", outFile)
+    }
+}

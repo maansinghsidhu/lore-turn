@@ -1,0 +1,159 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name" translatable="false">LoreTurn</string>
+    <string name="app_brand_header" translatable="false">LoreTurn</string>
+
+    <string name="tile_combat_roller_label">Kampfwurf</string>
+    <string name="widget_name">LoreTurn Runden-Tracker</string>
+    <string name="widget_description">Live-RPG-Runde, aktiver Kämpfer und Vorschau auf den nächsten Zug.</string>
+    <string name="widget_round_header">Runde %1$d · LoreTurn</string>
+    <string name="widget_now_acting">Aktiv: %1$s (%2$d/%3$d HP · RK %4$d)</string>
+    <string name="widget_empty_table">Tippen, um eine Begegnung zu starten</string>
+    <string name="widget_on_deck">Als Nächstes: %1$s (Init %2$d)</string>
+
+    <string name="shortcut_roll_short">Kampfwurf</string>
+    <string name="shortcut_roll_long">Sofortiger Kampf-Würfler</string>
+    <string name="shortcut_encounter_short">Balancierer</string>
+    <string name="shortcut_encounter_long">CR-Begegnungs-Balancierer öffnen</string>
+
+    <string name="nav_combat">Kampf</string>
+    <string name="nav_balancer">Balancierer</string>
+    <string name="nav_codex">Kodex</string>
+    <string name="nav_dossier">Dossier</string>
+
+    <string name="badge_pro">PRO</string>
+    <string name="badge_free">FREI</string>
+    <string name="cd_quick_roller">Schnellen Kampf-Würfler öffnen</string>
+
+    <string name="rail_round_short">R%1$d</string>
+    <string name="swipe_damage_preview">%1$d SCHADEN</string>
+    <string name="swipe_damage_hint">← SCHADEN</string>
+    <string name="swipe_heal_preview">+%1$d HEILUNG</string>
+    <string name="swipe_heal_hint">HEILUNG →</string>
+
+    <string name="diff_trivial">Trivial</string>
+    <string name="diff_easy">Leicht</string>
+    <string name="diff_medium">Mittel</string>
+    <string name="diff_hard">Schwer</string>
+    <string name="diff_deadly">Tödlich</string>
+    <string name="balancer_xp_summary">%1$d EP korr · %2$.1fx</string>
+    <string name="threshold_easy_val">Leicht %1$d</string>
+    <string name="threshold_med_val">Mittel %1$d</string>
+    <string name="threshold_hard_val">Schwer %1$d</string>
+    <string name="threshold_deadly_val">Tödlich %1$d</string>
+
+    <string name="roller_dialog_title">Sofortiger Kampf-Würfler</string>
+    <string name="roller_breakdown">d%1$d: %2$d + %3$d</string>
+    <string name="mod_minus_one">Mod -1</string>
+    <string name="mod_plus_one">Mod +1</string>
+    <string name="roller_recent">Letzte: %1$s</string>
+    <string name="btn_close">Schließen</string>
+
+    <string name="paywall_title">LoreTurn Pro Gilde</string>
+    <string name="paywall_subtitle">Schalte den Gemini 2.5 Flash Sprachschreiber, Encounter Balancer, Cloud-Sync und PDF-Dossiers frei.</string>
+    <string name="pro_perk_ai_scribe">• Gemini 2.5 Flash Sprachnotiz-Schreiber &amp; Encounter Balancer</string>
+    <string name="pro_perk_cloud_sync">• Multi-Kampagnen Cloud-Sync über Google Sign-In</string>
+    <string name="pro_perk_pdf_dossier">• Formatierte PDF-Sitzungsdossiers &amp; Stat-Card-Export</string>
+    <string name="pro_perk_multi_campaign">• Unbegrenzte Kampagnen &amp; Letalitäts-Analytics</string>
+    <string name="paywall_best_value">BESTER WERT</string>
+    <string name="btn_unlock">Freischalten</string>
+    <string name="btn_restore_purchases">Käufe wiederherstellen</string>
+    <string name="debug_pro_preview_title">Pro-Vorschau-Modus (Test)</string>
+    <string name="debug_pro_preview_desc">Schalte Pro-Tools lokal frei für Offline-Tests ohne Google Play Abrechnung.</string>
+
+    <string name="combat_round_and_count">Runde %1$d · %2$d Kämpfer</string>
+    <string name="cd_share_banner">Spieler-Zugbanner teilen</string>
+    <string name="btn_table_banner">Tabellen-Banner</string>
+    <string name="btn_next_turn">Nächster Zug</string>
+    <string name="btn_roll_all">Alle würfeln</string>
+    <string name="btn_add_combatant">Kämpfer hinzufügen</string>
+    <string name="combat_empty_title">Initiative-Schiene Bereit</string>
+    <string name="combat_empty_body">Füge Helden hinzu oder sende eine ausbalancierte Monsterwelle aus dem Balancierer.</string>
+    <string name="badge_active_turn">AKTIV</string>
+    <string name="combatant_stat_line">Init %1$d (GES %2$+d) · RK %3$d</string>
+    <string name="cd_remove_combatant">Kämpfer entfernen</string>
+    <string name="death_save_pass">Erfolge %1$d/3</string>
+    <string name="death_save_fail">Fehler %1$d/3</string>
+    <string name="chip_concentrating">Konz: %1$s</string>
+    <string name="btn_add_condition">+ Zustand</string>
+
+    <string name="sheet_new_combatant_title">Kämpfer hinzufügen</string>
+    <string name="field_combatant_name">Name</string>
+    <string name="field_max_hp">Max. HP</string>
+    <string name="field_ac">RK</string>
+    <string name="btn_save_combatant">Zur Schiene hinzufügen</string>
+
+    <string name="section_active_roster">Begegnungs-Schiene (%1$d)</string>
+    <string name="btn_send_to_combat">Welle einsetzen</string>
+    <string name="monster_slot_meta">CR %1$s · %2$d EP · RK %3$d · HP %4$d</string>
+    <string name="section_wave_presets">Schnellwellen-Vorlagen</string>
+    <string name="section_srd_bestiary">SRD Monster-Bestiarium</string>
+    <string name="bestiary_meta">CR %1$s · %2$d EP · %3$s</string>
+    <string name="btn_add_short">Hinzufügen</string>
+
+    <string name="codex_search_label">NSCs, Fraktionen, Orte, Hooks suchen</string>
+    <string name="filter_all">Alle</string>
+    <string name="filter_npcs">NSCs</string>
+    <string name="filter_locations">Orte</string>
+    <string name="btn_add_codex">Neuer Eintrag</string>
+    <string name="btn_ai_scribe_pro">KI-Schreiber</string>
+    <string name="btn_ai_scribe_locked">Pro KI-Schreiber</string>
+    <string name="codex_empty_title">Keine Einträge gefunden</string>
+    <string name="codex_empty_body">Filter löschen oder neuen NSC, Taverne oder Sprachnotiz hinzufügen.</string>
+    <string name="cd_delete_codex">Kodex-Eintrag löschen</string>
+    <string name="codex_secret_prefix">SL-Geheimnis: %1$s</string>
+    <string name="codex_voice_memo_prefix">Sprachnotiz: %1$s</string>
+    <string name="btn_stop_voice">Aufnahme Stopp</string>
+    <string name="btn_record_voice">Sprachnotiz</string>
+    <string name="btn_stop_playback">Stopp</string>
+    <string name="btn_play_voice_sec">Wiedergabe (%1$ds)</string>
+    <string name="btn_scribe_card">Transkribieren</string>
+
+    <string name="sheet_new_codex_title">Neuer Kodex-Eintrag</string>
+    <string name="field_npc_name">NSC- oder Ortsname</string>
+    <string name="field_region">Region / Titel</string>
+    <string name="field_faction">Fraktion</string>
+    <string name="field_quest_hook">Abenteuer-Hook</string>
+    <string name="field_secret_note">SL-Geheimnis</string>
+    <string name="field_voice_transcript">Sprachnotiz / Transkript</string>
+    <string name="btn_save_codex">Im Kodex speichern</string>
+
+    <string name="ai_scribe_sheet_title">Gemini 2.5 Flash Lore-Schreiber</string>
+    <string name="ai_scribe_sheet_desc">Verwandle rohe Sprachnotizen in strukturierte NSC-Karten, Fraktionen und Hooks.</string>
+    <string name="field_npc_name_hint">NSC-Namenshinweis</string>
+    <string name="btn_transcribe_lore">Lore-Karte extrahieren</string>
+    <string name="btn_save_to_codex">Karte im Kodex speichern</string>
+
+    <string name="dossier_pro_active">LoreTurn Pro Aktiv</string>
+    <string name="dossier_free_tier">LoreTurn Kostenlose Edition</string>
+    <string name="dossier_tier_summary">Offline-Kampf, CR-Balancing und NSC-Sprachnotizen sind immer kostenlos und werbefrei.</string>
+    <string name="btn_manage_pro_plans">Pro-Pläne verwalten</string>
+    <string name="section_campaigns">Kampagnen &amp; Letalitäts-Statistiken</string>
+    <string name="lethality_stats_line">Schaden %1$d · Heilung %2$d · NSC-Downs %3$d</string>
+    <string name="field_new_campaign_name">Neuer Kampagnenname (Pro)</string>
+    <string name="section_exports">Sitzungs-Exporte</string>
+    <string name="export_markdown_label">Markdown-Zusammenfassung</string>
+    <string name="export_csv_label">CSV-Kampfprotokoll</string>
+    <string name="export_pdf_label">Pro PDF-Dossier</string>
+    <string name="section_cloud_sync">Optionale Cloud-Synchronisierung</string>
+    <string name="cloud_sync_offline_default">Offline-First lokaler Tresor. Mit Google anmelden, um Pro-Kampagnen zu synchronisieren.</string>
+    <string name="btn_google_signin">Google Sign-In</string>
+    <string name="btn_sign_out">Abmelden</string>
+    <string name="btn_sync_now">Jetzt synchronisieren</string>
+    <string name="section_table_settings">Spielleiter-Bildschirm-Einstellungen</string>
+    <string name="setting_dark_dm_screen">Dunkler Obsidian SL-Bildschirm</string>
+    <string name="setting_dynamic_color">Material You Dynamische Farben</string>
+    <string name="setting_hide_monster_hp">Genaue Monster-HP im Banner verbergen</string>
+
+    <string name="msg_concentration_check">Konzentrationswurf für %1$s (%2$s): SG %3$d</string>
+    <string name="msg_added_combatant">%1$s hinzugefügt (Init %2$d)</string>
+    <string name="msg_loaded_preset">Vorlage geladen: %1$s</string>
+    <string name="msg_deployed_monsters">%1$d Monster zur Kampfschiene hinzugefügt</string>
+    <string name="msg_applied_rebalance">Begegnungs-Rebalancing auf Schiene angewendet</string>
+    <string name="msg_codex_saved">%1$s im Kodex gespeichert</string>
+    <string name="msg_mic_unavailable">Mikrofon auf diesem Gerät nicht verfügbar; tippe stattdessen eine Sprachnotiz.</string>
+    <string name="msg_voice_clip_attached">%1$ds Sprachnotiz angehängt</string>
+    <string name="msg_voice_clip_missing">Aufgenommene Audiodatei wurde nicht gefunden.</string>
+    <string name="msg_campaign_created">Kampagne %1$s erstellt</string>
+    <string name="share_turn_banner_title">Spieler-Zugbanner teilen</string>
+<string name="ai_rebalance_title_locked">Pro: Gemini 2.5 Flash Begegnungs-Ausgleicher</string><string name="ai_rebalance_title_pro">Gemini 2.5 Flash Begegnungs-Ausgleicher</string><string name="balancer_daily_budget">%1%% von %2 täglichen EP-Budget</string><string name="balancer_title">5e/SRD CR &amp; EP Ausgleicher</string><string name="btn_ai_rebalance">Für Zielschwierigkeit ausgleichen</string><string name="btn_apply">Anwenden</string><string name="btn_apply_rebalance">Ausgleich anwenden</string><string name="btn_roll_now">W%1 würfeln</string><string name="dialog_condition_title">Bedingung: %1</string><string name="field_dex_mod">GES-Mod</string><string name="field_manual_init_optional">Manuelle Initiative (optional)</string><string name="label_duration_rounds">Dauer: %1 Runden</string><string name="label_mark_concentration">Konzentrationszauber</string><string name="party_level_label">Stufen: %1</string><string name="party_size_label">Gruppengröße: %1</string></resources>

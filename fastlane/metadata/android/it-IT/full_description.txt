@@ -1,0 +1,10 @@
+LoreTurn Ã¨ il perfetto assistente offline e screen del Dungeon Master per D&D 5e e giochi di ruolo da tavolo.
+
+Caratteristiche principali:
+- Binario d\'iniziativa con ordinamento intelligente, swipe per danni e cure, tiri salvezza contro morte e controllo della concentrazione.
+- Bilanciatore di incontri CR e XP con slider di difficoltÃ  in tempo reale, preset di onde e bestiario SRD integrato.
+- Codex vocale per PNG, fazioni e luoghi con registratore di note vocali e trascrizione IA Gemini 2.5 Flash opzionale.
+- Widget Glance per la schermata Home, riquadro impostazioni rapide e banner turno giocatore per tablet e TV.
+- Campagne illimitate, statistiche di letalitÃ , esportazione Markdown/CSV e dossier PDF Pro.
+
+Sviluppato da Northfield Software LTD, LoreTurn funziona al 100% offline senza pubblicitÃ .

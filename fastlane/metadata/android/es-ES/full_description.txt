@@ -1,0 +1,5 @@
+LoreTurn es una pantalla de Dungeon Master rápida, sin anuncios y offline para Dungeons & Dragons 5e.
+- Riel de iniciativa con gestos de deslizar para daño/cura, avisos de concentración y tiradas de salvación contra muerte.
+- Equilibrador de encuentros CR y XP con indicadores de dificultad animados y despliegue de oleadas en 1 toque.
+- Archivador de PNJs y ubicaciones con notas de voz adjuntas.
+- Sincronización Cloud opcional Pro y escriba de lore con IA Gemini 2.5 Flash.
