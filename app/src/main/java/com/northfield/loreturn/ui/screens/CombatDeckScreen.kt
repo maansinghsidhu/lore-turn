@@ -185,30 +185,7 @@ fun CombatDeckScreen(
         Spacer(modifier = Modifier.height(10.dp))
 
         if (combatState.combatants.isEmpty()) {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-            ) {
-                Column(
-                    modifier = Modifier.padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.combat_empty_title),
-                        style = MaterialTheme.typography.titleLarge,
-                    )
-                    Text(
-                        text = stringResource(R.string.combat_empty_body),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    Button(
-                        onClick = { onSetShowNewCombatantSheet(true) },
-                        modifier = Modifier.heightIn(min = 48.dp),
-                    ) {
-                        Text(stringResource(R.string.btn_add_combatant))
-                    }
-                }
-            }
+            CombatEmptyCard(onAddCombatant = { onSetShowNewCombatantSheet(true) })
         } else {
             // Edge-Pinned Animated Initiative Turn Rail + Turn Cards
             Row(
@@ -276,6 +253,36 @@ fun CombatDeckScreen(
                 conditionTarget = null
             },
         )
+    }
+}
+
+@Composable
+private fun CombatEmptyCard(
+    onAddCombatant: () -> Unit,
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+    ) {
+        Column(
+            modifier = Modifier.padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.combat_empty_title),
+                style = MaterialTheme.typography.titleLarge,
+            )
+            Text(
+                text = stringResource(R.string.combat_empty_body),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Button(
+                onClick = onAddCombatant,
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
+                Text(stringResource(R.string.btn_add_combatant))
+            }
+        }
     }
 }
 
