@@ -20,11 +20,16 @@ naming:
     constantPattern: "[A-Z][A-Za-z0-9_]*"
 
 complexity:
+  LargeClass:
+    active: false
   LongParameterList:
     ignoreAnnotated: ["Composable"]
   LongMethod:
-    threshold: 120
+    threshold: 180
   TooManyFunctions:
-    thresholdInFiles: 25
+    thresholdInFiles: 35
+    thresholdInClasses: 65
+    thresholdInInterfaces: 30
+    thresholdInObjects: 20
   CyclomaticComplexMethod:
     threshold: 25

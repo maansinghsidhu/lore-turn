@@ -24,7 +24,6 @@ object QrMatrixEncoder {
         placeFinderPattern(grid, reserved, 0, SIZE - 7)
         placeAlignmentPattern(grid, reserved, 18, 18)
         placeTimingAndDarkModule(grid, reserved)
-        reserveFormatInfo(reserved)
 
         placeDataBits(grid, reserved, allBits)
         applyMask0(grid, reserved)
@@ -176,9 +175,6 @@ object QrMatrixEncoder {
         }
         reserved[SIZE - 8][8] = true
         grid[SIZE - 8][8] = true
-    }
-
-    private fun reserveFormatInfo(reserved: Array<BooleanArray>) {
         for (i in 0..8) {
             if (i != 6) {
                 reserved[8][i] = true
@@ -203,16 +199,29 @@ object QrMatrixEncoder {
             if (col == 6) col--
             val rows = if (upward) (SIZE - 1 downTo 0) else (0 until SIZE)
             for (row in rows) {
-                for (dx in 0..1) {
-                    val c = col - dx
-                    if (!reserved[row][c]) {
-                        grid[row][c] = if (bitIdx < bits.size) bits[bitIdx++] else false
-                    }
-                }
+                bitIdx = fillRowPair(grid, reserved, row, col, bits, bitIdx)
             }
             col -= 2
             upward = !upward
         }
+    }
+
+    private fun fillRowPair(
+        grid: Array<BooleanArray>,
+        reserved: Array<BooleanArray>,
+        row: Int,
+        col: Int,
+        bits: BooleanArray,
+        startIdx: Int,
+    ): Int {
+        var idx = startIdx
+        for (dx in 0..1) {
+            val c = col - dx
+            if (!reserved[row][c]) {
+                grid[row][c] = if (idx < bits.size) bits[idx++] else false
+            }
+        }
+        return idx
     }
 
     private fun applyMask0(

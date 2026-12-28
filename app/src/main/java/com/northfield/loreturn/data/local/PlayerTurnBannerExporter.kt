@@ -13,6 +13,7 @@ import androidx.core.content.FileProvider
 import com.northfield.loreturn.domain.engine.InitiativeEngine
 import com.northfield.loreturn.domain.engine.QrMatrixEncoder
 import com.northfield.loreturn.domain.model.Campaign
+import com.northfield.loreturn.domain.model.CombatState
 import com.northfield.loreturn.domain.model.Combatant
 import com.northfield.loreturn.domain.model.EncounterDifficultyResult
 import com.northfield.loreturn.domain.model.NpcEntry
@@ -27,10 +28,7 @@ object PlayerTurnBannerExporter {
 
     fun generateTurnBannerPngUri(
         context: Context,
-        encounterTitle: String,
-        round: Int,
-        activeCombatantId: String?,
-        combatants: List<Combatant>,
+        combatState: CombatState,
         hideMonsterHp: Boolean,
     ): Uri {
         val width = 1080
@@ -38,11 +36,52 @@ object PlayerTurnBannerExporter {
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
 
-        // Obsidian & parchment banner frame
-        canvas.drawColor(Color.parseColor("#18151A"))
-        val cardPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#F7F3EA")
+        drawBannerFrame(canvas, width, height, combatState.encounterTitle, combatState.round)
+
+        val sorted = InitiativeEngine.sortTurnOrder(combatState.combatants).take(8)
+        var y = 260f
+        sorted.forEachIndexed { idx, combatant ->
+            drawBannerRow(
+                canvas = canvas,
+                width = width,
+                y = y,
+                rank = idx + 1,
+                combatant = combatant,
+                isActive = combatant.id == combatState.activeCombatantId,
+                hideMonsterHp = hideMonsterHp,
+            )
+            y += 108f
         }
+
+        val activeName = sorted.firstOrNull { it.id == combatState.activeCombatantId }?.name?.take(12) ?: "TABLE"
+        val qrPayload = "LT|R${combatState.round}|$activeName"
+        drawQrMatrix(canvas, width, height, qrPayload)
+
+        val footPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.parseColor("#554B43")
+            textSize = 26f
+        }
+        canvas.drawText("LoreTurn DM Screen · Player Table Snapshot", 88f, height - 132f, footPaint)
+        canvas.drawText("Scan QR for Live Round ${combatState.round} Order", 88f, height - 92f, footPaint)
+
+        val outDir = File(context.cacheDir, "exports").apply { mkdirs() }
+        val outFile = File(outDir, "loreturn_turn_banner_r${combatState.round}.png")
+        FileOutputStream(outFile).use { stream ->
+            bitmap.compress(Bitmap.CompressFormat.PNG, 95, stream)
+        }
+        bitmap.recycle()
+        return FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", outFile)
+    }
+
+    private fun drawBannerFrame(
+        canvas: Canvas,
+        width: Int,
+        height: Int,
+        encounterTitle: String,
+        round: Int,
+    ) {
+        canvas.drawColor(Color.parseColor("#18151A"))
+        val cardPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#F7F3EA") }
         canvas.drawRoundRect(RectF(40f, 40f, width - 40f, height - 40f), 36f, 36f, cardPaint)
 
         val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -65,48 +104,54 @@ object PlayerTurnBannerExporter {
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
         }
         canvas.drawText(encounterTitle.take(36), 88f, 184f, subPaint)
+    }
 
-        val sorted = InitiativeEngine.sortTurnOrder(combatants).take(8)
-        var y = 260f
-        sorted.forEachIndexed { idx, c ->
-            val isActive = c.id == activeCombatantId
-            val rowRect = RectF(84f, y, width - 84f, y + 92f)
-            val rowBg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = if (isActive) Color.parseColor("#8E243B") else Color.parseColor("#EFE8D8")
-            }
-            canvas.drawRoundRect(rowRect, 18f, 18f, rowBg)
+    private fun drawBannerRow(
+        canvas: Canvas,
+        width: Int,
+        y: Float,
+        rank: Int,
+        combatant: Combatant,
+        isActive: Boolean,
+        hideMonsterHp: Boolean,
+    ) {
+        val rowBg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = if (isActive) Color.parseColor("#8E243B") else Color.parseColor("#EFE8D8")
+        }
+        canvas.drawRoundRect(RectF(84f, y, width - 84f, y + 92f), 18f, 18f, rowBg)
 
-            val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = if (isActive) Color.WHITE else Color.parseColor("#1D1815")
-                textSize = 32f
-                typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-            }
-            val monoPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = if (isActive) Color.parseColor("#F5DFB0") else Color.parseColor("#785616")
-                textSize = 30f
-                typeface = Typeface.MONOSPACE
-            }
-
-            val prefix = if (isActive) "▶ " else "${idx + 1}. "
-            canvas.drawText("$prefix${c.name.take(24)}", 110f, y + 56f, textPaint)
-
-            val statusLabel = if (!c.isPlayer && hideMonsterHp) {
-                val pct = if (c.maxHp > 0) (c.currentHp * 100) / c.maxHp else 0
-                when {
-                    c.currentHp <= 0 -> "DEFEATED"
-                    pct <= 50 -> "BLOODIED"
-                    else -> "HEALTHY"
-                }
-            } else {
-                "HP ${c.currentHp}/${c.maxHp}"
-            }
-            canvas.drawText("INIT ${c.initiativeTotal} · $statusLabel", 650f, y + 56f, monoPaint)
-            y += 108f
+        val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = if (isActive) Color.WHITE else Color.parseColor("#1D1815")
+            textSize = 32f
+            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
+        }
+        val monoPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = if (isActive) Color.parseColor("#F5DFB0") else Color.parseColor("#785616")
+            textSize = 30f
+            typeface = Typeface.MONOSPACE
         }
 
-        // Embed deterministic QR code for table state
-        val qrPayload = "LT|R$round|${sorted.firstOrNull { it.id == activeCombatantId }?.name?.take(12) ?: "TABLE"}"
-        val qrGrid = QrMatrixEncoder.encode(qrPayload)
+        val prefix = if (isActive) "▶ " else "$rank. "
+        canvas.drawText("$prefix${combatant.name.take(24)}", 110f, y + 56f, textPaint)
+
+        val statusLabel = resolvePlayerStatusLabel(combatant, hideMonsterHp)
+        canvas.drawText("INIT ${combatant.initiativeTotal} · $statusLabel", 650f, y + 56f, monoPaint)
+    }
+
+    private fun resolvePlayerStatusLabel(combatant: Combatant, hideMonsterHp: Boolean): String {
+        if (combatant.isPlayer || !hideMonsterHp) {
+            return "HP ${combatant.currentHp}/${combatant.maxHp}"
+        }
+        val pct = if (combatant.maxHp > 0) (combatant.currentHp * 100) / combatant.maxHp else 0
+        return when {
+            combatant.currentHp <= 0 -> "DEFEATED"
+            pct <= 50 -> "BLOODIED"
+            else -> "HEALTHY"
+        }
+    }
+
+    private fun drawQrMatrix(canvas: Canvas, width: Int, height: Int, payload: String) {
+        val qrGrid = QrMatrixEncoder.encode(payload)
         val qrSizePx = 175f
         val qrLeft = width - 84f - qrSizePx
         val qrTop = height - 84f - qrSizePx
@@ -127,30 +172,13 @@ object PlayerTurnBannerExporter {
                 }
             }
         }
-
-        val footPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#554B43")
-            textSize = 26f
-        }
-        canvas.drawText("LoreTurn DM Screen · Player Table Snapshot", 88f, height - 132f, footPaint)
-        canvas.drawText("Scan QR for Live Round $round Order", 88f, height - 92f, footPaint)
-
-        val outDir = File(context.cacheDir, "exports").apply { mkdirs() }
-        val outFile = File(outDir, "loreturn_turn_banner_r$round.png")
-        FileOutputStream(outFile).use { stream ->
-            bitmap.compress(Bitmap.CompressFormat.PNG, 95, stream)
-        }
-        bitmap.recycle()
-        return FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", outFile)
     }
 
     fun generateSessionDossierPdfUri(
         context: Context,
         campaign: Campaign,
-        encounterTitle: String,
-        round: Int,
+        combatState: CombatState,
         difficulty: EncounterDifficultyResult,
-        combatants: List<Combatant>,
         codexEntries: List<NpcEntry>,
     ): Uri {
         val doc = PdfDocument()
@@ -177,7 +205,8 @@ object PlayerTurnBannerExporter {
         canvas.drawText("${campaign.name} — Session Dossier", 40f, y, titlePaint)
         y += 26f
         canvas.drawText(
-            "Party: ${campaign.partySize} Lv${campaign.partyLevel} · Encounter: $encounterTitle (Round $round)",
+            "Party: ${campaign.partySize} Lv${campaign.partyLevel} · " +
+                "Encounter: ${combatState.encounterTitle} (Round ${combatState.round})",
             40f,
             y,
             bodyPaint,
@@ -193,7 +222,7 @@ object PlayerTurnBannerExporter {
 
         canvas.drawText("Combat Roster & Stat Cards", 40f, y, sectionPaint)
         y += 18f
-        InitiativeEngine.sortTurnOrder(combatants).take(12).forEach { c ->
+        InitiativeEngine.sortTurnOrder(combatState.combatants).take(12).forEach { c ->
             canvas.drawText(
                 "• [Init ${c.initiativeTotal}] ${c.name} — HP ${c.currentHp}/${c.maxHp}, AC ${c.armorClass}",
                 48f,

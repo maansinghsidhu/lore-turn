@@ -169,7 +169,12 @@ class CloudSyncRepository(
         encounterSlots: List<EncounterMonsterSlot>,
         codexEntries: List<NpcEntry>,
     ): Result<Long> = withContext(Dispatchers.IO) {
-        _accountState.update { it.copy(isSyncing = true, statusMessage = "Syncing to ${BuildConfig.FIRESTORE_DATABASE_ID}...") }
+        _accountState.update {
+            it.copy(
+                isSyncing = true,
+                statusMessage = "Syncing to ${BuildConfig.FIRESTORE_DATABASE_ID}...",
+            )
+        }
 
         val firebaseApp = runCatching {
             if (FirebaseApp.getApps(appContext).isNotEmpty()) FirebaseApp.getInstance() else null

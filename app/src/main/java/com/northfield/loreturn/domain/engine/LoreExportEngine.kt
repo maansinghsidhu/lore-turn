@@ -3,6 +3,7 @@ package com.northfield.loreturn.domain.engine
 import com.northfield.loreturn.domain.model.Campaign
 import com.northfield.loreturn.domain.model.CampaignExportBundle
 import com.northfield.loreturn.domain.model.CombatLogEvent
+import com.northfield.loreturn.domain.model.CombatState
 import com.northfield.loreturn.domain.model.Combatant
 import com.northfield.loreturn.domain.model.EncounterDifficultyResult
 import com.northfield.loreturn.domain.model.EncounterMonsterSlot
@@ -48,22 +49,20 @@ object LoreExportEngine {
 
     fun exportMarkdownSessionRecap(
         campaign: Campaign,
-        encounterTitle: String,
-        round: Int,
-        combatants: List<Combatant>,
+        combatState: CombatState,
         difficulty: EncounterDifficultyResult,
         codexEntries: List<NpcEntry>,
     ): String = buildString {
         appendLine("# ${campaign.name} — Session Recap")
         appendLine("- **Party:** ${campaign.partySize} heroes (Level ${campaign.partyLevel})")
-        appendLine("- **Active Encounter:** $encounterTitle (Round $round)")
+        appendLine("- **Active Encounter:** ${combatState.encounterTitle} (Round ${combatState.round})")
         appendLine(
             "- **Difficulty:** ${difficulty.difficulty.name} " +
                 "(${difficulty.adjustedXp} adj XP · ${difficulty.multiplier}x)",
         )
         appendLine()
         appendLine("## Initiative & Status")
-        InitiativeEngine.sortTurnOrder(combatants).forEachIndexed { idx, c ->
+        InitiativeEngine.sortTurnOrder(combatState.combatants).forEachIndexed { idx, c ->
             val conc = if (c.isConcentrating) " | Conc: ${c.concentrationSpell}" else ""
             val conds = if (c.conditions.isNotEmpty()) {
                 " | Conditions: " + c.conditions.joinToString { "${it.name}(${it.remainingRounds}r)" }

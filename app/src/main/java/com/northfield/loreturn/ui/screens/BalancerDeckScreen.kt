@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -80,183 +79,23 @@ fun BalancerDeckScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.balancer_title),
-                        style = MaterialTheme.typography.titleLarge,
-                    )
-
-                    // Party Size & Level steppers
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(R.string.party_size_label, campaign.partySize),
-                                style = TabularNumTextStyle.copy(fontWeight = FontWeight.Bold),
-                                modifier = Modifier.testTag("txt_party_size"),
-                            )
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                OutlinedButton(
-                                    onClick = { onUpdateParty(campaign.partySize - 1, campaign.partyLevel) },
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .heightIn(min = 48.dp)
-                                        .testTag("btn_party_size_minus"),
-                                ) {
-                                    Text("-")
-                                }
-                                OutlinedButton(
-                                    onClick = { onUpdateParty(campaign.partySize + 1, campaign.partyLevel) },
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .heightIn(min = 48.dp)
-                                        .testTag("btn_party_size_plus"),
-                                ) {
-                                    Text("+")
-                                }
-                            }
-                        }
-
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(R.string.party_level_label, campaign.partyLevel),
-                                style = TabularNumTextStyle.copy(fontWeight = FontWeight.Bold),
-                                modifier = Modifier.testTag("txt_party_level"),
-                            )
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                OutlinedButton(
-                                    onClick = { onUpdateParty(campaign.partySize, campaign.partyLevel - 1) },
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .heightIn(min = 48.dp)
-                                        .testTag("btn_party_level_minus"),
-                                ) {
-                                    Text("-")
-                                }
-                                OutlinedButton(
-                                    onClick = { onUpdateParty(campaign.partySize, campaign.partyLevel + 1) },
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .heightIn(min = 48.dp)
-                                        .testTag("btn_party_level_plus"),
-                                ) {
-                                    Text("+")
-                                }
-                            }
-                        }
-                    }
-
-                    EncounterDifficultyGaugeCanvas(result = difficultyResult)
-
-                    Text(
-                        text = stringResource(
-                            R.string.balancer_daily_budget,
-                            difficultyResult.dailyBudgetPercent,
-                            difficultyResult.dailyBudgetXp,
-                        ),
-                        style = TabularNumTextStyle.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                    )
-                }
-            }
+            PartyDifficultyHeaderCard(
+                campaign = campaign,
+                difficultyResult = difficultyResult,
+                onUpdateParty = onUpdateParty,
+            )
         }
-
-        // Pro Gemini 2.5 Flash Encounter Rebalancer
         item {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        text = stringResource(
-                            if (isPro) R.string.ai_rebalance_title_pro else R.string.ai_rebalance_title_locked,
-                        ),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        listOf(
-                            DifficultyTier.EASY,
-                            DifficultyTier.MEDIUM,
-                            DifficultyTier.HARD,
-                            DifficultyTier.DEADLY,
-                        ).forEach { tier ->
-                            FilterChip(
-                                selected = targetDifficulty == tier,
-                                onClick = { targetDifficulty = tier },
-                                label = { Text(tier.name) },
-                                modifier = Modifier.heightIn(min = 48.dp),
-                            )
-                        }
-                    }
-                    Button(
-                        onClick = { onRequestAiRebalance(targetDifficulty) },
-                        enabled = !isAiBusy,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_ai_rebalance"),
-                    ) {
-                        if (isAiBusy) {
-                            CircularProgressIndicator(
-                                strokeWidth = 2.dp,
-                                color = MaterialTheme.colorScheme.onPrimary,
-                            )
-                        } else {
-                            Icon(Icons.Default.AutoAwesome, contentDescription = null)
-                            Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-                            Text(stringResource(R.string.btn_ai_rebalance))
-                        }
-                    }
-                    lastSuggestion?.let { suggestion ->
-                        Card(
-                            colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                            ),
-                        ) {
-                            Column(
-                                modifier = Modifier.padding(12.dp),
-                                verticalArrangement = Arrangement.spacedBy(6.dp),
-                            ) {
-                                Text(
-                                    text = suggestion.adjustedSummary,
-                                    style = MaterialTheme.typography.titleMedium,
-                                )
-                                Text(
-                                    text = suggestion.tacticalNote,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                )
-                                Button(
-                                    onClick = { onApplyRebalance(suggestion) },
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .heightIn(min = 48.dp)
-                                        .testTag("btn_apply_rebalance"),
-                                ) {
-                                    Text(stringResource(R.string.btn_apply_rebalance))
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+            AiRebalanceCard(
+                isPro = isPro,
+                isAiBusy = isAiBusy,
+                targetDifficulty = targetDifficulty,
+                lastSuggestion = lastSuggestion,
+                onSelectTarget = { targetDifficulty = it },
+                onRequestAiRebalance = onRequestAiRebalance,
+                onApplyRebalance = onApplyRebalance,
+            )
         }
-
-        // Active Encounter Roster
         item {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -280,63 +119,11 @@ fun BalancerDeckScreen(
                 }
             }
         }
-
         itemsIndexed(encounterSlots, key = { _, slot -> slot.id }) { idx, slot ->
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(12.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "${slot.count}x ${slot.monsterName}",
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                        Text(
-                            text = stringResource(
-                                R.string.monster_slot_meta,
-                                slot.challengeRating,
-                                slot.xpPerMonster,
-                                slot.armorClass,
-                                slot.maxHp,
-                            ),
-                            style = TabularNumTextStyle.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                        )
-                    }
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        OutlinedButton(
-                            onClick = { onUpdateSlotCount(slot, -1) },
-                            modifier = Modifier
-                                .heightIn(min = 48.dp)
-                                .testTag("btn_slot_minus_$idx"),
-                        ) {
-                            Text("-")
-                        }
-                        OutlinedButton(
-                            onClick = { onUpdateSlotCount(slot, 1) },
-                            modifier = Modifier
-                                .heightIn(min = 48.dp)
-                                .testTag("btn_slot_plus_$idx"),
-                        ) {
-                            Text("+")
-                        }
-                    }
-                }
-            }
+            EncounterSlotRowCard(idx = idx, slot = slot, onUpdateSlotCount = onUpdateSlotCount)
         }
-
-        // Wave Presets
         item {
-            Text(
-                text = stringResource(R.string.section_wave_presets),
-                style = MaterialTheme.typography.titleLarge,
-            )
+            Text(stringResource(R.string.section_wave_presets), style = MaterialTheme.typography.titleLarge)
             FlowRow(
                 modifier = Modifier.padding(top = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -354,52 +141,255 @@ fun BalancerDeckScreen(
                 }
             }
         }
-
-        // SRD Bestiary Quick Add
         item {
+            Text(stringResource(R.string.section_srd_bestiary), style = MaterialTheme.typography.titleLarge)
+        }
+        items(EncounterBalancer.srdBestiary, key = { it.id }) { monster ->
+            BestiaryMonsterRowCard(monster = monster, onAddMonster = onAddMonster)
+        }
+    }
+}
+
+@Composable
+private fun PartyDifficultyHeaderCard(
+    campaign: Campaign,
+    difficultyResult: EncounterDifficultyResult,
+    onUpdateParty: (Int, Int) -> Unit,
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(stringResource(R.string.balancer_title), style = MaterialTheme.typography.titleLarge)
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                PartyStepperColumn(
+                    label = stringResource(R.string.party_size_label, campaign.partySize),
+                    textTag = "txt_party_size",
+                    minusTag = "btn_party_size_minus",
+                    plusTag = "btn_party_size_plus",
+                    onMinus = { onUpdateParty(campaign.partySize - 1, campaign.partyLevel) },
+                    onPlus = { onUpdateParty(campaign.partySize + 1, campaign.partyLevel) },
+                    modifier = Modifier.weight(1f),
+                )
+                PartyStepperColumn(
+                    label = stringResource(R.string.party_level_label, campaign.partyLevel),
+                    textTag = "txt_party_level",
+                    minusTag = "btn_party_level_minus",
+                    plusTag = "btn_party_level_plus",
+                    onMinus = { onUpdateParty(campaign.partySize, campaign.partyLevel - 1) },
+                    onPlus = { onUpdateParty(campaign.partySize, campaign.partyLevel + 1) },
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            EncounterDifficultyGaugeCanvas(result = difficultyResult)
             Text(
-                text = stringResource(R.string.section_srd_bestiary),
-                style = MaterialTheme.typography.titleLarge,
+                text = stringResource(
+                    R.string.balancer_daily_budget,
+                    difficultyResult.dailyBudgetPercent,
+                    difficultyResult.dailyBudgetXp,
+                ),
+                style = TabularNumTextStyle.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
             )
         }
+    }
+}
 
-        items(EncounterBalancer.srdBestiary, key = { it.id }) { monster ->
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+@Composable
+private fun PartyStepperColumn(
+    label: String,
+    textTag: String,
+    minusTag: String,
+    plusTag: String,
+    onMinus: () -> Unit,
+    onPlus: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier = modifier) {
+        Text(
+            text = label,
+            style = TabularNumTextStyle.copy(fontWeight = FontWeight.Bold),
+            modifier = Modifier.testTag(textTag),
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            OutlinedButton(
+                onClick = onMinus,
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 48.dp)
+                    .testTag(minusTag),
+            ) { Text("-") }
+            OutlinedButton(
+                onClick = onPlus,
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 48.dp)
+                    .testTag(plusTag),
+            ) { Text("+") }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AiRebalanceCard(
+    isPro: Boolean,
+    isAiBusy: Boolean,
+    targetDifficulty: DifficultyTier,
+    lastSuggestion: RebalanceSuggestion?,
+    onSelectTarget: (DifficultyTier) -> Unit,
+    onRequestAiRebalance: (DifficultyTier) -> Unit,
+    onApplyRebalance: (RebalanceSuggestion) -> Unit,
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+    ) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                text = stringResource(
+                    if (isPro) R.string.ai_rebalance_title_pro else R.string.ai_rebalance_title_locked,
+                ),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(12.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = monster.name,
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                        Text(
-                            text = stringResource(
-                                R.string.bestiary_meta,
-                                monster.challengeRating,
-                                monster.xpValue,
-                                monster.roleHint,
-                            ),
-                            style = TabularNumTextStyle.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                        )
-                    }
-                    OutlinedButton(
-                        onClick = { onAddMonster(monster) },
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_add_monster_${monster.id}"),
-                    ) {
-                        Text(stringResource(R.string.btn_add_short))
+                listOf(
+                    DifficultyTier.EASY,
+                    DifficultyTier.MEDIUM,
+                    DifficultyTier.HARD,
+                    DifficultyTier.DEADLY,
+                ).forEach { tier ->
+                    FilterChip(
+                        selected = targetDifficulty == tier,
+                        onClick = { onSelectTarget(tier) },
+                        label = { Text(tier.name) },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    )
+                }
+            }
+            Button(
+                onClick = { onRequestAiRebalance(targetDifficulty) },
+                enabled = !isAiBusy,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_ai_rebalance"),
+            ) {
+                if (isAiBusy) {
+                    CircularProgressIndicator(strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
+                } else {
+                    Icon(Icons.Default.AutoAwesome, contentDescription = null)
+                    Spacer(modifier = Modifier.padding(horizontal = 4.dp))
+                    Text(stringResource(R.string.btn_ai_rebalance))
+                }
+            }
+            lastSuggestion?.let { suggestion ->
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
+                    Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(suggestion.adjustedSummary, style = MaterialTheme.typography.titleMedium)
+                        Text(suggestion.tacticalNote, style = MaterialTheme.typography.bodyMedium)
+                        Button(
+                            onClick = { onApplyRebalance(suggestion) },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .testTag("btn_apply_rebalance"),
+                        ) { Text(stringResource(R.string.btn_apply_rebalance)) }
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun EncounterSlotRowCard(
+    idx: Int,
+    slot: EncounterMonsterSlot,
+    onUpdateSlotCount: (EncounterMonsterSlot, Int) -> Unit,
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text("${slot.count}x ${slot.monsterName}", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = stringResource(
+                        R.string.monster_slot_meta,
+                        slot.challengeRating,
+                        slot.xpPerMonster,
+                        slot.armorClass,
+                        slot.maxHp,
+                    ),
+                    style = TabularNumTextStyle.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                OutlinedButton(
+                    onClick = { onUpdateSlotCount(slot, -1) },
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .testTag("btn_slot_minus_$idx"),
+                ) { Text("-") }
+                OutlinedButton(
+                    onClick = { onUpdateSlotCount(slot, 1) },
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .testTag("btn_slot_plus_$idx"),
+                ) { Text("+") }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BestiaryMonsterRowCard(
+    monster: MonsterTemplate,
+    onAddMonster: (MonsterTemplate) -> Unit,
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(monster.name, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = stringResource(
+                        R.string.bestiary_meta,
+                        monster.challengeRating,
+                        monster.xpValue,
+                        monster.roleHint,
+                    ),
+                    style = TabularNumTextStyle.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                )
+            }
+            OutlinedButton(
+                onClick = { onAddMonster(monster) },
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_add_monster_${monster.id}"),
+            ) { Text(stringResource(R.string.btn_add_short)) }
         }
     }
 }

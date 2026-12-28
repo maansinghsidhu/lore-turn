@@ -146,7 +146,10 @@ class FirebaseAiScribeRepository(private val context: Context) {
             }
             val prompt = buildString {
                 appendLine("You are a 5e SRD encounter designer.")
-                appendLine("Party: $partySize heroes at Level $partyLevel. Target difficulty: ${targetDifficulty.name}.")
+                appendLine(
+                    "Party: $partySize heroes at Level $partyLevel. " +
+                        "Target difficulty: ${targetDifficulty.name}.",
+                )
                 appendLine("Current monsters:\n$rosterLines")
                 appendLine(
                     "Return ONLY JSON: {\"summary\":\"...\",\"tacticalNote\":\"...\"," +

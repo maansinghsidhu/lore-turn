@@ -54,6 +54,28 @@ enum class LoreDeckTab {
     DOSSIER,
 }
 
+data class NewCombatantInput(
+    val name: String,
+    val role: CombatantRole,
+    val dexMod: Int,
+    val maxHp: Int,
+    val armorClass: Int,
+    val manualInit: Int?,
+)
+
+data class NewCodexEntryInput(
+    val name: String,
+    val kind: CodexKind,
+    val region: String,
+    val faction: String,
+    val disposition: Disposition,
+    val questHook: String,
+    val secretNote: String,
+    val voiceTranscript: String,
+    val audioPath: String? = null,
+    val audioDurationSec: Int = 0,
+)
+
 data class LoreTurnUiState(
     val selectedTab: LoreDeckTab = LoreDeckTab.COMBAT,
     val campaigns: List<Campaign> = emptyList(),
@@ -401,29 +423,22 @@ class LoreTurnViewModel @JvmOverloads constructor(
         }
     }
 
-    fun addCombatant(
-        name: String,
-        role: CombatantRole,
-        dexMod: Int,
-        maxHp: Int,
-        armorClass: Int,
-        manualInit: Int?,
-    ) {
-        val cleanName = name.trim()
+    fun addCombatant(input: NewCombatantInput) {
+        val cleanName = input.name.trim()
         if (cleanName.isEmpty()) return
         viewModelScope.launch(Dispatchers.IO) {
             val campId = uiState.value.activeCampaign.id
-            val rolledInit = manualInit ?: InitiativeEngine.rollInitiativeTotal(dexMod)
+            val rolledInit = input.manualInit ?: InitiativeEngine.rollInitiativeTotal(input.dexMod)
             val entity = Combatant(
                 id = "comb_${UUID.randomUUID().toString().take(8)}",
                 campaignId = campId,
                 name = cleanName,
-                role = role,
+                role = input.role,
                 initiativeTotal = rolledInit,
-                dexModifier = dexMod.coerceIn(-5, 10),
-                maxHp = maxHp.coerceIn(1, 999),
-                currentHp = maxHp.coerceIn(1, 999),
-                armorClass = armorClass.coerceIn(5, 30),
+                dexModifier = input.dexMod.coerceIn(-5, 10),
+                maxHp = input.maxHp.coerceIn(1, 999),
+                currentHp = input.maxHp.coerceIn(1, 999),
+                armorClass = input.armorClass.coerceIn(5, 30),
             ).toEntity()
             dao.upsertCombatant(entity)
             setShowNewCombatantSheet(false)
@@ -596,19 +611,8 @@ class LoreTurnViewModel @JvmOverloads constructor(
         codexKindState.value = kind
     }
 
-    fun saveCodexEntry(
-        name: String,
-        kind: CodexKind,
-        region: String,
-        faction: String,
-        disposition: Disposition,
-        questHook: String,
-        secretNote: String,
-        voiceTranscript: String,
-        audioPath: String? = null,
-        audioDurationSec: Int = 0,
-    ) {
-        val cleanName = name.trim()
+    fun saveCodexEntry(input: NewCodexEntryInput) {
+        val cleanName = input.name.trim()
         if (cleanName.isEmpty()) return
         viewModelScope.launch(Dispatchers.IO) {
             val campId = uiState.value.activeCampaign.id
@@ -616,15 +620,15 @@ class LoreTurnViewModel @JvmOverloads constructor(
                 id = "codex_${UUID.randomUUID().toString().take(8)}",
                 campaignId = campId,
                 name = cleanName,
-                kind = kind,
-                titleOrRegion = region.ifBlank { "Borderlands" },
-                faction = faction.ifBlank { "Independent" },
-                disposition = disposition,
-                questHook = questHook.ifBlank { "Open investigation lead" },
-                secretDmNote = secretNote,
-                voiceTranscript = voiceTranscript,
-                audioFilePath = audioPath,
-                audioDurationSec = audioDurationSec,
+                kind = input.kind,
+                titleOrRegion = input.region.ifBlank { "Borderlands" },
+                faction = input.faction.ifBlank { "Independent" },
+                disposition = input.disposition,
+                questHook = input.questHook.ifBlank { "Open investigation lead" },
+                secretDmNote = input.secretNote,
+                voiceTranscript = input.voiceTranscript,
+                audioFilePath = input.audioPath,
+                audioDurationSec = input.audioDurationSec,
                 updatedAtEpochMs = System.currentTimeMillis(),
             )
             dao.upsertCodexEntry(entry.toEntity())
@@ -704,14 +708,16 @@ class LoreTurnViewModel @JvmOverloads constructor(
 
     fun saveScribeResultAsNpc(scribe: ScribeResult) {
         saveCodexEntry(
-            name = scribe.suggestedName,
-            kind = CodexKind.NPC,
-            region = "Session Voice Scribe",
-            faction = scribe.faction,
-            disposition = scribe.disposition,
-            questHook = scribe.questHook,
-            secretNote = scribe.secretNote,
-            voiceTranscript = scribe.cleanedSummary,
+            NewCodexEntryInput(
+                name = scribe.suggestedName,
+                kind = CodexKind.NPC,
+                region = "Session Voice Scribe",
+                faction = scribe.faction,
+                disposition = scribe.disposition,
+                questHook = scribe.questHook,
+                secretNote = scribe.secretNote,
+                voiceTranscript = scribe.cleanedSummary,
+            ),
         )
         transientState.update { it.copy(lastScribeResult = null) }
     }
@@ -755,16 +761,14 @@ class LoreTurnViewModel @JvmOverloads constructor(
             val current = uiState.value
             val uri = PlayerTurnBannerExporter.generateTurnBannerPngUri(
                 context = app,
-                encounterTitle = current.combatState.encounterTitle,
-                round = current.combatState.round,
-                activeCombatantId = current.combatState.activeCombatantId,
-                combatants = current.combatState.combatants,
+                combatState = current.combatState,
                 hideMonsterHp = current.preferences.playerSafeShare,
             )
+            val subject = "${current.combatState.encounterTitle} — Round ${current.combatState.round}"
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                 type = "image/png"
                 putExtra(Intent.EXTRA_STREAM, uri)
-                putExtra(Intent.EXTRA_SUBJECT, "${current.combatState.encounterTitle} — Round ${current.combatState.round}")
+                putExtra(Intent.EXTRA_SUBJECT, subject)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
             activity.runOnUiThread {
@@ -780,9 +784,7 @@ class LoreTurnViewModel @JvmOverloads constructor(
             val current = uiState.value
             val markdown = LoreExportEngine.exportMarkdownSessionRecap(
                 campaign = current.activeCampaign,
-                encounterTitle = current.combatState.encounterTitle,
-                round = current.combatState.round,
-                combatants = current.combatState.combatants,
+                combatState = current.combatState,
                 difficulty = current.difficultyResult,
                 codexEntries = current.codexEntries,
             )
@@ -829,10 +831,8 @@ class LoreTurnViewModel @JvmOverloads constructor(
             val uri = PlayerTurnBannerExporter.generateSessionDossierPdfUri(
                 context = app,
                 campaign = current.activeCampaign,
-                encounterTitle = current.combatState.encounterTitle,
-                round = current.combatState.round,
+                combatState = current.combatState,
                 difficulty = current.difficultyResult,
-                combatants = current.combatState.combatants,
                 codexEntries = current.codexEntries,
             )
             val intent = Intent(Intent.ACTION_SEND).apply {

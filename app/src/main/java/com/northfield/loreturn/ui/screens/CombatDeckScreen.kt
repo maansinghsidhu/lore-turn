@@ -61,6 +61,7 @@ import com.northfield.loreturn.domain.engine.InitiativeEngine
 import com.northfield.loreturn.domain.model.CombatState
 import com.northfield.loreturn.domain.model.Combatant
 import com.northfield.loreturn.domain.model.CombatantRole
+import com.northfield.loreturn.ui.NewCombatantInput
 import com.northfield.loreturn.ui.components.InitiativeTurnRailCanvas
 import com.northfield.loreturn.ui.components.SwipeHpGesturePill
 import com.northfield.loreturn.ui.theme.BurnishedBrassAccent
@@ -79,7 +80,7 @@ fun CombatDeckScreen(
     onIncrementDeathSave: (String, Boolean) -> Unit,
     onRemoveCombatant: (String) -> Unit,
     onSetShowNewCombatantSheet: (Boolean) -> Unit,
-    onAddCombatant: (String, CombatantRole, Int, Int, Int, Int?) -> Unit,
+    onAddCombatant: (NewCombatantInput) -> Unit,
     onShareTurnBanner: (Activity) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -475,7 +476,7 @@ private fun CombatantTurnCard(
 @Composable
 private fun AddCombatantModalSheet(
     onDismiss: () -> Unit,
-    onSave: (String, CombatantRole, Int, Int, Int, Int?) -> Unit,
+    onSave: (NewCombatantInput) -> Unit,
 ) {
     var name by rememberSaveable { mutableStateOf("") }
     var hpText by rememberSaveable { mutableStateOf("28") }
@@ -554,12 +555,14 @@ private fun AddCombatantModalSheet(
             Button(
                 onClick = {
                     onSave(
-                        name,
-                        role,
-                        dexText.toIntOrNull() ?: 0,
-                        hpText.toIntOrNull() ?: 20,
-                        acText.toIntOrNull() ?: 13,
-                        manualInitText.toIntOrNull(),
+                        NewCombatantInput(
+                            name = name,
+                            role = role,
+                            dexMod = dexText.toIntOrNull() ?: 0,
+                            maxHp = hpText.toIntOrNull() ?: 20,
+                            armorClass = acText.toIntOrNull() ?: 13,
+                            manualInit = manualInitText.toIntOrNull(),
+                        ),
                     )
                 },
                 enabled = name.isNotBlank(),

@@ -60,6 +60,7 @@ import com.northfield.loreturn.domain.model.CodexKind
 import com.northfield.loreturn.domain.model.Disposition
 import com.northfield.loreturn.domain.model.NpcEntry
 import com.northfield.loreturn.domain.model.ScribeResult
+import com.northfield.loreturn.ui.NewCodexEntryInput
 import com.northfield.loreturn.ui.theme.TabularNumTextStyle
 
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
@@ -75,7 +76,7 @@ fun CodexDeckScreen(
     lastScribeResult: ScribeResult?,
     onQueryChange: (String) -> Unit,
     onKindFilterChange: (CodexKind?) -> Unit,
-    onSaveEntry: (String, CodexKind, String, String, Disposition, String, String, String) -> Unit,
+    onSaveEntry: (NewCodexEntryInput) -> Unit,
     onDeleteEntry: (String) -> Unit,
     onStartRecording: (String) -> Unit,
     onStopRecording: (NpcEntry?) -> Unit,
@@ -234,8 +235,8 @@ fun CodexDeckScreen(
     if (showNewEntrySheet) {
         NewCodexModalSheet(
             onDismiss = { showNewEntrySheet = false },
-            onSave = { name, kind, region, faction, disp, hook, secret, transcript ->
-                onSaveEntry(name, kind, region, faction, disp, hook, secret, transcript)
+            onSave = { input ->
+                onSaveEntry(input)
                 showNewEntrySheet = false
             },
         )
@@ -392,7 +393,7 @@ private fun CodexEntryCard(
 @Composable
 private fun NewCodexModalSheet(
     onDismiss: () -> Unit,
-    onSave: (String, CodexKind, String, String, Disposition, String, String, String) -> Unit,
+    onSave: (NewCodexEntryInput) -> Unit,
 ) {
     var name by rememberSaveable { mutableStateOf("") }
     var kind by rememberSaveable { mutableStateOf(CodexKind.NPC) }
@@ -483,7 +484,18 @@ private fun NewCodexModalSheet(
             )
             Button(
                 onClick = {
-                    onSave(name, kind, region, faction, disposition, questHook, secretNote, transcript)
+                    onSave(
+                        NewCodexEntryInput(
+                            name = name,
+                            kind = kind,
+                            region = region,
+                            faction = faction,
+                            disposition = disposition,
+                            questHook = questHook,
+                            secretNote = secretNote,
+                            voiceTranscript = transcript,
+                        ),
+                    )
                 },
                 enabled = name.isNotBlank(),
                 modifier = Modifier

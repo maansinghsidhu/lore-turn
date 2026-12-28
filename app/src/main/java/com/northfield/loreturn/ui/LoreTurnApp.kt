@@ -82,60 +82,12 @@ fun LoreTurnApp(viewModel: LoreTurnViewModel) {
             Scaffold(
                 snackbarHost = { SnackbarHost(snackbarHostState) },
                 topBar = {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .statusBarsPadding()
-                            .padding(horizontal = 14.dp, vertical = 8.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(R.string.app_brand_header),
-                                style = MaterialTheme.typography.headlineMedium,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Text(
-                                text = state.activeCampaign.name,
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            AssistChip(
-                                onClick = { viewModel.setShowPaywall(true) },
-                                label = {
-                                    Text(
-                                        stringResource(
-                                            if (state.entitlement.isPro) R.string.badge_pro else R.string.badge_free,
-                                        ),
-                                    )
-                                },
-                                modifier = Modifier
-                                    .heightIn(min = 48.dp)
-                                    .testTag("btn_pro_badge"),
-                            )
-                            IconButton(
-                                onClick = { viewModel.setShowQuickRoller(true) },
-                                modifier = Modifier
-                                    .heightIn(min = 48.dp)
-                                    .testTag("btn_quick_roller"),
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Casino,
-                                    contentDescription = stringResource(R.string.cd_quick_roller),
-                                )
-                            }
-                        }
-                    }
+                    LoreTurnTopBar(
+                        campaignName = state.activeCampaign.name,
+                        isPro = state.entitlement.isPro,
+                        onOpenPaywall = { viewModel.setShowPaywall(true) },
+                        onOpenRoller = { viewModel.setShowQuickRoller(true) },
+                    )
                 },
                 bottomBar = {
                     if (!isExpandedDualPane) {
@@ -240,6 +192,65 @@ fun LoreTurnApp(viewModel: LoreTurnViewModel) {
                 onRestorePurchases = viewModel::restorePurchases,
                 onToggleProPreview = viewModel::setProPreviewEnabled,
             )
+        }
+    }
+}
+
+@Composable
+private fun LoreTurnTopBar(
+    campaignName: String,
+    isPro: Boolean,
+    onOpenPaywall: () -> Unit,
+    onOpenRoller: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .statusBarsPadding()
+            .padding(horizontal = 14.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.app_brand_header),
+                style = MaterialTheme.typography.headlineMedium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = campaignName,
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                ),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            AssistChip(
+                onClick = onOpenPaywall,
+                label = {
+                    Text(stringResource(if (isPro) R.string.badge_pro else R.string.badge_free))
+                },
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_pro_badge"),
+            )
+            IconButton(
+                onClick = onOpenRoller,
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_quick_roller"),
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Casino,
+                    contentDescription = stringResource(R.string.cd_quick_roller),
+                )
+            }
         }
     }
 }
